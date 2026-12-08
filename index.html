@@ -3443,6 +3443,7 @@ function backupData() {
   return { kind: 'kueche-backup', v: 1, created: new Date().toISOString(), device: deviceName(), data: syncCollect(), archive: getArch().list };
 }
 function downloadText(name, text) {
+  if (nativeBridge) { nativePost({ type: 'share', name: name, text: text }); return; }
   var a = document.createElement('a');
   if (!('download' in a) || !window.Blob || !window.URL || !URL.createObjectURL) {
     showCopyModal(name, text, 'Herunterladen geht in diesem Browser nicht. Tippe auf „Alles markieren“ und kopiere den Text.');
@@ -3659,6 +3660,7 @@ function schedSet(iso) {
 }
 
 function downloadExport() {
+  if (nativeBridge) { downloadText('plan.json', exportText()); return; }
   var text = exportText(), a = document.createElement('a');
   if (!('download' in a) || !window.Blob || !window.URL || !URL.createObjectURL) {
     showCopyModal('plan.json', text, 'Herunterladen geht in diesem Browser nicht. Tippe auf „Alles markieren“ und kopiere den Text.');
@@ -3671,11 +3673,26 @@ function downloadExport() {
 }
 
 /* =========================================================
+   Brücke zur iOS-App (nur wenn die Seite in der App-Hülle „Küchenplan“ läuft)
+   ---------------------------------------------------------
+   Die App stellt window.webkit.messageHandlers.kueche bereit und übernimmt:
+   Timer-Alarm bei gesperrtem Gerät, Display an, Haptik, Dateien teilen.
+   ========================================================= */
+var nativeBridge = (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.kueche) || null;
+function nativePost(msg) { if (!nativeBridge) { return; } try { nativeBridge.postMessage(msg); } catch (e) { /* egal */ } }
+if (nativeBridge) { document.documentElement.className += ' native-app'; }
+
+/* =========================================================
    Küchen-Timer
    ========================================================= */
 var timers = (store.get(LS.timers, []) || []).filter(function (t) { return t && !t.done; });
 var audioCtx = null, audioUnlocked = false;
-function saveTimers() { store.set(LS.timers, timers); }
+function saveTimers() { store.set(LS.timers, timers); postTimersNative(); }
+// die App plant für jeden laufenden Timer eine Mitteilung – klingelt auch bei gesperrtem Gerät
+function postTimersNative() {
+  if (!nativeBridge) { return; }
+  nativePost({ type: 'timers', list: timers.filter(function (t) { return !t.paused && !t.done; }).map(function (t) { return { id: t.id, label: t.label, endAt: t.endAt }; }) });
+}
 function remOf(t) { return t.paused ? t.remaining : Math.max(0, t.endAt - Date.now()); }
 function fmtDur(ms) {
   var s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
@@ -3818,7 +3835,7 @@ function dismissAlarm(snooze) {
 /* =========================================================
    Display wach halten & Vollbild
    ========================================================= */
-var wakeWanted = !!store.get(LS.wake, false), wakeLock = null, wakeBusy = false;
+var wakeWanted = !!store.get(LS.wake, !!nativeBridge), wakeLock = null, wakeBusy = false;
 function acquireWake(cb) {
   if (!navigator.wakeLock || wakeBusy || wakeLock || document.visibilityState !== 'visible') { if (cb) { cb(!!wakeLock); } return; }
   wakeBusy = true;
@@ -3832,6 +3849,12 @@ function acquireWake(cb) {
   });
 }
 function toggleWake() {
+  if (nativeBridge) {
+    wakeWanted = !wakeWanted; store.set(LS.wake, wakeWanted);
+    nativePost({ type: 'wake', on: wakeWanted }); updateWakeUI();
+    toast(wakeWanted ? 'Display bleibt an ✓' : 'Display darf wieder ausgehen');
+    return;
+  }
   if (!navigator.wakeLock) {
     toast('Auf diesem Gerät nicht verfügbar. Tipp fürs iPad: Einstellungen → Allgemein → Automatische Sperre → „Nie“.', 7000);
     return;
@@ -3852,7 +3875,7 @@ function toggleWake() {
 function updateWakeUI() {
   var bs = $$('#wakeSeg button');
   for (var i = 0; i < bs.length; i++) { setClass(bs[i], 'active', (bs[i].getAttribute('data-on') === '1') === wakeWanted); }
-  $('#wakeNote').textContent = !navigator.wakeLock
+  $('#wakeNote').textContent = nativeBridge ? (wakeWanted ? 'An – der Bildschirm geht nicht aus, solange die App offen ist.' : 'Aus – der Bildschirm geht nach der Zeit des Geräts aus.') : !navigator.wakeLock
     ? 'Auf diesem Gerät nicht verfügbar. Tipp fürs iPad: Einstellungen → Allgemein → Automatische Sperre → „Nie“.'
     : wakeWanted ? (wakeLock ? 'An – der Bildschirm geht nicht aus, solange die App offen ist.' : 'An – wird wieder aktiv, sobald die App im Vordergrund ist.') : 'Aus – der Bildschirm geht nach der Zeit des Geräts aus.';
 }
@@ -4628,6 +4651,7 @@ function createFamKey() {
 function shareSetup() {
   var link = setupLink();
   if (!link) { return; }
+  if (nativeBridge) { nativePost({ type: 'share', text: link }); return; }
   if (navigator.share) {
     try { navigator.share({ title: 'Küchenplan einrichten', text: 'Einrichtungs-Link für unseren Küchenplan (nur in der Familie teilen):', url: link }); return; } catch (e) { /* weiter mit Kopieren */ }
   }
@@ -5093,6 +5117,7 @@ var actions = {
 var hapticLabel = null, isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && 'ontouchend' in document);
 function haptic(ms) {
   try {
+    if (nativeBridge) { nativePost({ type: 'haptic', style: (ms || 12) >= 15 ? 'medium' : 'light' }); return; }
     if (navigator.vibrate) { navigator.vibrate(ms || 12); return; }
     if (!isIOS) { return; }
     if (!hapticLabel) {
@@ -5269,7 +5294,7 @@ function init() {
   window.addEventListener('hashchange', handleSetupHash, false);
   setInterval(function () { if (document.visibilityState !== 'hidden') { syncNow(); } }, 30000);
 }
-try { init(); bootOk(); } catch (e) { if (window.console) { console.error(e); } if (window.__kuecheBootFail) { window.__kuecheBootFail(); } }
+try { init(); bootOk(); if (nativeBridge) { postTimersNative(); nativePost({ type: 'wake', on: wakeWanted }); } } catch (e) { if (window.console) { console.error(e); } if (window.__kuecheBootFail) { window.__kuecheBootFail(); } }
 })();
 </script>
 </body>

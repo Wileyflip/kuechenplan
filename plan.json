@@ -15,6 +15,7 @@
       "title": "Goldene Bananen-Hafer-Pancakes",
       "category": "mittag",
       "prepTime": 15,
+      "servings": 2,
       "ingredients": [
         { "amount": 1, "unit": "", "name": "reife Banane" },
         { "amount": 60, "unit": "g", "name": "zarte Haferflocken" },
@@ -35,6 +36,7 @@
       "title": "Ofen-Lachs mit Zitronen-Kräuter-Kruste & Süßkartoffel-Stampf",
       "category": "abend",
       "prepTime": 35,
+      "servings": 2,
       "ingredients": [
         { "amount": 2, "unit": "", "name": "Lachsfilets" },
         { "amount": 1, "unit": "", "name": "große Süßkartoffel" },
@@ -57,6 +59,7 @@
       "title": "Süßkartoffel-Rösti-Taler mit geriebenem Apfel",
       "category": "mittag",
       "prepTime": 20,
+      "servings": 2,
       "ingredients": [
         { "amount": null, "unit": "", "name": "Reste vom Süßkartoffel-Stampf", "note": "vom Montag" },
         { "amount": 1, "unit": "", "name": "Apfel" }
@@ -74,6 +77,7 @@
       "title": "Karotten-Fenchel-Ofen-Risotto mit Parmesan",
       "category": "abend",
       "prepTime": 45,
+      "servings": 2,
       "ingredients": [
         { "amount": 250, "unit": "g", "name": "Risottoreis" },
         { "amount": 3, "unit": "", "name": "Karotten" },
@@ -95,6 +99,7 @@
       "title": "Milde Kartoffel-Karotten-Cremesuppe mit Weißbrotwürfeln",
       "category": "mittag",
       "prepTime": 30,
+      "servings": 2,
       "ingredients": [
         { "amount": 500, "unit": "g", "name": "Kartoffeln" },
         { "amount": 400, "unit": "g", "name": "Karotten" },
@@ -114,6 +119,7 @@
       "title": "Butterweiches Kartoffel-Karotten-Gratin",
       "category": "abend",
       "prepTime": 50,
+      "servings": 2,
       "ingredients": [
         { "amount": 600, "unit": "g", "name": "Kartoffeln" },
         { "amount": 300, "unit": "g", "name": "Karotten" },
@@ -134,6 +140,7 @@
       "title": "Aufgewärmte Kartoffel-Karotten-Suppe vom Mittwoch",
       "category": "mittag",
       "prepTime": 10,
+      "servings": 2,
       "ingredients": [
         { "amount": null, "unit": "", "name": "Kartoffel-Karotten-Suppe", "note": "aufgehobene Hälfte vom Mittwoch" },
         { "amount": 1, "unit": "Scheibe", "name": "Weißbrot", "note": "für die Würfel" }
@@ -149,6 +156,7 @@
       "title": "Cremige Karotten-Linsen-Bolognese mit Nudeln",
       "category": "abend",
       "prepTime": 30,
+      "servings": 2,
       "ingredients": [
         { "amount": 150, "unit": "g", "name": "rote Linsen" },
         { "amount": 3, "unit": "", "name": "Karotten", "note": "fein geraspelt" },
@@ -170,6 +178,7 @@
       "title": "Gedünstete Apfel-Bananen-Pfanne mit Zwieback-Bröseln",
       "category": "mittag",
       "prepTime": 10,
+      "servings": 2,
       "ingredients": [
         { "amount": 1, "unit": "", "name": "Apfel" },
         { "amount": 1, "unit": "", "name": "Banane" },
@@ -189,6 +198,7 @@
       "title": "Milde Kritharaki mit Kürbis-Karotten-Soße",
       "category": "abend",
       "prepTime": 25,
+      "servings": 2,
       "ingredients": [
         { "amount": 250, "unit": "g", "name": "Kritharaki" },
         { "amount": 300, "unit": "g", "name": "Hokkaido-Kürbis" },
@@ -208,6 +218,7 @@
       "title": "Schnelle Pfannen-Quesadillas",
       "category": "mittag",
       "prepTime": 15,
+      "servings": 2,
       "ingredients": [
         { "amount": 4, "unit": "", "name": "Weizentortillas" },
         { "amount": 1, "unit": "kleine Dose", "name": "weiße Bohnen" },
@@ -226,6 +237,7 @@
       "title": "Pasta mit gerösteter Paprika-Karotten-Soße & Feta",
       "category": "abend",
       "prepTime": 40,
+      "servings": 2,
       "ingredients": [
         { "amount": 250, "unit": "g", "name": "Pasta" },
         { "amount": 2, "unit": "", "name": "rote Paprika" },
@@ -247,6 +259,7 @@
       "title": "Milchreis mit Zimt-Apfelmark",
       "category": "mittag",
       "prepTime": 30,
+      "servings": 2,
       "ingredients": [
         { "amount": 150, "unit": "g", "name": "Milchreis" },
         { "amount": 600, "unit": "ml", "name": "Haferdrink" },
@@ -264,6 +277,7 @@
       "title": "Bunte Kartoffel-Karotten-Quiche ohne Boden",
       "category": "abend",
       "prepTime": 50,
+      "servings": 2,
       "ingredients": [
         { "amount": 400, "unit": "g", "name": "Kartoffeln" },
         { "amount": 2, "unit": "", "name": "Karotten" },

@@ -109,8 +109,8 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
 .today-top{display:-webkit-flex;display:flex;-webkit-align-items:stretch;align-items:stretch}
 .today-top > * + *{margin-left:16px}
 .day-panel{width:26%;min-width:220px;-webkit-flex-shrink:0;flex-shrink:0;background:#4A7C59;background:linear-gradient(160deg,#5B9069 0%,#3F6D4D 100%);color:#fff;border-radius:20px;padding:20px;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:space-between;justify-content:space-between;box-shadow:0 6px 22px rgba(70,50,30,.1)}
-.dp-eyebrow{font-size:.85rem;font-weight:700}
-.dp-rel{display:inline-block;background:#fff;color:#3A6447;padding:3px 10px;border-radius:999px;margin-right:8px}
+.dp-eyebrow{font-size:.85rem;font-weight:700;line-height:24px;min-height:24px}
+.dp-rel{display:inline-block;background:#fff;color:#3A6447;padding:0 10px;line-height:24px;border-radius:999px;margin-right:8px}
 .dp-day{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:2.7rem;font-weight:700;margin-top:8px}
 .dp-date{font-size:1.05rem;opacity:.9;margin-top:4px}
 .dp-nav{display:-webkit-flex;display:flex;margin-top:18px}
@@ -138,6 +138,9 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
 .meal-hero.dinner .meal-label{color:#3A6447}
 .tag{display:inline-block;padding:2px 9px;border-radius:999px;background:#FBEBE3;color:#B65A3C;font-size:.7rem;letter-spacing:.02em;text-transform:none;font-weight:700;margin-left:8px;vertical-align:2px}
 .meal-title{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:1.65rem;font-weight:700;line-height:1.18;-webkit-flex:1 0 auto;flex:1 0 auto;-webkit-hyphens:auto;hyphens:auto}
+/* feste Titelhöhe (3 Zeilen): Karten springen beim Blättern nicht mehr */
+.meal-title{-webkit-flex:0 0 auto;flex:0 0 auto;height:3.54em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meal-hero .meta-row{margin-top:auto}
 .meal-hero.empty .meal-title{color:#6F665E;font-weight:600}
 .meta-row{color:#6F665E;font-weight:600;font-size:.95rem}
 .meta-row span{display:inline-block;margin-right:16px;white-space:nowrap}
@@ -162,7 +165,7 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
 .wd-slot{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;font-weight:800;color:#B65A3C}
 .wd-meal.dinner .wd-slot{color:#3A6447}
 .wd-slot .ic{width:15px;height:15px;margin-right:4px;vertical-align:-3px;stroke-width:2}
-.wd-title{display:block;display:-webkit-box;margin-top:4px;font-weight:600;font-size:.93rem;line-height:1.25;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;-webkit-hyphens:auto;hyphens:auto}
+.wd-title{display:block;display:-webkit-box;height:5em;margin-top:4px;font-weight:600;font-size:.93rem;line-height:1.25;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;-webkit-hyphens:auto;hyphens:auto}
 .wd-time{display:block;margin-top:6px;font-size:.78rem;color:#6F665E;font-weight:600}
 .wd-time .ic{margin-right:4px;vertical-align:-3px}
 .wd-meal .chg{position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:#D97757}
@@ -950,6 +953,7 @@ var ICONS = {
   list: '<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   minus: '<path d="M5 12h14"/>',
+  users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3 3 0 0 1 0 6M21 20c0-2.6-1.6-4.8-4-5.6"/>',
   volume: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>',
   share: '<path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
@@ -1117,6 +1121,7 @@ function normalizeRecipe(r) {
   out.title = String(r.title);
   out.category = cat;
   out.prepTime = Number(r.prepTime) || 0;
+  out.servings = Number(String(r.servings == null ? '' : r.servings).replace(',', '.')) || 0;
   out.ingredients = (isArray(r.ingredients) ? r.ingredients : []).map(normIngredient);
   out.steps = (isArray(r.steps) ? r.steps : []).map(function (s) { return typeof s === 'string' ? s : ((s && s.text) || ''); }).filter(Boolean);
   return out;
@@ -1330,6 +1335,7 @@ function mealHero(slot, id, changed, dayIdx) {
     '<div class="meal-title">' + esc(r.title) + '</div>' +
     '<div class="meta-row">' +
       (r.prepTime ? '<span>' + ico('clock') + r.prepTime + ' Min.</span>' : '') +
+      (r.servings ? '<span>' + ico('users') + servingsText(r) + '</span>' : '') +
       '<span>' + ico('list') + r.ingredients.length + ' Zutaten</span>' +
       (done ? '<span class="ok">' + ico('check') + 'gekocht</span>' : '') +
     '</div>' +
@@ -1348,7 +1354,7 @@ function wdMeal(slot, id, changed) {
     (changed ? '<span class="chg" title="lokal geändert"></span>' : '') +
     '<span class="wd-slot">' + (r ? ico(dishIcon(r.title)) : '') + label + '</span>' +
     '<span class="wd-title">' + (r ? esc(r.title) : 'Rezept fehlt') + '</span>' +
-    (r && r.prepTime ? '<span class="wd-time">' + ico('clock') + r.prepTime + ' Min.</span>' : '') +
+    (r && r.prepTime ? '<span class="wd-time">' + ico('clock') + r.prepTime + ' Min.' + (r.servings ? ' · ' + fmtNum(r.servings, '') + ' Port.' : '') + '</span>' : '') +
     '</button>';
 }
 
@@ -1450,7 +1456,7 @@ function renderBook() {
         '<button class="fav' + (fav ? ' on' : '') + '" data-action="fav" data-id="' + esc(r.id) + '" aria-pressed="' + fav + '" aria-label="Favorit">' + bi('star') + '</button>' +
       '</div>' +
       '<h3>' + esc(r.title) + '</h3>' +
-      '<div class="rc-meta">' + (r.prepTime ? '<span>' + ico('clock') + r.prepTime + ' Min.</span>' : '') + '<span>' + ico('list') + r.ingredients.length + ' Zutaten</span></div>' +
+      '<div class="rc-meta">' + (r.prepTime ? '<span>' + ico('clock') + r.prepTime + ' Min.</span>' : '') + (r.servings ? '<span>' + ico('users') + servingsText(r) + '</span>' : '') + '<span>' + ico('list') + r.ingredients.length + ' Zutaten</span></div>' +
       '<div class="rc-foot">' +
         (p ? '<span class="where">' + ico('calendar') + p.map(function (x) { return x.text; }).join(', ') + '</span>' : '') +
         (lc ? '<span class="cooked">' + ico('check') + 'zuletzt gekocht ' + fmtShort(lc) + '</span>' : '') +
@@ -1479,6 +1485,12 @@ function qtyText(ing, f) {
   if (ing.amount == null) { return ing.unit || ''; }
   var n = fmtNum(ing.amount * f, ing.unit);
   return ing.unit ? n + ' ' + ing.unit : n;
+}
+/* „2 Portionen“, mit Faktor umgerechnet („3 Portionen“) */
+function servingsText(r, f) {
+  if (!r || !r.servings) { return ''; }
+  var n = r.servings * (f || 1);
+  return fmtNum(n, '') + (Math.abs(n - 1) < 1e-9 ? ' Portion' : ' Portionen');
 }
 function fmtFactor(f) { return String(f).replace('.', ',') + '×'; }
 function shortTitle(t) { return t.length > 26 ? t.slice(0, 24).replace(/\s+$/, '') + '…' : t; }
@@ -1520,7 +1532,7 @@ function openCook(id) {
     '<div class="cook-head">' +
       '<button class="btn back" data-action="cook-close">' + bi('chevL', 'Zurück') + '</button>' +
       '<div class="cook-title">' +
-        '<div class="eyebrow">' + esc(catLabel(r.category)) + (r.prepTime ? ' · ' + ico('clock') + ' ' + r.prepTime + ' Min.' : '') + (!state.currentIds[id] ? ' · Archiv' : '') + '</div>' +
+        '<div class="eyebrow">' + esc(catLabel(r.category)) + (r.prepTime ? ' · ' + ico('clock') + ' ' + r.prepTime + ' Min.' : '') + (r.servings ? ' · ' + ico('users') + ' ' + servingsText(r) : '') + (!state.currentIds[id] ? ' · Archiv' : '') + '</div>' +
         '<h2 title="' + esc(r.title) + '">' + esc(r.title) + '</h2>' +
       '</div>' +
       '<div class="cook-actions">' +
@@ -1571,7 +1583,10 @@ function renderCookIngredients() {
       (ing.note ? ' <span class="note">(' + esc(ing.note) + ')</span>' : '') + '</span></span></button></li>';
   }).join('') || '<li class="muted">Keine Zutaten hinterlegt.</li>';
   $$('#cook .seg button').forEach(function (b) { setClass(b, 'active', +b.getAttribute('data-f') === p.factor); });
-  $('#factorNote').textContent = p.factor !== 1 ? 'Mengen auf ' + fmtFactor(p.factor) + ' umgerechnet' : '';
+  var sv = servingsText(r, p.factor);
+  $('#factorNote').textContent = sv
+    ? 'Mengen für ' + sv + (p.factor !== 1 ? ' (' + fmtFactor(p.factor) + ')' : '')
+    : (p.factor !== 1 ? 'Mengen auf ' + fmtFactor(p.factor) + ' umgerechnet' : '');
   $('#ingCount').textContent = r.ingredients.length ? p.ing.length + ' von ' + r.ingredients.length + ' bereitgelegt' : '';
 }
 

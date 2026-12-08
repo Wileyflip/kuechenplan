@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#FAF8F5">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Küche">
 <meta name="format-detection" content="telephone=no">
 <title>Küche · Wochenplan</title>
@@ -868,7 +868,7 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
 
 /* ---------- Ruhemodus mit Foto ---------- */
 .amb-photo{position:absolute;top:0;right:0;bottom:0;left:0;background-size:cover;background-repeat:no-repeat;display:none;-webkit-animation:kenburns 90s ease-in-out infinite alternate;animation:kenburns 90s ease-in-out infinite alternate}
-.amb-photo:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(180deg,rgba(20,16,14,.30) 0%,rgba(20,16,14,0) 32%,rgba(20,16,14,0) 72%,rgba(20,16,14,.22) 100%)}
+.amb-photo:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(180deg,rgba(20,16,14,.55) 0%,rgba(20,16,14,.28) 7%,rgba(20,16,14,0) 32%,rgba(20,16,14,0) 72%,rgba(20,16,14,.22) 100%)}
 @-webkit-keyframes kenburns{from{-webkit-transform:scale(1)}to{-webkit-transform:scale(1.08)}}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08)}}
 .ambient.has-photo{background:#3A3430}
@@ -995,6 +995,18 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
   .meal-hero{-webkit-flex:1 1 100%;flex:1 1 100%}
   .today-top > .meal-hero.dinner{margin:16px 0 0}
 }
+
+/* ---------- iOS-Home-Bildschirm-App: Statusleiste liegt über der App ----------
+   Normal: grüner Streifen hinter Uhrzeit/Akku (weiße Schrift bleibt lesbar).
+   Ruhemodus: das Bild reicht bis ganz nach oben. Im Browser ist der Abstand 0. */
+.topbar{padding-top:env(safe-area-inset-top)!important;height:-webkit-calc(72px + env(safe-area-inset-top));height:calc(72px + env(safe-area-inset-top))}
+.topbar:before{content:"";position:absolute;left:0;right:0;top:0;height:env(safe-area-inset-top);background:#3F6D4D}
+.book-toolbar{top:-webkit-calc(72px + env(safe-area-inset-top));top:calc(72px + env(safe-area-inset-top))}
+.cook{top:-webkit-calc(72px + env(safe-area-inset-top));top:calc(72px + env(safe-area-inset-top))}
+.timer-panel{top:-webkit-calc(80px + env(safe-area-inset-top));top:calc(80px + env(safe-area-inset-top))}
+.modal,.alarm{padding-top:-webkit-calc(20px + env(safe-area-inset-top));padding-top:calc(20px + env(safe-area-inset-top))}
+.ambient{padding-top:-webkit-calc(5vh + env(safe-area-inset-top));padding-top:calc(5vh + env(safe-area-inset-top))}
+@media (min-width:701px) and (max-width:1023px){.topbar{height:auto;padding-top:-webkit-calc(10px + env(safe-area-inset-top))!important;padding-top:calc(10px + env(safe-area-inset-top))!important}}
 </style>
 </head>
 <body>

@@ -541,6 +541,142 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
   .tool + .tool{margin-left:3px}
 }
 
+/* ---------- Wochen-Navigation & Planen ---------- */
+.wk-nav{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.wk-nav > *{margin:3px 0 3px 8px}
+.wk-nav .icon-btn{width:46px;height:46px;min-height:46px}
+.wk-label{font-size:.95rem;color:#6F665E;white-space:nowrap;font-weight:600}
+.wk-label b{color:#2A2622;margin-right:6px;font-size:1.05rem}
+.wp-head{-webkit-align-items:center;align-items:center}
+.wk-empty{margin:0 0 12px;padding:16px 18px}
+.wk-empty p{margin-bottom:4px}
+.mh-top-right{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-shrink:0;flex-shrink:0}
+.mh-edit{width:44px;height:44px;min-height:44px;border-radius:50%;background:rgba(255,255,255,.8);border:1px solid #ECE5DC;color:#6F665E;margin-left:8px}
+.mh-edit .ic{width:20px;height:20px;vertical-align:middle}
+.wd-meal{-webkit-touch-callout:none}
+.wd-meal.none .wd-title{color:#8F867D;font-weight:600}
+.wd-meal.none .wd-title .ic{width:15px;height:15px;vertical-align:-3px}
+.plan-head{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between}
+.ph-title{margin:0 16px 8px 0}
+.ph-title p{margin-top:6px;font-size:.9rem}
+.plan-head .wk-nav{margin-bottom:6px}
+.plan-tools{width:100%;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:8px -5px 0}
+.plan-tools .btn{margin:0 5px 8px}
+.plan-grid{margin-top:14px;padding:8px 16px}
+.pg-row{display:-webkit-flex;display:flex;-webkit-align-items:stretch;align-items:stretch;padding:8px 0;border-top:1px solid #ECE5DC}
+.pg-row:first-child{border-top:0}
+.pg-row.is-past{opacity:.6}
+.pg-row.is-today .pg-day b{color:#3A6447}
+.pg-day{width:130px;-webkit-flex-shrink:0;flex-shrink:0;padding:6px 4px;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center}
+.pg-day b{font-size:1.05rem}
+.pg-day small{color:#6F665E;font-weight:600}
+.pg-h{-webkit-flex:1 1 0%;flex:1 1 0%;margin-left:10px;font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:#6F665E}
+.pg-h .ic{margin-right:6px;vertical-align:-4px}
+.plan-cell{-webkit-flex:1 1 0%;flex:1 1 0%;min-width:0;display:block;text-align:left;min-height:66px;padding:8px 10px;border-radius:14px;background:#FBEBE3;margin-left:10px;position:relative}
+.plan-cell.dinner{background:#E8F0EA}
+.plan-cell.empty{background:#FFFFFF;border:2px dashed #DCD3C8;color:#8F867D}
+.plan-cell:active{opacity:.85}
+.pc-dish{display:inline-block;-webkit-flex-shrink:0;flex-shrink:0;width:40px;height:40px;line-height:40px;text-align:center;border-radius:50%;background:rgba(255,255,255,.75)}
+.pc-dish .ic{vertical-align:middle}
+.pc-text{min-width:0}
+.pc-text b{display:block;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.98rem;line-height:1.25}
+.pc-text small{display:block;color:#6F665E;font-size:.78rem;font-weight:600;margin-top:2px}
+.plan-cell .chg{position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:#D97757}
+.edit-side > .card + .card{margin-top:16px}
+.import-card p{font-size:.9rem;margin:8px 0 10px}
+.import-card textarea{display:block;width:100%;height:130px;border:1px solid #ECE5DC;border-radius:12px;padding:10px;font:12.5px/1.45 Menlo,Consolas,monospace;background:#FDFBF8;resize:vertical}
+.file-btn{position:relative;overflow:hidden;cursor:pointer}
+.file-btn input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.my-recipes h3{font-size:1rem;margin:12px 0 6px}
+.my-recipes li{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding:6px 0;border-top:1px solid #ECE5DC}
+.my-recipes li span{min-width:0;font-weight:600;margin-right:10px}
+.rc-plan{width:48px;height:48px;min-height:48px;border-radius:14px;color:#8F867D;margin-left:auto}
+.rc-plan .ic{width:24px;height:24px}
+.rc-top .rc-plan + .fav{margin-left:2px}
+/* Rezeptauswahl & Einplanen */
+.pick-card{max-width:680px}
+.pk-sub{margin:-4px 0 10px;font-size:.92rem}
+.pick-card .search{margin:0 0 8px}
+.pk-chips .chip{min-height:46px}
+.pk-list{max-height:52vh;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:6px -6px 0;padding:0 6px 4px}
+.pk-item{display:block;width:100%;text-align:left;min-height:60px;padding:8px 10px;border-radius:14px;margin-bottom:4px;background:#FAF8F5}
+.pk-item:active{background:#F2EDE6}
+.pk-item.on{background:#E8F0EA;box-shadow:inset 0 0 0 2px #4A7C59}
+.pk-item .rc-dish{margin-right:0}
+.pk-text{-webkit-flex:1 1 0%;flex:1 1 0%;min-width:0}
+.pk-text b{display:block;font-size:1rem;line-height:1.25}
+.pk-text small{display:block;color:#6F665E;font-size:.78rem;font-weight:600;margin-top:2px}
+.pk-item > .bi > .ic{color:#3A6447}
+.pk-none,.pk-revert{background:#FFFFFF;border:1.5px dashed #DCD3C8;color:#6F665E;font-weight:700;min-height:50px}
+.sc-recipe{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;font-weight:700;font-size:1.05rem;margin:0 0 10px}
+.sc-recipe .rc-dish{margin-right:10px}
+.sc-top{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.sc-top > *{margin-bottom:6px}
+.sc-nav .icon-btn{width:46px;height:46px;min-height:46px}
+.sc-nav .icon-btn + .icon-btn{margin-left:6px}
+.sc-week{margin-top:10px}
+.sc-wk-head{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#6F665E;margin-bottom:4px}
+.sc-days{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -3px}
+.sc-day{width:-webkit-calc(14.2857% - 6px);width:calc(14.2857% - 6px);margin:3px;min-height:76px;border-radius:12px;background:#F2EDE6;padding:6px 4px;border:2px solid transparent;vertical-align:top}
+.sc-day b{display:block;font-size:.8rem}
+.sc-day span{display:block;font-size:.68rem;color:#6F665E;line-height:1.2;margin-top:3px;max-height:3.6em;overflow:hidden}
+.sc-day.today{border-color:#D97757}
+.sc-day.on{background:#E8F0EA;border-color:#4A7C59}
+.sc-day.on span{color:#3A6447;font-weight:800}
+.sc-day.past{opacity:.35}
+.sd-top{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-bottom:6px}
+.sd-top .sd-label{margin:0}
+.sd-day.past{opacity:.5}
+@media (max-width:700px){
+  .pg-row{-webkit-flex-wrap:wrap;flex-wrap:wrap}
+  .pg-head{display:none}
+  .pg-day{width:100%;-webkit-flex-direction:row;flex-direction:row;-webkit-align-items:baseline;align-items:baseline;-webkit-justify-content:flex-start;justify-content:flex-start}
+  .pg-day small{margin-left:8px}
+  .plan-cell{-webkit-flex:1 1 100%;flex:1 1 100%;margin:6px 0 0}
+  .plan-grid{padding:6px 12px}
+  .sc-day{width:-webkit-calc(25% - 6px);width:calc(25% - 6px)}
+  .wk-label{white-space:normal}
+  .wp-head h2{width:100%}
+}
+
+/* ---------- Weihnachtszeit (automatisch 1. Advent – 6. Januar) ---------- */
+.snow{position:fixed;top:0;right:0;bottom:0;left:0;overflow:hidden;pointer-events:none;display:none}
+.flake{position:absolute;top:-14px;display:block;border-radius:50%;background:#FFFFFF;will-change:transform;-webkit-animation:snowfall linear infinite;animation:snowfall linear infinite}
+@-webkit-keyframes snowfall{0%{-webkit-transform:translate3d(0,-20px,0)}50%{-webkit-transform:translate3d(18px,52vh,0)}100%{-webkit-transform:translate3d(-8px,108vh,0)}}
+@keyframes snowfall{0%{transform:translate3d(0,-20px,0)}50%{transform:translate3d(18px,52vh,0)}100%{transform:translate3d(-8px,108vh,0)}}
+.snow-home{z-index:30}
+.snow-home .flake{background:#AFC6D8;box-shadow:0 0 4px rgba(175,198,216,.9)}
+body.xmas.v-today .snow-home{display:block}
+body.cook-open .snow-home{display:none!important}
+.ambient .amb-snow{display:block;position:absolute;z-index:0}
+.amb-snow .flake{box-shadow:0 0 6px rgba(255,255,255,.75)}
+.amb-content{height:100%}
+.amb-wrap{position:relative;z-index:1}
+.amb-hint{z-index:1}
+body.xmas .day-panel{background:#3F6D4D;background:radial-gradient(circle at 82% 18%,rgba(255,255,255,.22) 0,rgba(255,255,255,.22) 1.5px,transparent 2.5px),radial-gradient(circle at 30% 70%,rgba(255,255,255,.16) 0,rgba(255,255,255,.16) 1px,transparent 2px),linear-gradient(160deg,#4F8B5F 0%,#2C5836 100%);background-size:64px 64px,90px 90px,auto}
+body.xmas .meal-hero.lunch{border-top-color:#B8322F}
+body.xmas .meal-hero.dinner{border-top-color:#2C5836}
+.quote-card.xmas{-webkit-flex-direction:row;flex-direction:row;color:#FFF3E6;background:#7E2A27;background:radial-gradient(circle at 15% 25%,rgba(255,255,255,.18) 0,rgba(255,255,255,.18) 1.5px,transparent 2.5px),radial-gradient(circle at 70% 75%,rgba(255,255,255,.12) 0,rgba(255,255,255,.12) 1px,transparent 2px),linear-gradient(150deg,#933330 0%,#5E1D1A 100%);background-size:80px 80px,110px 110px,auto}
+.quote-card.xmas:before{color:rgba(255,255,255,.07)}
+.quote-card.xmas .q-label{color:#F2C46D}
+.quote-card.xmas .q-text{color:#FFF3E6}
+.quote-card.xmas .q-nav .icon-btn{background:rgba(255,255,255,.14);color:#FFF3E6}
+.q-main{-webkit-flex:1 1 0%;flex:1 1 0%;min-width:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.q-wreath{-webkit-flex-shrink:0;flex-shrink:0;width:176px;margin-left:16px;text-align:center;-webkit-align-self:center;align-self:center;position:relative}
+.q-wreath b{display:block;color:#F2C46D;font-size:1.02rem;margin-top:2px}
+.q-wreath small{display:block;font-size:.8rem;color:#F3DCCB}
+.wreath{display:block;width:100%;height:auto}
+.wreath .flame{transform-box:fill-box;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;-webkit-animation:flicker 1.7s ease-in-out infinite;animation:flicker 1.7s ease-in-out infinite}
+@-webkit-keyframes flicker{0%,100%{-webkit-transform:scale(1,1)}30%{-webkit-transform:scale(.9,1.1)}60%{-webkit-transform:scale(1.06,.9)}}
+@keyframes flicker{0%,100%{transform:scale(1,1)}30%{transform:scale(.9,1.1)}60%{transform:scale(1.06,.9)}}
+.amb-advent{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:20px}
+.amb-advent .wreath{width:150px}
+.amb-advent > div{margin-left:16px}
+.amb-advent b{display:block;color:#F2C46D;font-size:1.25rem}
+.amb-advent small{display:block;color:#CDBFB0;font-size:.95rem}
+@media (max-width:620px){.quote-card.xmas{display:block}.q-wreath{width:150px;margin:0 auto 6px}}
+@media (prefers-reduced-motion:reduce){.snow{display:none!important}}
+
 /* ---------- Bearbeiten ---------- */
 .edit-layout{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start}
 .edit-main{-webkit-flex:1.65 1 0%;flex:1.65 1 0%;min-width:0}
@@ -663,7 +799,7 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
     <button class="tab" role="tab" aria-selected="false" data-action="view" data-view="book"><span class="bi"><i data-icon="book"></i><span class="lbl-long">Rezeptbuch</span><span class="lbl-short">Rezepte</span></span></button>
     <button class="tab" role="tab" aria-selected="false" data-action="view" data-view="shop"><span class="bi"><i data-icon="cart"></i><span class="lbl-long">Einkaufsliste</span><span class="lbl-short">Einkauf</span></span></button>
     <button class="tab" role="tab" aria-selected="false" data-action="view" data-view="cal"><span class="bi"><i data-icon="calendarDays"></i><span class="lbl-long">Kalender</span><span class="lbl-short">Kalender</span></span></button>
-    <button class="tab" role="tab" aria-selected="false" data-action="view" data-view="edit"><span class="bi"><i data-icon="edit"></i><span class="lbl-long">Plan bearbeiten</span><span class="lbl-short">Planen</span></span></button>
+    <button class="tab" role="tab" aria-selected="false" data-action="view" data-view="edit"><span class="bi"><i data-icon="edit"></i><span class="lbl-long">Wochen planen</span><span class="lbl-short">Planen</span></span></button>
   </nav>
   <div class="tools">
     <button class="tool" id="timerBtn" data-action="timer-open" title="Küchen-Timer"><span class="bi"><i data-icon="timer"></i><span class="tool-label" id="timerBtnLabel">Timer</span><span class="t-time" id="timerBtnTime" hidden></span></span><span class="t-count" id="timerBtnCount" hidden></span></button>
@@ -814,7 +950,39 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
   </div>
 </div>
 
-<div class="ambient" id="ambient" data-action="ambient-exit" hidden></div>
+<div class="modal" id="pickModal" hidden>
+  <div class="modal-card pick-card" role="dialog" aria-modal="true" aria-labelledby="pkHead">
+    <div class="modal-head">
+      <h2 id="pkHead">Gericht wählen</h2>
+      <button class="icon-btn" data-action="pick-close" aria-label="Schließen"><span class="bi"><i data-icon="x"></i></span></button>
+    </div>
+    <p class="muted pk-sub" id="pkSub"></p>
+    <label class="search"><i data-icon="search"></i><input id="pkSearch" type="search" placeholder="Rezept oder Zutat suchen …" autocomplete="off" autocorrect="off" autocapitalize="off"></label>
+    <div class="chips pk-chips" id="pkChips"></div>
+    <div class="pk-list" id="pkList"></div>
+  </div>
+</div>
+
+<div class="modal" id="schedModal" hidden>
+  <div class="modal-card ev-card" role="dialog" aria-modal="true" aria-labelledby="scHead">
+    <div class="modal-head">
+      <h2 id="scHead">Einplanen</h2>
+      <button class="icon-btn" data-action="sched-close" aria-label="Schließen"><span class="bi"><i data-icon="x"></i></span></button>
+    </div>
+    <div class="sc-recipe" id="scRecipe"></div>
+    <div class="sc-top">
+      <div class="seg" id="scSlot" role="group" aria-label="Mahlzeit"></div>
+      <div class="sc-nav">
+        <button class="icon-btn" id="scPrev" data-action="sched-prev" aria-label="Frühere Wochen"><span class="bi"><i data-icon="chevL"></i></span></button><button class="icon-btn" data-action="sched-next" aria-label="Spätere Wochen"><span class="bi"><i data-icon="chevR"></i></span></button>
+      </div>
+    </div>
+    <div id="scDays"></div>
+    <p class="muted" style="font-size:.85rem;margin-top:10px">Tippe auf einen Tag, um das Gericht dort einzuplanen.</p>
+  </div>
+</div>
+
+<div class="snow snow-home" id="snowHome" aria-hidden="true"></div>
+<div class="ambient" id="ambient" data-action="ambient-exit" hidden><div class="snow amb-snow" id="ambSnow" aria-hidden="true"></div><div class="amb-content" id="ambContent"></div></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -972,6 +1140,7 @@ var ICONS = {
   rain: '<path d="M7 15h10.5a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 6.6 7.3 3.9 3.9 0 0 0 7 15z"/><path d="M8.5 18l-1 2.5M12.5 18l-1 2.5M16.5 18l-1 2.5"/>',
   snow: '<path d="M7 15h10.5a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 6.6 7.3 3.9 3.9 0 0 0 7 15z"/><path d="M8 18.5h.01M12 18.5h.01M16 18.5h.01M10 21.5h.01M14 21.5h.01"/>',
   storm: '<path d="M7 15h10.5a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 6.6 7.3 3.9 3.9 0 0 0 7 15z"/><path d="M12.5 15.5l-2 3.5h3l-2 3.5"/>',
+  calendarPlus: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/>',
   gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
 };
 function ico(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[n] || '') + '</svg>'; }
@@ -1050,7 +1219,9 @@ var LS = {
   events: 'kueche.events.v1',   // Kalender-Termine – lokal bzw. über Supabase, nie in plan.json
   calMode: 'kueche.calmode.v1',
   sync: 'kueche.sync.v1',         // { url, key } – nur auf diesem Gerät, nie im Repository
-  syncBase: 'kueche.syncbase.v1'  // zuletzt abgeglichener Stand (Basis für den Dreiwege-Abgleich)
+  syncBase: 'kueche.syncbase.v1', // zuletzt abgeglichener Stand (Basis für den Dreiwege-Abgleich)
+  plans: 'kueche.plans.v1',       // eigene Wochenplanungen { "2026-W51": { monday: { lunch, dinner } } }
+  myRecipes: 'kueche.myrecipes.v1' // importierte / eigene Rezepte
 };
 var store = {
   get: function (k, def) {
@@ -1065,6 +1236,7 @@ var store = {
 };
 var SYNC_WATCH = {}, syncApplying = false;
 SYNC_WATCH[LS.events] = true; SYNC_WATCH[LS.shop] = true; SYNC_WATCH[LS.overrides] = true;
+SYNC_WATCH[LS.plans] = true; SYNC_WATCH[LS.myRecipes] = true;
 
 /* ---------- Toast ---------- */
 var toastTimer = null;
@@ -1084,7 +1256,7 @@ var state = {
   archive: {}, recipes: {}, currentIds: {},
   view: 'today', dayIndex: todayIndex(), today: todayISO(),
   filter: 'all', query: '', cookId: null, exportArchive: true,
-  quoteOffset: 0, weather: null,
+  quoteOffset: 0, weather: null, weekOffset: 0, planWeekOffset: 0, myIds: {},
   cal: { mode: 'week', anchor: todayISO(), selected: todayISO() }
 };
 function recipeList() { return Object.values(state.recipes); }
@@ -1126,27 +1298,44 @@ function normalizeRecipe(r) {
   out.steps = (isArray(r.steps) ? r.steps : []).map(function (s) { return typeof s === 'string' ? s : ((s && s.text) || ''); }).filter(Boolean);
   return out;
 }
-function normalizePlan(raw) {
-  if (!raw || typeof raw !== 'object' || isArray(raw)) { throw new Error('Ungültiges Format'); }
-  var recipes = (isArray(raw.recipes) ? raw.recipes : []).map(normalizeRecipe).filter(Boolean);
-  var wp = raw.weekPlan || {}, weekPlan = {};
+function normalizeWeek(wp) {
+  var out = {};
+  wp = wp || {};
   DAYS.forEach(function (d) {
     var e = wp[d.key] || wp[d.de] || wp[d.long] || {};
     var l = e.lunch != null ? e.lunch : (e.mittag != null ? e.mittag : null);
     var n = e.dinner != null ? e.dinner : (e.abend != null ? e.abend : null);
-    weekPlan[d.key] = { lunch: l, dinner: n };
+    out[d.key] = { lunch: l, dinner: n };
   });
-  return { updated: raw.updated || null, weekPlan: weekPlan, recipes: recipes };
+  return out;
+}
+function normalizePlan(raw) {
+  if (!raw || typeof raw !== 'object' || isArray(raw)) { throw new Error('Ungültiges Format'); }
+  var recipes = (isArray(raw.recipes) ? raw.recipes : []).map(normalizeRecipe).filter(Boolean);
+  var weeks = {}, weekPlan = null, legacyKey = null;
+  if (raw.weeks && typeof raw.weeks === 'object') {
+    Object.keys(raw.weeks).forEach(function (k) { if (/^\d{4}-W\d{1,2}$/.test(k)) { weeks[k.replace(/W(\d)$/, 'W0$1')] = normalizeWeek(raw.weeks[k]); } });
+  }
+  if (raw.weekPlan) {
+    // altes Format: eine Woche – gilt für die Woche von „updated“ (sonst die aktuelle)
+    weekPlan = normalizeWeek(raw.weekPlan);
+    legacyKey = raw.updated ? weekKeyOf(parseISO(raw.updated)) : currentWeekKey();
+    if (!weeks[legacyKey]) { weeks[legacyKey] = weekPlan; }
+  }
+  return { updated: raw.updated || null, weeks: weeks, weekPlan: weekPlan, legacyKey: legacyKey, recipes: recipes };
 }
 
+function getMyRecipes() { var m = store.get(LS.myRecipes, {}); return (m && typeof m === 'object' && !isArray(m)) ? m : {}; }
 function rebuildRecipes() {
-  var m = {}, arch = state.archive || {};
+  var m = {}, arch = state.archive || {}, mine = getMyRecipes();
   Object.keys(arch).forEach(function (k) {
     var e = arch[k], r = e && normalizeRecipe(e.recipe);
     if (r) { m[r.id] = r; }
   });
   state.currentIds = {};
   ((state.plan && state.plan.recipes) || []).forEach(function (r) { m[r.id] = r; state.currentIds[r.id] = true; });
+  state.myIds = {};
+  Object.keys(mine).forEach(function (k) { var r = normalizeRecipe(mine[k]); if (r) { m[r.id] = r; state.myIds[r.id] = true; } });
   state.recipes = m;
 }
 
@@ -1164,14 +1353,8 @@ function applyPlan(raw, source, fetchedAt) {
   });
   store.set(LS.archive, archive);
 
-  // Lokale Änderungen gehören zu genau einem Wochenplan
-  var ov = store.get(LS.overrides, null);
-  // (nur bei frisch geladenem Plan zurücksetzen – ein alter Offline-Stand darf synchronisierte Änderungen nicht löschen)
-  if (!ov || (ov.sig !== sig && source === 'network')) {
-    var had = ov && ov.days && Object.keys(ov.days).length;
-    store.set(LS.overrides, { sig: sig, days: {} });
-    if (had && hadPlan) { toast('Neuer Wochenplan geladen – lokale Änderungen der alten Woche wurden zurückgesetzt.'); }
-  }
+  // frühere lokale Änderungen der aktuellen Woche in die Wochenplanung übernehmen
+  migrateOverrides(plan);
 
   state.plan = plan; state.sig = sig; state.source = source; state.fetchedAt = fetchedAt;
   state.archive = archive; state.loadError = null;
@@ -1239,41 +1422,91 @@ function loadPlan(opts) {
   try { xhr.send(); } catch (e) { if (!done) { done = true; fail('Netzwerkfehler', false); } }
 }
 
-/* ---------- Wochenplan inkl. lokaler Änderungen ---------- */
-function getOverrides() { var s = store.get(LS.overrides, null); return (s && s.sig === state.sig) ? (s.days || {}) : {}; }
-function baseSlot(dayKey, slot) {
-  var wp = state.plan && state.plan.weekPlan;
-  var v = wp && wp[dayKey] ? wp[dayKey][slot] : null;
+/* ---------- Wochen (Schlüssel „2026-W51“) & Pläne ----------
+   plan.json liefert den Grundplan (weeks bzw. altes weekPlan),
+   eigene Planungen liegen in LS.plans (lokal + Supabase):
+   { "2026-W51": { "monday": { "lunch": "rezept-id", "dinner": null } } }       */
+function weekKeyOf(d) { return isoWeekYear(d) + '-W' + pad(isoWeek(d)); }
+function currentWeekKey() { return weekKeyOf(new Date()); }
+function mondayOfKey(key) {
+  var m = String(key || '').match(/^(\d{4})-W(\d{1,2})$/);
+  if (!m) { return mondayOfThisWeek(); }
+  var mon = mondayOf(new Date(+m[1], 0, 4));
+  mon.setDate(mon.getDate() + (+m[2] - 1) * 7);
+  return mon;
+}
+function shiftWeekKey(key, n) { var d = mondayOfKey(key); d.setDate(d.getDate() + 7 * n); return weekKeyOf(d); }
+function weekOffsetOf(key) { return Math.round((mondayOfKey(key) - mondayOfKey(currentWeekKey())) / (7 * 86400000)); }
+function dateOf(key, i) { var d = mondayOfKey(key); d.setDate(d.getDate() + i); return d; }
+function dayIdxOf(d) { return (d.getDay() + 6) % 7; }
+function weekNum(key) { return +String(key).slice(6); }
+function weekRelText(key) {
+  var c = currentWeekKey();
+  if (key === c) { return 'diese Woche'; }
+  if (key === shiftWeekKey(c, 1)) { return 'nächste Woche'; }
+  if (key === shiftWeekKey(c, -1)) { return 'letzte Woche'; }
+  return '';
+}
+function getPlans() { var p = store.get(LS.plans, {}); return (p && typeof p === 'object' && !isArray(p)) ? p : {}; }
+function fileSlot(key, dayKey, slot) {
+  var w = state.plan && state.plan.weeks && state.plan.weeks[key];
+  var v = w && w[dayKey] ? w[dayKey][slot] : null;
   return v == null ? null : v;
 }
-function effectiveWeek() {
-  var ov = getOverrides();
-  return DAYS.map(function (d) {
-    var o = ov[d.key] || {}, out = { changed: {} };
+function effectiveWeek(key) {
+  key = key || currentWeekKey();
+  var up = getPlans()[key] || {}, inFile = !!(state.plan && state.plan.weeks && state.plan.weeks[key]);
+  return DAYS.map(function (d, i) {
+    var o = up[d.key] || {}, out = { changed: {}, date: dateOf(key, i) };
     SLOTS.forEach(function (s) {
-      var key = s[0], base = baseSlot(d.key, key), has = hasOwn(o, key);
-      out[key] = has ? o[key] : base;
-      out.changed[key] = has && o[key] !== base;
+      var k = s[0], base = fileSlot(key, d.key, k), has = hasOwn(o, k);
+      out[k] = has ? o[k] : base;
+      out.changed[k] = inFile && has && o[k] !== base;
     });
     return out;
   });
 }
-function setOverride(dayKey, slot, id) {
-  var days = getOverrides(), base = baseSlot(dayKey, slot), entry = {}, k;
-  var cur = days[dayKey] || {};
-  for (k in cur) { if (hasOwn(cur, k)) { entry[k] = cur[k]; } }
-  if ((id || null) === base) { delete entry[slot]; } else { entry[slot] = id || null; }
-  if (Object.keys(entry).length) { days[dayKey] = entry; } else { delete days[dayKey]; }
-  store.set(LS.overrides, { sig: state.sig, days: days });
+function weekCount(key) {
+  var c = { planned: 0, changed: 0 };
+  effectiveWeek(key).forEach(function (w) {
+    SLOTS.forEach(function (s) { if (w[s[0]]) { c.planned++; } if (w.changed[s[0]]) { c.changed++; } });
+  });
+  return c;
+}
+function setSlot(key, dayKey, slot, id) {
+  var all = getPlans(), wk = all[key] || {}, day = wk[dayKey] || {}, base = fileSlot(key, dayKey, slot);
+  id = id || null;
+  if (id === base) { delete day[slot]; } else { day[slot] = id; }
+  if (Object.keys(day).length) { wk[dayKey] = day; } else { delete wk[dayKey]; }
+  if (Object.keys(wk).length) { all[key] = wk; } else { delete all[key]; }
+  store.set(LS.plans, all);
+}
+function setSlotByDate(iso, slot, id) { var d = parseISO(iso); setSlot(weekKeyOf(d), DAYS[dayIdxOf(d)].key, slot, id); }
+function slotByDate(iso) { var d = parseISO(iso); return effectiveWeek(weekKeyOf(d))[dayIdxOf(d)]; }
+/* frühere „lokale Änderungen“ (nur aktuelle Woche) einmalig in die Wochenplanung übernehmen */
+function migrateOverrides(plan) {
+  var ov = store.get(LS.overrides, null);
+  if (!plan || !plan.weekPlan || !ov || !ov.days || !Object.keys(ov.days).length) { return; }
+  if (ov.sig !== hash(JSON.stringify(plan.weekPlan))) { return; }
+  var all = getPlans(), wk = all[plan.legacyKey] || {};
+  Object.keys(ov.days).forEach(function (dk) {
+    var o = ov.days[dk] || {};
+    Object.keys(o).forEach(function (sl) { if (!wk[dk]) { wk[dk] = {}; } if (!hasOwn(wk[dk], sl)) { wk[dk][sl] = o[sl]; } });
+  });
+  all[plan.legacyKey] = wk;
+  store.set(LS.plans, all);
+  store.set(LS.overrides, { sig: null, days: {} });
 }
 function planPositions() {
-  var m = {};
-  effectiveWeek().forEach(function (w, i) {
-    SLOTS.forEach(function (s, j) {
-      var id = w[s[0]];
-      if (!id) { return; }
-      if (!m[id]) { m[id] = []; }
-      m[id].push({ order: i * 2 + j, text: DAYS[i].short + ' ' + s[1] });
+  var m = {}, c = currentWeekKey();
+  [c, shiftWeekKey(c, 1)].forEach(function (key, wi) {
+    effectiveWeek(key).forEach(function (w, i) {
+      SLOTS.forEach(function (s, j) {
+        var id = w[s[0]];
+        if (!id) { return; }
+        if (!m[id]) { m[id] = []; }
+        m[id].push({ order: wi * 100 + i * 2 + j, text: DAYS[i].short + (wi ? ' ' + fmtShort(w.date) : '') + ' ' + s[1] });
+      });
     });
   });
   return m;
@@ -1312,26 +1545,42 @@ function emptyPlanHTML() {
     '</div>';
 }
 
-function mealHero(slot, id, changed, dayIdx) {
+function todayWeekKey() { return shiftWeekKey(currentWeekKey(), state.weekOffset || 0); }
+function weekNavHTML(prefix, key, extra) {
+  var isNow = key === currentWeekKey(), rel = weekRelText(key);
+  return '<div class="wk-nav">' +
+    '<button class="icon-btn" data-action="' + prefix + '-prev" aria-label="Vorherige Woche">' + bi('chevL') + '</button>' +
+    '<span class="wk-label"><b>KW ' + weekNum(key) + '</b> ' + weekRangeText(mondayOfKey(key)) + (rel ? ' · ' + rel : '') + '</span>' +
+    '<button class="icon-btn" data-action="' + prefix + '-next" aria-label="Nächste Woche">' + bi('chevR') + '</button>' +
+    (!isNow ? '<button class="btn soft small" data-action="' + prefix + '-now">' + bi('', 'Diese Woche') + '</button>' : '') +
+    (extra || '') +
+    '</div>';
+}
+
+function mealHero(slot, id, changed, iso) {
   var label = slot === 'lunch' ? 'Mittagessen' : 'Abendessen';
   var icon = slot === 'lunch' ? ico('sun') : ico('moon');
   var btnClass = slot === 'lunch' ? 'terra' : 'primary';
   var chg = changed ? '<span class="tag">geändert</span>' : '';
+  var pick = ' data-date="' + iso + '" data-slot="' + slot + '"';
   if (!id) {
-    return '<div class="meal-hero ' + slot + ' empty" data-action="view" data-view="edit">' +
+    return '<div class="meal-hero ' + slot + ' empty" data-action="pick"' + pick + '>' +
       '<div class="meal-label">' + icon + label + chg + '</div>' +
       '<div class="meal-title">Nichts geplant</div>' +
-      '<span class="btn soft xl">' + bi('edit', 'Gericht auswählen') + '</span></div>';
+      '<span class="btn soft xl">' + bi('plus', 'Gericht auswählen') + '</span></div>';
   }
   var r = state.recipes[id];
   if (!r) {
-    return '<div class="meal-hero ' + slot + ' empty"><div class="meal-label">' + icon + label + '</div>' +
-      '<div class="meal-title">Rezept nicht gefunden</div><p class="muted">ID „' + esc(id) + '“ fehlt in plan.json.</p></div>';
+    return '<div class="meal-hero ' + slot + ' empty" data-action="pick"' + pick + '><div class="meal-label">' + icon + label + '</div>' +
+      '<div class="meal-title">Rezept nicht gefunden</div><p class="muted">ID „' + esc(id) + '“ fehlt.</p>' +
+      '<span class="btn soft xl">' + bi('edit', 'Anderes Gericht wählen') + '</span></div>';
   }
-  var done = cookedOn(id, isoDate(dateForIndex(dayIdx)));
+  var done = cookedOn(id, iso);
   var dish = dishIcon(r.title);
   return '<div class="meal-hero ' + slot + '" data-action="cook" data-id="' + esc(id) + '">' +
-    '<div class="meal-top"><div class="meal-label">' + icon + label + chg + '</div><span class="mh-dish">' + ico(dish) + '</span></div>' +
+    '<div class="meal-top"><div class="meal-label">' + icon + label + chg + '</div>' +
+      '<span class="mh-top-right"><button class="mh-edit" data-action="pick"' + pick + ' aria-label="Gericht ändern" title="Gericht ändern">' + ico('edit') + '</button>' +
+      '<span class="mh-dish">' + ico(dish) + '</span></span></div>' +
     '<div class="meal-title">' + esc(r.title) + '</div>' +
     '<div class="meta-row">' +
       (r.prepTime ? '<span>' + ico('clock') + r.prepTime + ' Min.</span>' : '') +
@@ -1344,14 +1593,15 @@ function mealHero(slot, id, changed, dayIdx) {
     '</div>';
 }
 
-function wdMeal(slot, id, changed) {
+function wdMeal(slot, id, changed, iso) {
   var label = slot === 'lunch' ? 'Mittag' : 'Abend';
+  var pick = ' data-date="' + iso + '" data-slot="' + slot + '"';
   if (!id) {
-    return '<button class="wd-meal none" data-action="view" data-view="edit"><span class="wd-slot">' + label + '</span><span class="wd-title">– nichts geplant –</span></button>';
+    return '<button class="wd-meal none" data-action="pick"' + pick + '><span class="wd-slot">' + label + '</span><span class="wd-title">' + ico('plus') + ' Gericht wählen</span></button>';
   }
   var r = state.recipes[id];
-  return '<button class="wd-meal ' + slot + '" data-action="cook" data-id="' + esc(id) + '">' +
-    (changed ? '<span class="chg" title="lokal geändert"></span>' : '') +
+  return '<button class="wd-meal ' + slot + '" data-action="' + (r ? 'cook' : 'pick') + '" data-id="' + esc(id) + '" data-long="1"' + pick + '>' +
+    (changed ? '<span class="chg" title="angepasst"></span>' : '') +
     '<span class="wd-slot">' + (r ? ico(dishIcon(r.title)) : '') + label + '</span>' +
     '<span class="wd-title">' + (r ? esc(r.title) : 'Rezept fehlt') + '</span>' +
     (r && r.prepTime ? '<span class="wd-time">' + ico('clock') + r.prepTime + ' Min.' + (r.servings ? ' · ' + fmtNum(r.servings, '') + ' Port.' : '') + '</span>' : '') +
@@ -1371,37 +1621,46 @@ function planStatusText() {
 
 function renderToday() {
   var el = $('#view-today');
-  if (!state.plan) { el.innerHTML = emptyPlanHTML(); return; }
-  var week = effectiveWeek(), ti = todayIndex(), i = state.dayIndex, d = DAYS[i], date = dateForIndex(i);
-  var rel = i === ti ? 'Heute' : i === ti + 1 ? 'Morgen' : i === ti - 1 ? 'Gestern' : '';
+  if (!state.plan && !recipeCount()) { el.innerHTML = emptyPlanHTML(); return; }
+  var key = todayWeekKey(), week = effectiveWeek(key), today = todayISO();
+  var i = state.dayIndex, d = DAYS[i], date = dateOf(key, i), iso = isoDate(date);
+  var rel = iso === today ? 'Heute' : iso === addDaysISO(today, 1) ? 'Morgen' : iso === addDaysISO(today, -1) ? 'Gestern' : '';
   var html = '<div class="today-top">' +
     '<div class="day-panel"><div>' +
       '<div class="dp-eyebrow">' + (rel ? '<span class="dp-rel">' + rel + '</span>' : '') + 'KW ' + isoWeek(date) + '</div>' +
       '<h1 class="dp-day">' + d.long + '</h1>' +
       '<div class="dp-date">' + fmtLong(date) + '</div>' +
     '</div><div class="dp-nav">' +
-      '<button class="dp-arrow" data-action="day-prev"' + (i === 0 ? ' disabled' : '') + ' aria-label="Vorheriger Tag">' + bi('chevL') + '</button>' +
-      '<button class="dp-today" data-action="day-today"' + (i === ti ? ' disabled' : '') + '>' + bi('', 'Heute') + '</button>' +
-      '<button class="dp-arrow" data-action="day-next"' + (i === 6 ? ' disabled' : '') + ' aria-label="Nächster Tag">' + bi('chevR') + '</button>' +
+      '<button class="dp-arrow" data-action="day-prev" aria-label="Vorheriger Tag">' + bi('chevL') + '</button>' +
+      '<button class="dp-today" data-action="day-today"' + (iso === today ? ' disabled' : '') + '>' + bi('', 'Heute') + '</button>' +
+      '<button class="dp-arrow" data-action="day-next" aria-label="Nächster Tag">' + bi('chevR') + '</button>' +
     '</div></div>' +
-    mealHero('lunch', week[i].lunch, week[i].changed.lunch, i) +
-    mealHero('dinner', week[i].dinner, week[i].changed.dinner, i) +
+    mealHero('lunch', week[i].lunch, week[i].changed.lunch, iso) +
+    mealHero('dinner', week[i].dinner, week[i].changed.dinner, iso) +
     '</div>' +
     '<div class="today-row2">' + todayEventsHTML() + quoteCardHTML() + '</div>' +
-    '<div class="section-head"><h2>Wochenplan</h2><p class="muted">Tippe auf ein Gericht, um den Kochmodus zu öffnen.</p></div>' +
-    '<div class="week-grid">';
+    '<div class="section-head wp-head"><h2>Wochenplan</h2>' +
+      weekNavHTML('week', key, '<button class="btn soft small" data-action="plan-week" data-week="' + key + '">' + bi('edit', 'Planen') + '</button>') +
+    '</div>';
+  if (!weekCount(key).planned) {
+    html += '<div class="card wk-empty"><p><b>Für KW ' + weekNum(key) + ' ist noch nichts geplant.</b> Tippe auf eine Kachel, um ein Gericht auszuwählen – oder:</p>' +
+      '<div class="btn-row"><button class="btn primary" data-action="plan-copy-direct" data-week="' + key + '">' + bi('copy', 'Vorwoche übernehmen') + '</button>' +
+      '<button class="btn soft" data-action="plan-suggest" data-week="' + key + '">' + bi('star', 'Vorschlag füllen') + '</button></div></div>';
+  }
+  html += '<div class="week-grid">';
   week.forEach(function (w, idx) {
-    var cls = 'wd' + (idx === ti ? ' is-today' : '') + (idx === i ? ' is-sel' : '');
+    var dIso = isoDate(w.date);
+    var cls = 'wd' + (dIso === today ? ' is-today' : '') + (idx === i ? ' is-sel' : '');
     html += '<div class="' + cls + '">' +
       '<button class="wd-head" data-action="select-day" data-day="' + idx + '">' +
-        '<span class="wd-name">' + DAYS[idx].short + '</span><span class="wd-date">' + fmtShort(dateForIndex(idx)) + '</span>' +
-        (idx === ti ? '<span class="wd-today">Heute</span>' : '') +
+        '<span class="wd-name">' + DAYS[idx].short + '</span><span class="wd-date">' + fmtShort(w.date) + '</span>' +
+        (dIso === today ? '<span class="wd-today">Heute</span>' : '') +
       '</button>' +
-      wdMeal('lunch', w.lunch, w.changed.lunch) +
-      wdMeal('dinner', w.dinner, w.changed.dinner) +
+      wdMeal('lunch', w.lunch, w.changed.lunch, dIso) +
+      wdMeal('dinner', w.dinner, w.changed.dinner, dIso) +
       '</div>';
   });
-  html += '</div><p class="plan-status">' + esc(planStatusText()) + '</p>';
+  html += '</div><p class="plan-status">Tippen = Kochmodus · ✎ oder lange drücken = Gericht ändern' + (planStatusText() ? ' · ' + esc(planStatusText()) : '') + '</p>';
   el.innerHTML = html;
 }
 
@@ -1410,7 +1669,7 @@ function renderToday() {
    ========================================================= */
 function renderBook() {
   var grid = $('#bookGrid');
-  $$('.chip').forEach(function (c) { setClass(c, 'active', c.getAttribute('data-filter') === state.filter); });
+  $$('#view-book .chip').forEach(function (c) { setClass(c, 'active', c.getAttribute('data-filter') === state.filter); });
   $('#searchClear').hidden = !state.query;
   if (!recipeCount()) {
     grid.innerHTML = '<div class="empty-state">' + (state.plan ? 'Noch keine Rezepte vorhanden.' : emptyPlanHTML()) + '</div>';
@@ -1452,7 +1711,8 @@ function renderBook() {
       '<div class="rc-top">' +
         '<span class="rc-dish">' + ico(dishIcon(r.title)) + '</span>' +
         '<span class="badge ' + catClass(r.category) + '">' + esc(catLabel(r.category)) + '</span>' +
-        (!state.currentIds[r.id] ? '<span class="badge archive">Archiv</span>' : '') +
+        (state.myIds[r.id] ? '<span class="badge archive">eigenes</span>' : !state.currentIds[r.id] ? '<span class="badge archive">Archiv</span>' : '') +
+        '<button class="rc-plan" data-action="sched" data-id="' + esc(r.id) + '" aria-label="Einplanen" title="Einplanen">' + bi('calendarPlus') + '</button>' +
         '<button class="fav' + (fav ? ' on' : '') + '" data-action="fav" data-id="' + esc(r.id) + '" aria-pressed="' + fav + '" aria-label="Favorit">' + bi('star') + '</button>' +
       '</div>' +
       '<h3>' + esc(r.title) + '</h3>' +
@@ -1742,48 +2002,53 @@ function fmtUnitQty(p) {
    edits   : angepasste Menge/Name/Kategorie berechneter Zutaten
    custom  : eigene Artikel { id, qty, name, group }                  */
 var SHOP_QUICK = [
-  { key: 'all',   label: 'Alle',     days: [0, 1, 2, 3, 4, 5, 6] },
-  { key: 'mo-mi', label: 'Mo–Mi',    days: [0, 1, 2] },
-  { key: 'do-so', label: 'Do–So',    days: [3, 4, 5, 6] },
-  { key: 'rest',  label: 'Ab heute', days: null }
+  { key: 'all',   label: 'Ganze Woche', days: [0, 1, 2, 3, 4, 5, 6] },
+  { key: 'mo-mi', label: 'Mo–Mi',       days: [0, 1, 2] },
+  { key: 'do-so', label: 'Do–So',       days: [3, 4, 5, 6] },
+  { key: 'rest',  label: 'Ab heute',    days: null }
 ];
-var shopUi = { editKey: null, resetArmed: false, resetTimer: null, hiddenOpen: false };
+var shopUi = { editKey: null, resetArmed: false, resetTimer: null, hiddenOpen: false, week: null };
 
-function allDays() { return [true, true, true, true, true, true, true]; }
-function defaultShop() { return { sig: state.sig, days: allDays(), checked: {}, hidden: {}, edits: {}, custom: [] }; }
+function weekDates(key, idxs) { return idxs.map(function (i) { return isoDate(dateOf(key, i)); }); }
+function restOfWeekDates() { var out = [], key = currentWeekKey(); for (var i = todayIndex(); i < 7; i++) { out.push(isoDate(dateOf(key, i))); } return out; }
+function defaultShop() { return { dates: weekDates(currentWeekKey(), [0, 1, 2, 3, 4, 5, 6]), checked: {}, hidden: {}, edits: {}, custom: [] }; }
 function parseQtyName(text) {
   var t = String(text || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
   var m = t.match(/^(\d+(?:[.,]\d+)?\s*(?:x|g|kg|ml|l|stk\.?|stück|pck\.?|päckchen|pakete?|packungen?|flaschen?|dosen?|gläser|glas|becher|bund|beutel|tüten?|rollen?|säcke?|sack|kisten?|netze?|tafeln?|scheiben?)?)\s+(.+)$/i);
   if (m) { return { qty: m[1].replace(/\s+$/, ''), name: m[2] }; }
   return { qty: '', name: t };
 }
-function quickDays(q) {
-  if (q.key === 'rest') { var t = todayIndex(), out = []; for (var i = t; i < 7; i++) { out.push(i); } return out; }
-  return q.days;
+function shopViewWeek() { return shopUi.week || currentWeekKey(); }
+function quickDates(q, key) { return q.key === 'rest' ? restOfWeekDates() : weekDates(key, q.days); }
+function selectedDates(shop) {
+  var seen = {}, out = [];
+  shop.dates.forEach(function (x) { if (/^\d{4}-\d{2}-\d{2}$/.test(x) && !seen[x]) { seen[x] = 1; out.push(x); } });
+  return out.sort();
 }
-function selectedDays(shop) { var out = []; for (var i = 0; i < 7; i++) { if (shop.days[i]) { out.push(i); } } return out; }
-function sameDays(a, b) { return a.length === b.length && a.join(',') === b.join(','); }
+function sameDays(a, b) { a = a.slice().sort(); b = b.slice().sort(); return a.length === b.length && a.join(',') === b.join(','); }
+function dayShortOf(iso) { var d = parseISO(iso); return DAYS[dayIdxOf(d)].short + ' ' + fmtShort(d); }
 function daysDesc(shop) {
-  var sel = selectedDays(shop), kw = ' (KW ' + isoWeek(new Date()) + ')';
+  var sel = selectedDates(shop);
   if (!sel.length) { return 'keine Tage gewählt'; }
-  if (sel.length === 7) { return 'ganze Woche' + kw; }
+  var k0 = weekKeyOf(parseISO(sel[0]));
+  if (sameDays(sel, weekDates(k0, [0, 1, 2, 3, 4, 5, 6]))) { return 'ganze KW ' + weekNum(k0); }
   var parts = [], start = sel[0], prev = sel[0];
   function flush() {
-    if (start === prev) { parts.push(DAYS[start].short); }
-    else if (prev === start + 1) { parts.push(DAYS[start].short); parts.push(DAYS[prev].short); }
-    else { parts.push(DAYS[start].short + '–' + DAYS[prev].short); }
+    if (start === prev) { parts.push(dayShortOf(start)); }
+    else if (addDaysISO(start, 1) === prev) { parts.push(dayShortOf(start)); parts.push(dayShortOf(prev)); }
+    else { parts.push(dayShortOf(start) + '–' + dayShortOf(prev)); }
   }
   for (var i = 1; i < sel.length; i++) {
-    if (sel[i] === prev + 1) { prev = sel[i]; } else { flush(); start = prev = sel[i]; }
+    if (sel[i] === addDaysISO(prev, 1)) { prev = sel[i]; } else { flush(); start = prev = sel[i]; }
   }
   flush();
-  return parts.join(', ') + kw;
+  return parts.join(', ');
 }
 
 function getShop() {
-  var s = store.get(LS.shop, null);
+  var s = store.get(LS.shop, null), changed = false;
   if (!s || typeof s !== 'object') {
-    s = defaultShop();
+    s = defaultShop(); changed = true;
     // eigene Punkte aus der alten Einkaufsliste übernehmen
     var old = store.get(LS.shopOld, null);
     if (old && isArray(old.custom)) {
@@ -1791,24 +2056,31 @@ function getShop() {
         if (c && c.text && !c.checked) { var pq = parseQtyName(c.text); s.custom.push({ id: c.id || uid(), qty: pq.qty, name: pq.name, group: c.group || classify(c.text, '') }); }
       });
     }
-    store.set(LS.shop, s);
   }
-  if (!isArray(s.days) || s.days.length !== 7) { s.days = allDays(); }
+  if (!isArray(s.dates)) {
+    // ältere Version: Wochentage (Mo–So) der aktuellen Woche → konkrete Daten
+    var ck = currentWeekKey();
+    if (isArray(s.days) && s.days.length === 7) { s.dates = []; s.days.forEach(function (on, i) { if (on) { s.dates.push(isoDate(dateOf(ck, i))); } }); }
+    else { s.dates = defaultShop().dates; }
+    changed = true;
+  }
+  if (hasOwn(s, 'days') || hasOwn(s, 'sig')) { delete s.days; delete s.sig; changed = true; }
   ['checked', 'hidden', 'edits'].forEach(function (k) { if (!s[k] || typeof s[k] !== 'object' || isArray(s[k])) { s[k] = {}; } });
   if (!isArray(s.custom)) { s.custom = []; }
-  if (state.sig && s.sig !== state.sig && state.source === 'network') {
-    // neuer Wochenplan: Auswahl, Häkchen und Anpassungen zurücksetzen, offene eigene Artikel behalten
+  var t = todayISO();
+  if (s.dates.length && s.dates.every(function (x) { return x < t; })) {
+    // gewählte Tage liegen alle in der Vergangenheit → neue Einkaufsrunde, offene eigene Artikel bleiben
     var keep = s.custom.filter(function (c) { var k = 'c:' + c.id; return !s.checked[k] && !s.hidden[k]; });
-    s = defaultShop(); s.custom = keep;
-    store.set(LS.shop, s);
+    s = defaultShop(); s.dates = restOfWeekDates(); s.custom = keep; changed = true;
   }
+  if (changed) { store.set(LS.shop, s); }
   return s;
 }
 function saveShop(s) { store.set(LS.shop, s); }
 function itemText(it) { return (it.pre ? it.pre + ' ' : '') + it.name + (it.post ? ' (' + it.post + ')' : ''); }
 
 function buildShopping(shop) {
-  var week = effectiveWeek(), map = {}, order = [];
+  var map = {}, order = [];
   function addRecipe(id, use) {
     var r = id && state.recipes[id];
     if (!r) { return; }
@@ -1824,9 +2096,14 @@ function buildShopping(shop) {
       if (it.uses.indexOf(use) < 0) { it.uses.push(use); }
     });
   }
-  selectedDays(shop).forEach(function (i) {
-    addRecipe(week[i].lunch, DAYS[i].short + ' Mittag');
-    addRecipe(week[i].dinner, DAYS[i].short + ' Abend');
+  var sel = selectedDates(shop), weeksCache = {};
+  var multi = sel.length > 0 && weekKeyOf(parseISO(sel[0])) !== weekKeyOf(parseISO(sel[sel.length - 1]));
+  sel.forEach(function (iso) {
+    var d = parseISO(iso), key = weekKeyOf(d), i = dayIdxOf(d);
+    var wk = weeksCache[key] || (weeksCache[key] = effectiveWeek(key));
+    var pre = DAYS[i].short + (multi ? ' ' + fmtShort(d) : '') + ' ';
+    addRecipe(wk[i].lunch, pre + 'Mittag');
+    addRecipe(wk[i].dinner, pre + 'Abend');
   });
   var items = order.map(function (k) {
     var it = map[k], c = it.canon, numParts = [], vague = false;
@@ -1878,11 +2155,11 @@ function renderShop() {
   if (!state.plan && !recipeCount()) { el.innerHTML = emptyPlanHTML(); return; }
   var prevInput = $('#shopInput'), prevVal = prevInput ? prevInput.value : '';
   var prevGroupEl = $('#shopGroup'), prevGroup = prevGroupEl ? prevGroupEl.value : 'auto';
-  var shop = getShop(), items = buildShopping(shop), week = effectiveWeek(), ti = todayIndex();
+  var shop = getShop(), items = buildShopping(shop);
   var visible = items.filter(function (x) { return !x.hidden; });
   var hiddenItems = items.filter(function (x) { return x.hidden; }).sort(byShopSort);
   var open = visible.filter(function (x) { return !x.done; }).length, done = visible.length - open;
-  var sel = selectedDays(shop);
+  var sel = selectedDates(shop);
 
   var html = '<div class="card shop-head">' +
       '<div class="shop-title"><h2>Einkaufsliste</h2>' +
@@ -1893,16 +2170,19 @@ function renderShop() {
       '</div>' +
     '</div>';
 
-  // Tage- & Mahlzeiten-Auswahl
-  html += '<div class="card shop-days"><div class="sd-label">Einkaufen für</div><div class="sd-wrap"><div class="sd-row">';
-  DAYS.forEach(function (d, i) {
-    var n = (week[i].lunch ? 1 : 0) + (week[i].dinner ? 1 : 0);
-    html += '<button class="sd-day' + (shop.days[i] ? ' on' : '') + (i === ti ? ' today' : '') + '" data-action="shop-day" data-i="' + i + '" aria-pressed="' + !!shop.days[i] + '">' +
-      '<b>' + d.short + '</b><span>' + fmtShort(dateForIndex(i)) + '</span><span>' + (n ? n + (n > 1 ? ' Gerichte' : ' Gericht') : '–') + '</span></button>';
+  // Tage- & Mahlzeiten-Auswahl (auch über Wochengrenzen)
+  var vk = shopViewWeek(), vweek = effectiveWeek(vk), tIso = todayISO();
+  html += '<div class="card shop-days"><div class="sd-top"><div class="sd-label">Einkaufen für</div>' + weekNavHTML('shop-week', vk, '') + '</div><div class="sd-wrap"><div class="sd-row">';
+  vweek.forEach(function (w, i) {
+    var iso = isoDate(w.date), on = sel.indexOf(iso) >= 0;
+    var n = (w.lunch ? 1 : 0) + (w.dinner ? 1 : 0);
+    html += '<button class="sd-day' + (on ? ' on' : '') + (iso === tIso ? ' today' : '') + (iso < tIso ? ' past' : '') + '" data-action="shop-day" data-date="' + iso + '" aria-pressed="' + on + '">' +
+      '<b>' + DAYS[i].short + '</b><span>' + fmtShort(w.date) + '</span><span>' + (n ? n + (n > 1 ? ' Gerichte' : ' Gericht') : '–') + '</span></button>';
   });
   html += '</div><div class="sd-quick">';
   SHOP_QUICK.forEach(function (q) {
-    html += '<button class="chip' + (sameDays(sel, quickDays(q)) ? ' active' : '') + '" data-action="shop-quick" data-q="' + q.key + '">' + bi('', q.label) + '</button>';
+    if (q.key === 'rest' && vk !== currentWeekKey()) { return; }
+    html += '<button class="chip' + (sameDays(sel, quickDates(q, vk)) ? ' active' : '') + '" data-action="shop-quick" data-q="' + q.key + '">' + bi('', q.label) + '</button>';
   });
   html += '</div></div></div>';
 
@@ -1983,14 +2263,16 @@ function shopRestore(key) {
   saveShop(s); renderShop();
   toast('„' + (it ? it.name : 'Artikel') + '“ ist wieder auf der Liste');
 }
-function shopDay(i) { var s = getShop(); s.days[i] = !s.days[i]; saveShop(s); renderShop(); }
+function shopDay(iso) {
+  var s = getShop(), i = s.dates.indexOf(iso);
+  if (i >= 0) { s.dates.splice(i, 1); } else { s.dates.push(iso); }
+  saveShop(s); renderShop();
+}
 function shopQuick(qkey) {
   var s = getShop(), q = null;
   SHOP_QUICK.forEach(function (x) { if (x.key === qkey) { q = x; } });
   if (!q) { return; }
-  var d = quickDays(q);
-  s.days = [false, false, false, false, false, false, false];
-  d.forEach(function (i) { s.days[i] = true; });
+  s.dates = quickDates(q, shopViewWeek());
   saveShop(s); renderShop();
 }
 function shopAdd() {
@@ -2115,32 +2397,6 @@ function closeModal() { $('#modal').hidden = true; }
    Ansicht: Wochenplan bearbeiten + Export
    ========================================================= */
 function byTitle(a, b) { return a.title < b.title ? -1 : a.title > b.title ? 1 : 0; }
-function selectOptions(sel, slot) {
-  var all = recipeList();
-  var groups = [
-    ['Mittags', all.filter(function (r) { return r.category === 'mittag'; })],
-    ['Abends', all.filter(function (r) { return r.category === 'abend'; })],
-    ['Sonstige', all.filter(function (r) { return r.category !== 'mittag' && r.category !== 'abend'; })]
-  ];
-  if (slot === 'dinner') { groups = [groups[1], groups[0], groups[2]]; }
-  var html = '<option value=""' + (!sel ? ' selected' : '') + '>– nichts geplant –</option>';
-  if (sel && !state.recipes[sel]) { html += '<option value="' + esc(sel) + '" selected>Unbekannt: ' + esc(sel) + '</option>'; }
-  groups.forEach(function (g) {
-    if (!g[1].length) { return; }
-    g[1].sort(byTitle);
-    html += '<optgroup label="' + g[0] + '">' + g[1].map(function (r) {
-      return '<option value="' + esc(r.id) + '"' + (r.id === sel ? ' selected' : '') + '>' + esc(r.title) + (state.currentIds[r.id] ? '' : ' (Archiv)') + '</option>';
-    }).join('') + '</optgroup>';
-  });
-  return html;
-}
-function edCell(dayKey, slot, id, changed) {
-  return '<div class="ed-cell' + (changed ? ' changed' : '') + '" data-label="' + (slot === 'lunch' ? 'Mittag' : 'Abend') + '">' +
-    '<div class="select-wrap"><select data-role="plan-select" data-day="' + dayKey + '" data-slot="' + slot + '" aria-label="' + (slot === 'lunch' ? 'Mittag' : 'Abend') + '">' + selectOptions(id, slot) + '</select>' + ico('chevD') + '</div>' +
-    (changed ? '<button class="icon-btn" data-action="reset-cell" data-day="' + dayKey + '" data-slot="' + slot + '" title="Original wiederherstellen" aria-label="Original wiederherstellen">' + bi('undo') + '</button>' : '') +
-    '</div>';
-}
-
 function cleanRecipe(r) {
   var o = { id: r.id, title: r.title, category: r.category, prepTime: r.prepTime }, k;
   for (k in r) {
@@ -2157,61 +2413,314 @@ function cleanRecipe(r) {
   return o;
 }
 function buildExport() {
-  var week = effectiveWeek(), weekPlan = {}, ordered = [], seen = {};
-  DAYS.forEach(function (d, i) { weekPlan[d.key] = { lunch: week[i].lunch, dinner: week[i].dinner }; });
-  week.forEach(function (w) {
-    [w.lunch, w.dinner].forEach(function (id) {
-      if (id && state.recipes[id] && !seen[id]) { seen[id] = true; ordered.push(state.recipes[id]); }
+  var keys = {}, fw = (state.plan && state.plan.weeks) || {}, up = getPlans(), weeks = {}, ordered = [], seen = {};
+  Object.keys(fw).forEach(function (k) { keys[k] = 1; });
+  Object.keys(up).forEach(function (k) { keys[k] = 1; });
+  Object.keys(keys).sort().forEach(function (k) {
+    var w = effectiveWeek(k), o = {}, any = false;
+    DAYS.forEach(function (d, i) {
+      o[d.key] = { lunch: w[i].lunch, dinner: w[i].dinner };
+      [w[i].lunch, w[i].dinner].forEach(function (id) {
+        if (!id) { return; }
+        any = true;
+        if (state.recipes[id] && !seen[id]) { seen[id] = true; ordered.push(state.recipes[id]); }
+      });
     });
+    if (any) { weeks[k] = o; }
   });
   recipeList().forEach(function (r) {
     if (seen[r.id]) { return; }
-    if (state.exportArchive || state.currentIds[r.id]) { seen[r.id] = true; ordered.push(r); }
+    if (state.exportArchive || state.currentIds[r.id] || state.myIds[r.id]) { seen[r.id] = true; ordered.push(r); }
   });
-  return { updated: todayISO(), weekPlan: weekPlan, recipes: ordered.map(cleanRecipe) };
+  return { updated: todayISO(), weeks: weeks, recipes: ordered.map(cleanRecipe) };
 }
 function exportText() { return JSON.stringify(buildExport(), null, 2); }
 function updateExportPreview() { var ta = $('#exportText'); if (ta) { ta.value = exportText(); } }
 
+/* =========================================================
+   Wochen planen: Planen-Tab, Rezeptauswahl, Einplanen, Import/Export
+   ========================================================= */
+var planUi = { armed: null, armTimer: null, delArmed: null, delTimer: null };
+function planWeekKey() { return shiftWeekKey(currentWeekKey(), state.planWeekOffset || 0); }
+function armPlan(what) {
+  planUi.armed = what; clearTimeout(planUi.armTimer);
+  planUi.armTimer = setTimeout(function () { planUi.armed = null; if (state.view === 'edit') { renderEdit(); } }, 4000);
+  renderEdit();
+}
+function planCopyPrev(key, direct) {
+  if (!direct && weekCount(key).planned && planUi.armed !== 'copy') { armPlan('copy'); return; }
+  planUi.armed = null;
+  var prev = effectiveWeek(shiftWeekKey(key, -1)), n = 0;
+  prev.forEach(function (w) { if (w.lunch) { n++; } if (w.dinner) { n++; } });
+  if (!n) { toast('Die Vorwoche ist leer – nichts zu übernehmen.'); renderAll(); return; }
+  DAYS.forEach(function (d, i) { SLOTS.forEach(function (s) { setSlot(key, d.key, s[0], prev[i][s[0]]); }); });
+  renderAll();
+  toast(n + ' Gerichte aus der Vorwoche übernommen');
+}
+function planClear(key) {
+  if (planUi.armed !== 'clear') { armPlan('clear'); return; }
+  planUi.armed = null;
+  DAYS.forEach(function (d) { SLOTS.forEach(function (s) { setSlot(key, d.key, s[0], null); }); });
+  renderAll(); toast('KW ' + weekNum(key) + ' geleert');
+}
+function planRevert(key) {
+  var all = getPlans(); delete all[key]; store.set(LS.plans, all);
+  renderAll(); toast('KW ' + weekNum(key) + ' wieder wie in plan.json');
+}
+function planSuggest(key) {
+  var week = effectiveWeek(key), used = {}, prevUsed = {}, list = recipeList(), n = 0;
+  week.forEach(function (w) { if (w.lunch) { used[w.lunch] = 1; } if (w.dinner) { used[w.dinner] = 1; } });
+  effectiveWeek(shiftWeekKey(key, -1)).forEach(function (w) { if (w.lunch) { prevUsed[w.lunch] = 1; } if (w.dinner) { prevUsed[w.dinner] = 1; } });
+  // Rezepte, die nur Reste verwerten, nicht zufällig einplanen
+  list = list.filter(function (r) { return !r.ingredients.some(function (g) { return RX_LEFTOVER.test(norm(g.name + ' ' + (g.note || ''))); }); });
+  DAYS.forEach(function (d, i) {
+    SLOTS.forEach(function (s) {
+      if (week[i][s[0]]) { return; }
+      var want = s[0] === 'lunch' ? 'mittag' : 'abend';
+      var tries = [
+        function (r) { return r.category === want && !used[r.id] && !prevUsed[r.id]; },
+        function (r) { return r.category === want && !used[r.id]; },
+        function (r) { return !used[r.id]; },
+        function () { return true; }
+      ], pool = [];
+      for (var t = 0; t < tries.length && !pool.length; t++) { pool = list.filter(tries[t]); }
+      if (!pool.length) { return; }
+      var r = pool[Math.floor(Math.random() * pool.length)];
+      used[r.id] = 1; setSlot(key, d.key, s[0], r.id); n++;
+    });
+  });
+  renderAll();
+  toast(n ? n + ' freie Mahlzeiten mit Vorschlägen gefüllt – antippen zum Ändern' : 'Alle Mahlzeiten sind schon geplant.');
+}
+
+function planCellHTML(key, i, slot, id, changed) {
+  var iso = isoDate(dateOf(key, i)), r = id && state.recipes[id];
+  return '<button class="plan-cell ' + slot + (id ? '' : ' empty') + '" data-action="pick" data-date="' + iso + '" data-slot="' + slot + '" data-label="' + (slot === 'lunch' ? 'Mittag' : 'Abend') + '">' +
+    '<span class="bi start"><span class="pc-dish">' + ico(r ? dishIcon(r.title) : 'plus') + '</span>' +
+    '<span class="pc-text"><b>' + (r ? esc(r.title) : (id ? 'Rezept fehlt' : 'Gericht wählen')) + '</b>' +
+    (r ? '<small>' + [r.prepTime ? r.prepTime + ' Min.' : '', servingsText(r)].filter(Boolean).join(' · ') + '</small>' : '') +
+    '</span></span>' + (changed ? '<span class="chg" title="angepasst"></span>' : '') + '</button>';
+}
+
 function renderEdit() {
   var el = $('#view-edit');
-  if (!recipeCount()) { el.innerHTML = emptyPlanHTML(); return; }
-  var week = effectiveWeek(), ti = todayIndex(), changes = 0, arch = archivedCount();
-  week.forEach(function (w) { if (w.changed.lunch) { changes++; } if (w.changed.dinner) { changes++; } });
-  var rows = '<div class="ed-row"><div class="ed-day"></div><div class="ed-h">' + ico('sun') + 'Mittag</div><div class="ed-h">' + ico('moon') + 'Abend</div></div>';
-  DAYS.forEach(function (d, i) {
-    rows += '<div class="ed-row">' +
-      '<div class="ed-day' + (i === ti ? ' is-today' : '') + '"><b>' + d.long + '</b><small>' + fmtShort(dateForIndex(i)) + (i === ti ? ' · heute' : '') + '</small></div>' +
-      edCell(d.key, 'lunch', week[i].lunch, week[i].changed.lunch) +
-      edCell(d.key, 'dinner', week[i].dinner, week[i].changed.dinner) +
+  if (!state.plan && !recipeCount()) { el.innerHTML = emptyPlanHTML(); return; }
+  var prevImp = $('#impText'), impVal = prevImp ? prevImp.value : '';
+  var key = planWeekKey(), week = effectiveWeek(key), today = todayISO(), cnt = weekCount(key);
+  var hasFileWeek = !!(state.plan && state.plan.weeks && state.plan.weeks[key]);
+  var mine = getMyRecipes(), mineIds = Object.keys(mine).sort(function (a, b) { return (mine[a].title || '') < (mine[b].title || '') ? -1 : 1; });
+  var arch = archivedCount();
+  var rows = '<div class="pg-row pg-head"><div class="pg-day"></div><div class="pg-h">' + ico('sun') + 'Mittag</div><div class="pg-h">' + ico('moon') + 'Abend</div></div>';
+  week.forEach(function (w, i) {
+    var iso = isoDate(w.date);
+    rows += '<div class="pg-row' + (iso === today ? ' is-today' : '') + (iso < today ? ' is-past' : '') + '">' +
+      '<div class="pg-day"><b>' + DAYS[i].long + '</b><small>' + fmtShort(w.date) + (iso === today ? ' · heute' : '') + '</small></div>' +
+      planCellHTML(key, i, 'lunch', w.lunch, w.changed.lunch) +
+      planCellHTML(key, i, 'dinner', w.dinner, w.changed.dinner) +
       '</div>';
   });
   el.innerHTML =
     '<div class="edit-layout">' +
-      '<div class="edit-main card">' +
-        '<div class="card-head"><div><h2>Wochenplan bearbeiten</h2>' +
-          '<p class="muted">Änderungen werden nur auf diesem Gerät gespeichert.' + (changes ? ' <b style="color:#B65A3C">' + changes + ' Änderung' + (changes > 1 ? 'en' : '') + ' aktiv.</b>' : '') + '</p></div>' +
-          (changes ? '<button class="btn soft" data-action="reset-all">' + bi('undo', 'Alle zurücksetzen') + '</button>' : '') +
-        '</div>' + rows +
-      '</div>' +
-      '<div class="edit-side card export">' +
-        '<h2>Exportieren</h2>' +
-        '<p class="muted">Aktueller Stand inklusive deiner Änderungen im <code>plan.json</code>-Format. Zum dauerhaften Übernehmen den Inhalt in die <code>plan.json</code> im GitHub-Repository einfügen.</p>' +
-        '<label class="check-row"><input type="checkbox" id="exportArchive"' + (state.exportArchive ? ' checked' : '') + '>Archiv-Rezepte mit exportieren' + (arch ? ' (' + arch + ')' : '') + '</label>' +
-        '<div class="btn-row">' +
-          '<button class="btn primary" data-action="export-copy">' + bi('copy', 'JSON kopieren') + '</button>' +
-          '<button class="btn soft" data-action="export-download">' + bi('download', 'Herunterladen') + '</button>' +
+      '<div class="edit-main">' +
+        '<div class="card plan-head">' +
+          '<div class="ph-title"><h2>Wochen planen</h2><p class="muted">' + cnt.planned + ' von 14 Mahlzeiten geplant' +
+            (cnt.changed && hasFileWeek ? ' · ' + cnt.changed + ' angepasst gegenüber plan.json' : '') + '</p></div>' +
+          weekNavHTML('plan-w', key, '') +
+          '<div class="plan-tools">' +
+            '<button class="btn ' + (planUi.armed === 'copy' ? 'danger confirm' : 'soft') + '" data-action="plan-copy" data-week="' + key + '">' + bi('copy', planUi.armed === 'copy' ? 'Plan wirklich überschreiben?' : 'Vorwoche übernehmen') + '</button>' +
+            '<button class="btn soft" data-action="plan-suggest" data-week="' + key + '">' + bi('star', 'Vorschlag füllen') + '</button>' +
+            '<button class="btn ' + (planUi.armed === 'clear' ? 'danger confirm' : 'soft') + '" data-action="plan-clear" data-week="' + key + '">' + bi('trash', planUi.armed === 'clear' ? 'Wirklich leeren?' : 'Woche leeren') + '</button>' +
+            (cnt.changed && hasFileWeek ? '<button class="btn soft" data-action="plan-revert" data-week="' + key + '">' + bi('undo', 'Wie in plan.json') + '</button>' : '') +
+          '</div>' +
         '</div>' +
-        '<details class="json-preview"><summary>JSON-Vorschau anzeigen</summary><textarea id="exportText" readonly spellcheck="false"></textarea></details>' +
-        '<div class="info-box">' +
-          '<div><b>Quelle:</b> ' + esc(planStatusText() || 'kein Plan geladen') + '</div>' +
-          '<div><b>Rezeptbuch:</b> ' + recipeCount() + ' Rezepte, davon ' + arch + ' im Archiv</div>' +
-          '<div><b>Offline-Start:</b> ' + esc(swStatusText()) + '</div>' +
+        '<div class="card plan-grid">' + rows + '</div>' +
+        '<p class="plan-status">Tippe auf eine Mahlzeit, um ein Gericht auszuwählen. Geplante Wochen werden auf allen Geräten abgeglichen.</p>' +
+      '</div>' +
+      '<div class="edit-side">' +
+        '<div class="card import-card"><h2>Importieren</h2>' +
+          '<p class="muted">Neue Rezepte und Wochenpläne als JSON einfügen oder als Datei wählen – im Format von <code>plan.json</code> (<code>recipes</code>, <code>weeks</code> oder <code>weekPlan</code>). Ein <code>weekPlan</code> ohne Woche landet in KW ' + weekNum(key) + '.</p>' +
+          '<textarea id="impText" spellcheck="false" placeholder=\'{ "recipes": [ … ], "weeks": { "2026-W51": { "monday": { "lunch": "…", "dinner": "…" } } } }\'></textarea>' +
+          '<div class="btn-row">' +
+            '<button class="btn primary" data-action="import-run">' + bi('download', 'Importieren') + '</button>' +
+            '<label class="btn soft file-btn">' + bi('copy', 'Datei wählen') + '<input type="file" id="impFile" accept=".json,application/json,text/plain"></label>' +
+          '</div>' +
+          (mineIds.length ? '<div class="my-recipes"><h3>Eigene / importierte Rezepte (' + mineIds.length + ')</h3><ul>' + mineIds.map(function (id) {
+            var armed = planUi.delArmed === id;
+            return '<li><span>' + esc(mine[id].title || id) + '</span><button class="btn small ' + (armed ? 'danger confirm' : 'soft') + '" data-action="myrec-del" data-id="' + esc(id) + '">' + bi('trash', armed ? 'Löschen?' : '') + '</button></li>';
+          }).join('') + '</ul></div>' : '') +
+        '</div>' +
+        '<div class="card export">' +
+          '<h2>Exportieren</h2>' +
+          '<p class="muted">Alle Wochen und Rezepte im <code>plan.json</code>-Format – zum Sichern oder um den Stand dauerhaft ins GitHub-Repository zu übernehmen.</p>' +
+          '<label class="check-row"><input type="checkbox" id="exportArchive"' + (state.exportArchive ? ' checked' : '') + '>Archiv-Rezepte mit exportieren' + (arch ? ' (' + arch + ')' : '') + '</label>' +
+          '<div class="btn-row">' +
+            '<button class="btn primary" data-action="export-copy">' + bi('copy', 'JSON kopieren') + '</button>' +
+            '<button class="btn soft" data-action="export-download">' + bi('download', 'Herunterladen') + '</button>' +
+          '</div>' +
+          '<details class="json-preview"><summary>JSON-Vorschau anzeigen</summary><textarea id="exportText" readonly spellcheck="false"></textarea></details>' +
+          '<div class="info-box">' +
+            '<div><b>Quelle:</b> ' + esc(planStatusText() || 'kein Plan geladen') + '</div>' +
+            '<div><b>Rezeptbuch:</b> ' + recipeCount() + ' Rezepte (' + mineIds.length + ' eigene, ' + arch + ' im Archiv)</div>' +
+            '<div><b>Offline-Start:</b> ' + esc(swStatusText()) + '</div>' +
+          '</div>' +
         '</div>' +
       '</div>' +
     '</div>';
+  if (impVal) { $('#impText').value = impVal; }
   updateExportPreview();
 }
+
+/* ---------- Import ---------- */
+function importData(text) {
+  var raw;
+  try { raw = JSON.parse(String(text || '').replace(/^﻿/, '')); }
+  catch (e) { toast('Das ist kein gültiges JSON – bitte prüfen.', 5000); return false; }
+  if (isArray(raw)) { raw = { recipes: raw }; }
+  else if (raw && raw.title && (raw.ingredients || raw.steps)) { raw = { recipes: [raw] }; }
+  if (!raw || typeof raw !== 'object') { toast('Unbekanntes Format.'); return false; }
+  var recs = (isArray(raw.recipes) ? raw.recipes : []).map(normalizeRecipe).filter(Boolean);
+  var mine = getMyRecipes();
+  recs.forEach(function (r) { mine[r.id] = cleanRecipe(r); });
+  if (recs.length) { store.set(LS.myRecipes, mine); rebuildRecipes(); }
+  var weeks = {};
+  if (raw.weeks && typeof raw.weeks === 'object') {
+    Object.keys(raw.weeks).forEach(function (k) { if (/^\d{4}-W\d{1,2}$/.test(k)) { weeks[k.replace(/W(\d)$/, 'W0$1')] = normalizeWeek(raw.weeks[k]); } });
+  }
+  if (raw.weekPlan && !Object.keys(weeks).length) { weeks[planWeekKey()] = normalizeWeek(raw.weekPlan); }
+  var missing = {}, wkCount = 0;
+  Object.keys(weeks).forEach(function (k) {
+    wkCount++;
+    DAYS.forEach(function (d) {
+      SLOTS.forEach(function (s) {
+        var id = weeks[k][d.key][s[0]];
+        if (id && !state.recipes[id]) { missing[id] = 1; }
+        setSlot(k, d.key, s[0], id || null);
+      });
+    });
+  });
+  if (!recs.length && !wkCount) { toast('Keine Rezepte oder Wochen im JSON gefunden.', 5000); return false; }
+  renderAll();
+  var miss = Object.keys(missing).length;
+  toast((recs.length ? recs.length + ' Rezept' + (recs.length > 1 ? 'e' : '') : '') + (recs.length && wkCount ? ' und ' : '') +
+    (wkCount ? wkCount + ' Woche' + (wkCount > 1 ? 'n' : '') : '') + ' importiert ✓' + (miss ? ' – ' + miss + ' Rezept-ID(s) fehlen noch' : ''), 6000);
+  return true;
+}
+function deleteMyRecipe(id) {
+  if (planUi.delArmed !== id) {
+    planUi.delArmed = id; clearTimeout(planUi.delTimer);
+    planUi.delTimer = setTimeout(function () { planUi.delArmed = null; if (state.view === 'edit') { renderEdit(); } }, 4000);
+    renderEdit(); return;
+  }
+  planUi.delArmed = null;
+  var mine = getMyRecipes(), title = mine[id] && mine[id].title;
+  delete mine[id]; store.set(LS.myRecipes, mine); rebuildRecipes(); renderAll();
+  toast('„' + (title || id) + '“ gelöscht');
+}
+
+/* ---------- Rezeptauswahl (Tippen auf eine Mahlzeit) ---------- */
+var pickUi = { date: null, slot: null, filter: 'slot', query: '' };
+function openPicker(iso, slot) {
+  if (!iso || !slot) { return; }
+  pickUi.date = iso; pickUi.slot = slot; pickUi.filter = 'slot'; pickUi.query = '';
+  var d = parseISO(iso);
+  $('#pkSearch').value = '';
+  $('#pkHead').textContent = (slot === 'lunch' ? 'Mittagessen' : 'Abendessen') + ' wählen';
+  $('#pkSub').textContent = fmtDayLong(d) + ' · KW ' + isoWeek(d);
+  closeTimerPanel();
+  renderPicker();
+  $('#pickModal').hidden = false;
+  $('#pkList').scrollTop = 0;
+}
+function closePicker() { $('#pickModal').hidden = true; try { if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } } catch (e) { /* egal */ } }
+function renderPicker() {
+  var d = parseISO(pickUi.date), key = weekKeyOf(d), di = dayIdxOf(d), slot = pickUi.slot;
+  var cur = effectiveWeek(key)[di], curId = cur[slot], base = fileSlot(key, DAYS[di].key, slot);
+  var want = slot === 'lunch' ? 'mittag' : 'abend', favs = getFavs();
+  var q = norm(pickUi.query.replace(/^\s+|\s+$/g, '')), words = q ? q.split(/\s+/) : [];
+  $('#pkChips').innerHTML = [['slot', slot === 'lunch' ? 'Mittags' : 'Abends'], ['all', 'Alle'], ['fav', 'Favoriten']].map(function (c) {
+    return '<button class="chip' + (pickUi.filter === c[0] ? ' active' : '') + '" data-action="pick-filter" data-f="' + c[0] + '">' + bi(c[0] === 'fav' ? 'star' : '', c[1]) + '</button>';
+  }).join('');
+  var list = recipeList().filter(function (r) {
+    if (!words.length) {
+      if (pickUi.filter === 'slot' && r.category !== want && r.id !== curId) { return false; }
+      if (pickUi.filter === 'fav' && favs.indexOf(r.id) < 0) { return false; }
+    }
+    if (words.length) {
+      var hay = norm([r.title, catLabel(r.category)].concat(r.ingredients.map(function (x) { return x.name; })).join(' '));
+      for (var w = 0; w < words.length; w++) { if (hay.indexOf(words[w]) < 0) { return false; } }
+    }
+    return true;
+  }).sort(function (a, b) {
+    if ((a.id === curId) !== (b.id === curId)) { return a.id === curId ? -1 : 1; }
+    var fa = favs.indexOf(a.id) >= 0, fb = favs.indexOf(b.id) >= 0;
+    if (fa !== fb) { return fa ? -1 : 1; }
+    return byTitle(a, b);
+  });
+  var html = '';
+  if (curId) { html += '<button class="pk-item pk-none" data-action="pick-set" data-id="">' + bi('x', 'Nichts planen') + '</button>'; }
+  if (cur.changed[slot]) {
+    var br = base && state.recipes[base];
+    html += '<button class="pk-item pk-revert" data-action="pick-revert">' + bi('undo', 'Wie in plan.json: ' + esc(br ? br.title : 'nichts geplant')) + '</button>';
+  }
+  html += list.map(function (r) {
+    var meta = [catLabel(r.category), r.prepTime ? r.prepTime + ' Min.' : '', servingsText(r), favs.indexOf(r.id) >= 0 ? '★ Favorit' : '', state.myIds[r.id] ? 'eigenes' : (!state.currentIds[r.id] ? 'Archiv' : '')].filter(Boolean).join(' · ');
+    return '<button class="pk-item' + (r.id === curId ? ' on' : '') + '" data-action="pick-set" data-id="' + esc(r.id) + '"><span class="bi start">' +
+      '<span class="rc-dish ' + catClass(r.category) + '">' + ico(dishIcon(r.title)) + '</span>' +
+      '<span class="pk-text"><b>' + esc(r.title) + '</b><small>' + esc(meta) + '</small></span>' +
+      (r.id === curId ? ico('check') : '') + '</span></button>';
+  }).join('');
+  if (!list.length) { html += '<p class="ev-empty">Keine passenden Rezepte' + (pickUi.filter !== 'all' && !words.length ? ' – tippe auf „Alle“.' : '.') + '</p>'; }
+  $('#pkList').innerHTML = html;
+}
+function pickSet(id) {
+  var iso = pickUi.date, slot = pickUi.slot, d = parseISO(iso), r = id && state.recipes[id];
+  setSlotByDate(iso, slot, id || null);
+  closePicker(); renderAll();
+  toast(DAYS[dayIdxOf(d)].short + ' ' + fmtShort(d) + ' ' + (slot === 'lunch' ? 'Mittag' : 'Abend') + ': ' + (r ? r.title : 'nichts geplant'));
+}
+function pickRevert() {
+  var d = parseISO(pickUi.date), key = weekKeyOf(d), dk = DAYS[dayIdxOf(d)].key;
+  setSlot(key, dk, pickUi.slot, fileSlot(key, dk, pickUi.slot));
+  closePicker(); renderAll(); toast('Wieder wie in plan.json');
+}
+
+/* ---------- Aus dem Rezeptbuch einplanen ---------- */
+var schedUi = { id: null, slot: 'dinner', offset: 0 };
+function openSched(id) {
+  var r = state.recipes[id];
+  if (!r) { return; }
+  schedUi.id = id; schedUi.slot = r.category === 'mittag' ? 'lunch' : 'dinner'; schedUi.offset = 0;
+  $('#scRecipe').innerHTML = '<span class="rc-dish ' + catClass(r.category) + '">' + ico(dishIcon(r.title)) + '</span><span>' + esc(r.title) + '</span>';
+  closeTimerPanel();
+  renderSched();
+  $('#schedModal').hidden = false;
+}
+function closeSched() { $('#schedModal').hidden = true; }
+function renderSched() {
+  var today = todayISO(), html = '';
+  $('#scSlot').innerHTML = SLOTS.map(function (s) {
+    return '<button class="' + (schedUi.slot === s[0] ? 'active' : '') + '" data-action="sched-slot" data-slot="' + s[0] + '">' + s[1] + '</button>';
+  }).join('');
+  for (var w = 0; w < 2; w++) {
+    var key = shiftWeekKey(currentWeekKey(), schedUi.offset + w), week = effectiveWeek(key), rel = weekRelText(key);
+    html += '<div class="sc-week"><div class="sc-wk-head">KW ' + weekNum(key) + ' · ' + weekRangeText(mondayOfKey(key)) + (rel ? ' · ' + rel : '') + '</div><div class="sc-days">';
+    week.forEach(function (day, i) {
+      var iso = isoDate(day.date), cur = day[schedUi.slot], r = cur && state.recipes[cur], past = iso < today;
+      html += '<button class="sc-day' + (past ? ' past' : '') + (iso === today ? ' today' : '') + (cur === schedUi.id ? ' on' : '') + '" data-action="sched-set" data-date="' + iso + '"' + (past ? ' disabled' : '') + '>' +
+        '<b>' + DAYS[i].short + ' ' + fmtShort(day.date) + '</b><span>' + (cur === schedUi.id ? '✓ eingeplant' : (r ? esc(r.title) : 'frei')) + '</span></button>';
+    });
+    html += '</div></div>';
+  }
+  $('#scDays').innerHTML = html;
+  $('#scPrev').disabled = schedUi.offset <= 0;
+}
+function schedSet(iso) {
+  var r = state.recipes[schedUi.id], d = parseISO(iso), slot = schedUi.slot;
+  setSlotByDate(iso, slot, schedUi.id);
+  closeSched(); renderAll();
+  toast('„' + (r ? r.title : '') + '“ eingeplant: ' + DAYS[dayIdxOf(d)].short + ' ' + fmtShort(d) + ' ' + (slot === 'lunch' ? 'Mittag' : 'Abend'));
+}
+
 function downloadExport() {
   var text = exportText(), a = document.createElement('a');
   if (!('download' in a) || !window.Blob || !window.URL || !URL.createObjectURL) {
@@ -2497,13 +3006,16 @@ function todayEventsHTML() {
     '</div>';
 }
 function quoteCardHTML() {
-  return '<div class="quote-card">' +
-    '<div class="q-label">Gedanke der Woche · KW ' + isoWeek(new Date()) + '</div>' +
+  var x = xmasInfo();
+  var main = '<div class="q-label">Gedanke der Woche · KW ' + isoWeek(new Date()) + '</div>' +
     '<div class="q-text">' + esc(currentQuote()) + '</div>' +
     '<div class="q-nav">' +
       '<button class="icon-btn" data-action="quote-prev" aria-label="Vorheriges Zitat">' + bi('chevL') + '</button>' +
       '<button class="icon-btn" data-action="quote-next" aria-label="Nächstes Zitat">' + bi('chevR') + '</button>' +
-    '</div></div>';
+    '</div>';
+  if (!x.on) { return '<div class="quote-card">' + main + '</div>'; }
+  return '<div class="quote-card xmas"><div class="q-main">' + main + '</div>' +
+    '<div class="q-wreath">' + wreathSVG(x.lit) + '<b>' + esc(x.label) + '</b><small>' + esc(x.sub) + '</small></div></div>';
 }
 function agendaHTML(list, emptyText) {
   if (!list.length) { return '<p class="ev-empty">' + emptyText + '</p>'; }
@@ -2806,7 +3318,7 @@ function deviceName() {
 
 /* ---------- Zustand ↔ flache Einträge (Basis für den Abgleich) ---------- */
 function syncCollect() {
-  return { events: store.get(LS.events, []), shop: store.get(LS.shop, null), overrides: store.get(LS.overrides, null) };
+  return { events: store.get(LS.events, []), shop: store.get(LS.shop, null), overrides: store.get(LS.overrides, null), plans: getPlans(), myRecipes: getMyRecipes() };
 }
 function flattenSync(d) {
   var f = {};
@@ -2825,16 +3337,27 @@ function flattenSync(d) {
   if (sh && typeof sh === 'object') {
     if (sh.sig != null) { f['sh:sig'] = JSON.stringify(sh.sig); }
     if (isArray(sh.days)) { f['sh:days'] = JSON.stringify(sh.days); }
+    if (isArray(sh.dates)) { f['sh:dates'] = JSON.stringify(sh.dates); }
     ['checked', 'hidden', 'edits'].forEach(function (m) {
       var mm = (sh[m] && typeof sh[m] === 'object') ? sh[m] : {};
       Object.keys(mm).forEach(function (k) { f['sh:' + m + ':' + k] = JSON.stringify(mm[k]); });
     });
     (isArray(sh.custom) ? sh.custom : []).forEach(function (c) { if (c && c.id) { f['sh:custom:' + c.id] = JSON.stringify(c); } });
   }
+  var pl = (d.plans && typeof d.plans === 'object') ? d.plans : {};
+  Object.keys(pl).forEach(function (wk) {
+    var w = pl[wk] || {};
+    Object.keys(w).forEach(function (dk) {
+      var o = w[dk] || {};
+      Object.keys(o).forEach(function (sl) { f['pl:' + wk + ':' + dk + ':' + sl] = JSON.stringify(o[sl]); });
+    });
+  });
+  var mr = (d.myRecipes && typeof d.myRecipes === 'object') ? d.myRecipes : {};
+  Object.keys(mr).forEach(function (id) { if (mr[id]) { f['rc:' + id] = JSON.stringify(mr[id]); } });
   return f;
 }
 function unflattenSync(f) {
-  var d = { events: [], overrides: { sig: null, days: {} }, shop: null }, shop = { sig: null, days: null, checked: {}, hidden: {}, edits: {}, custom: [] }, hasShop = false;
+  var d = { events: [], overrides: { sig: null, days: {} }, shop: null, plans: {}, myRecipes: {} }, shop = { checked: {}, hidden: {}, edits: {}, custom: [] }, hasShop = false;
   Object.keys(f).sort().forEach(function (k) {
     var v, m;
     try { v = JSON.parse(f[k]); } catch (e) { return; }
@@ -2843,11 +3366,14 @@ function unflattenSync(f) {
     else if ((m = k.match(/^ov:d:([^:]+):(.+)$/))) { if (!d.overrides.days[m[1]]) { d.overrides.days[m[1]] = {}; } d.overrides.days[m[1]][m[2]] = v; }
     else if (k === 'sh:sig') { shop.sig = v; hasShop = true; }
     else if (k === 'sh:days') { shop.days = v; hasShop = true; }
+    else if (k === 'sh:dates') { shop.dates = v; hasShop = true; }
+    else if ((m = k.match(/^pl:([^:]+):([^:]+):(.+)$/))) { if (!d.plans[m[1]]) { d.plans[m[1]] = {}; } if (!d.plans[m[1]][m[2]]) { d.plans[m[1]][m[2]] = {}; } d.plans[m[1]][m[2]][m[3]] = v; }
+    else if (k.indexOf('rc:') === 0) { d.myRecipes[k.slice(3)] = v; }
     else if ((m = k.match(/^sh:(checked|hidden|edits):(.*)$/))) { shop[m[1]][m[2]] = v; hasShop = true; }
     else if (k.indexOf('sh:custom:') === 0) { shop.custom.push(v); hasShop = true; }
   });
   d.events.sort(evCompare);
-  if (hasShop) { if (!isArray(shop.days) || shop.days.length !== 7) { shop.days = allDays(); } d.shop = shop; }
+  if (hasShop) { d.shop = shop; }
   return d;
 }
 function mergeSync(base, ours, theirs, oursWins) {
@@ -2876,7 +3402,11 @@ function applySync(flat) {
     store.set(LS.events, d.events);
     store.set(LS.overrides, d.overrides);
     if (d.shop) { store.set(LS.shop, d.shop); } else { store.remove(LS.shop); }
+    store.set(LS.plans, d.plans);
+    store.set(LS.myRecipes, d.myRecipes);
   } finally { syncApplying = false; }
+  rebuildRecipes();
+  if (state.plan) { migrateOverrides(state.plan); }
   renderAll();
 }
 
@@ -3040,7 +3570,7 @@ var IDLE_MS = 2 * 60 * 1000, lastActivity = Date.now(), ambientOn = false, ambie
 function markActivity() { lastActivity = Date.now(); }
 function canEnterAmbient() {
   if (ambientOn || state.cookId || alarms.length) { return false; }
-  if (!$('#modal').hidden || !$('#evModal').hidden || !$('#shopModal').hidden || !$('#syncModal').hidden) { return false; }
+  if (!$('#modal').hidden || !$('#evModal').hidden || !$('#shopModal').hidden || !$('#syncModal').hidden || !$('#pickModal').hidden || !$('#schedModal').hidden) { return false; }
   var a = document.activeElement;
   if (a && a !== document.body && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) { return false; }
   return true;
@@ -3055,9 +3585,9 @@ function enterAmbient() {
 function exitAmbient() {
   if (!ambientOn) { return; }
   ambientOn = false;
-  var a = $('#ambient'); a.hidden = true; a.innerHTML = '';
+  $('#ambient').hidden = true; $('#ambContent').innerHTML = '';
   markActivity();
-  if (state.dayIndex !== todayIndex()) { state.dayIndex = todayIndex(); renderToday(); }
+  if (state.dayIndex !== todayIndex() || state.weekOffset) { state.dayIndex = todayIndex(); state.weekOffset = 0; renderToday(); }
 }
 function ambMeal(slot, id) {
   var r = id && state.recipes[id];
@@ -3073,6 +3603,8 @@ function renderAmbient() {
     var info = weatherInfo(w.code, w.day);
     html += '<div class="amb-weather">' + ico(info[0]) + w.temp + ' °C' + (info[1] ? ' · ' + info[1] : '') + ' · Regensburg</div>';
   }
+  var xm = xmasInfo();
+  if (xm.on) { html += '<div class="amb-advent">' + wreathSVG(xm.lit) + '<div><b>' + esc(xm.label) + '</b><small>' + esc(xm.sub) + '</small></div></div>'; }
   html += '</div><div class="amb-quote"><small>Gedanke der Woche</small>' + esc(currentQuote()) + '</div></div>' +
     '<div class="amb-right">';
   if (state.plan) {
@@ -3091,8 +3623,72 @@ function renderAmbient() {
     }).join('') + '</div>';
   }
   html += '</div></div><div class="amb-hint">Tippe irgendwo, um zurückzukehren</div>';
-  $('#ambient').innerHTML = html;
+  $('#ambContent').innerHTML = html;
   ambientMinute = now.getMinutes();
+}
+
+/* =========================================================
+   Weihnachtszeit (1. Advent – 6. Januar): Schnee, Adventskranz
+   ========================================================= */
+function adventSundays(y) {
+  var d24 = new Date(y, 11, 24), fourth = new Date(y, 11, 24 - d24.getDay()), out = [];
+  for (var k = 3; k >= 0; k--) { out.push(new Date(fourth.getFullYear(), fourth.getMonth(), fourth.getDate() - 7 * k)); }
+  return out;
+}
+function xmasInfo(now) {
+  now = now || new Date();
+  var y = now.getFullYear(), m = now.getMonth(), dd = now.getDate(), t = new Date(y, m, dd);
+  if (m === 0 && dd <= 6) { return { on: true, lit: 4, label: 'Frohes neues Jahr!', sub: 'Schöne Zeit bis Dreikönig' }; }
+  var adv = adventSundays(y);
+  if (t < adv[0]) { return { on: false }; }
+  var lit = 0;
+  adv.forEach(function (s) { if (t >= s) { lit++; } });
+  var days = Math.round((new Date(y, 11, 24) - t) / 86400000);
+  if (days > 0) { return { on: true, lit: lit, label: lit + '. Advent', sub: days === 1 ? 'Morgen ist Heiligabend!' : 'Noch ' + days + ' Tage bis Heiligabend' }; }
+  if (dd <= 26) { return { on: true, lit: 4, label: 'Frohe Weihnachten!', sub: dd === 24 ? 'Heiligabend' : (dd - 24) + '. Weihnachtsfeiertag' }; }
+  return { on: true, lit: 4, label: 'Schöne Feiertage', sub: 'Bald beginnt das neue Jahr' };
+}
+function wreathSVG(lit) {
+  var s = '<svg class="wreath" viewBox="0 0 200 122" aria-hidden="true">';
+  s += '<ellipse cx="100" cy="96" rx="82" ry="19" fill="none" stroke="#2B5634" stroke-width="17"/>';
+  s += '<ellipse cx="100" cy="96" rx="82" ry="19" fill="none" stroke="#3F7B4C" stroke-width="8" stroke-dasharray="2 6" stroke-linecap="round"/>';
+  s += '<ellipse cx="100" cy="93" rx="80" ry="17" fill="none" stroke="#5C9A68" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/>';
+  [[28, 90], [58, 112], [100, 115], [142, 112], [172, 90], [76, 79], [124, 79]].forEach(function (b) {
+    s += '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="3.6" fill="#C0392B"/><circle cx="' + (b[0] - 1) + '" cy="' + (b[1] - 1.2) + '" r="1" fill="#F5B7B1"/>';
+  });
+  // Reihenfolge des Anzündens: hinten links, vorne rechts, hinten rechts, vorne links
+  var candles = [[56, 86, 0], [144, 86, 2], [82, 101, 3], [118, 101, 1]];
+  candles.forEach(function (c) {
+    var x = c[0], base = c[1], top = base - 42, on = c[2] < lit;
+    if (on) {
+      s += '<circle cx="' + x + '" cy="' + (top - 9) + '" r="11" fill="#F6C453" opacity=".22"/>';
+      s += '<path class="flame" d="M' + x + ' ' + (top - 17) + 'C' + (x + 6) + ' ' + (top - 9) + ' ' + (x + 5) + ' ' + (top - 2) + ' ' + x + ' ' + (top - 1) + 'C' + (x - 5) + ' ' + (top - 2) + ' ' + (x - 6) + ' ' + (top - 9) + ' ' + x + ' ' + (top - 17) + 'Z" fill="#F6C453"/>';
+    }
+    s += '<line x1="' + x + '" y1="' + top + '" x2="' + x + '" y2="' + (top - 4) + '" stroke="#3B2F28" stroke-width="1.6"/>';
+    s += '<rect x="' + (x - 7) + '" y="' + top + '" width="14" height="42" rx="3" fill="#B8322F"/>';
+    s += '<rect x="' + (x - 5) + '" y="' + (top + 3) + '" width="3" height="34" rx="1.5" fill="#D9584F" opacity=".8"/>';
+  });
+  return s + '</svg>';
+}
+function snowHTML(n, big) {
+  var h = '';
+  for (var i = 0; i < n; i++) {
+    var size = big ? 3 + Math.random() * 6 : 2.5 + Math.random() * 4;
+    var dur = (big ? 9 : 14) + Math.random() * 10, delay = -Math.random() * dur;
+    var left = Math.random() * 100, op = big ? 0.45 + Math.random() * 0.5 : 0.35 + Math.random() * 0.45;
+    h += '<i class="flake" style="left:' + left.toFixed(2) + '%;width:' + size.toFixed(1) + 'px;height:' + size.toFixed(1) + 'px;opacity:' + op.toFixed(2) +
+      ';-webkit-animation-duration:' + dur.toFixed(1) + 's;animation-duration:' + dur.toFixed(1) + 's;-webkit-animation-delay:' + delay.toFixed(1) + 's;animation-delay:' + delay.toFixed(1) + 's"></i>';
+  }
+  return h;
+}
+var xmasOn = null;
+function updateSeason() {
+  var x = xmasInfo(), on = !!x.on;
+  if (on === xmasOn) { return; }
+  xmasOn = on;
+  setClass(document.body, 'xmas', on);
+  $('#snowHome').innerHTML = on ? snowHTML(18, false) : '';
+  $('#ambSnow').innerHTML = on ? snowHTML(55, true) : '';
 }
 
 /* =========================================================
@@ -3109,6 +3705,7 @@ function setView(v) {
   if (state.cookId) { closeCook(); }
   closeTimerPanel();
   state.view = v;
+  ['today', 'book', 'shop', 'cal', 'edit'].forEach(function (n) { setClass(document.body, 'v-' + n, n === v); });
   $$('.view').forEach(function (s) { s.hidden = s.getAttribute('data-view') !== v; });
   $$('.tab').forEach(function (t) { var on = t.getAttribute('data-view') === v; setClass(t, 'active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
   if (v === 'shop') { renderShop(); }
@@ -3120,7 +3717,7 @@ function tickClock() {
   $('#clockTime').textContent = hm;
   $('#clockDate').textContent = fmtTop(now);
   var t = todayISO();
-  if (t !== state.today) { state.today = t; state.dayIndex = todayIndex(); state.quoteOffset = 0; renderAll(); }
+  if (t !== state.today) { state.today = t; state.dayIndex = todayIndex(); state.weekOffset = 0; state.quoteOffset = 0; updateSeason(); renderAll(); }
   if (ambientOn) {
     if (now.getMinutes() !== ambientMinute) { renderAmbient(); }
     else { var at = $('#ambTime'); if (at) { at.textContent = hm; } }
@@ -3134,9 +3731,37 @@ function tickClock() {
    ========================================================= */
 var actions = {
   'view': function (el) { setView(el.getAttribute('data-view')); },
-  'day-prev': function () { if (state.dayIndex > 0) { state.dayIndex--; renderToday(); } },
-  'day-next': function () { if (state.dayIndex < 6) { state.dayIndex++; renderToday(); } },
-  'day-today': function () { state.dayIndex = todayIndex(); renderToday(); },
+  'day-prev': function () { if (state.dayIndex > 0) { state.dayIndex--; } else { state.weekOffset--; state.dayIndex = 6; } renderToday(); },
+  'day-next': function () { if (state.dayIndex < 6) { state.dayIndex++; } else { state.weekOffset++; state.dayIndex = 0; } renderToday(); },
+  'day-today': function () { state.dayIndex = todayIndex(); state.weekOffset = 0; renderToday(); },
+  'week-prev': function () { state.weekOffset--; renderToday(); },
+  'week-next': function () { state.weekOffset++; renderToday(); },
+  'week-now': function () { state.weekOffset = 0; state.dayIndex = todayIndex(); renderToday(); },
+  'plan-week': function (el) { state.planWeekOffset = weekOffsetOf(el.getAttribute('data-week')); setView('edit'); renderEdit(); },
+  'plan-w-prev': function () { state.planWeekOffset = (state.planWeekOffset || 0) - 1; planUi.armed = null; renderEdit(); },
+  'plan-w-next': function () { state.planWeekOffset = (state.planWeekOffset || 0) + 1; planUi.armed = null; renderEdit(); },
+  'plan-w-now': function () { state.planWeekOffset = 0; planUi.armed = null; renderEdit(); },
+  'plan-copy': function (el) { planCopyPrev(el.getAttribute('data-week'), false); },
+  'plan-copy-direct': function (el) { planCopyPrev(el.getAttribute('data-week'), true); },
+  'plan-suggest': function (el) { planSuggest(el.getAttribute('data-week')); },
+  'plan-clear': function (el) { planClear(el.getAttribute('data-week')); },
+  'plan-revert': function (el) { planRevert(el.getAttribute('data-week')); },
+  'pick': function (el) { openPicker(el.getAttribute('data-date'), el.getAttribute('data-slot')); },
+  'pick-close': function () { closePicker(); },
+  'pick-set': function (el) { pickSet(el.getAttribute('data-id')); },
+  'pick-revert': function () { pickRevert(); },
+  'pick-filter': function (el) { pickUi.filter = el.getAttribute('data-f'); renderPicker(); },
+  'sched': function (el) { openSched(el.getAttribute('data-id')); },
+  'sched-close': function () { closeSched(); },
+  'sched-slot': function (el) { schedUi.slot = el.getAttribute('data-slot'); renderSched(); },
+  'sched-set': function (el) { schedSet(el.getAttribute('data-date')); },
+  'sched-prev': function () { if (schedUi.offset > 0) { schedUi.offset--; renderSched(); } },
+  'sched-next': function () { schedUi.offset++; renderSched(); },
+  'import-run': function () { if (importData($('#impText').value)) { $('#impText').value = ''; renderEdit(); } },
+  'myrec-del': function (el) { deleteMyRecipe(el.getAttribute('data-id')); },
+  'shop-week-prev': function () { shopUi.week = shiftWeekKey(shopViewWeek(), -1); renderShop(); },
+  'shop-week-next': function () { shopUi.week = shiftWeekKey(shopViewWeek(), 1); renderShop(); },
+  'shop-week-now': function () { shopUi.week = null; renderShop(); },
   'select-day': function (el) { state.dayIndex = +el.getAttribute('data-day'); renderToday(); window.scrollTo(0, 0); },
   'cook': function (el) { openCook(el.getAttribute('data-id')); },
   'cook-close': function () { closeCook(); },
@@ -3168,11 +3793,6 @@ var actions = {
   'wake': function () { toggleWake(); },
   'reload': function () { loadPlan({ manual: true }); },
   'fullscreen': function () { toggleFullscreen(); },
-  'reset-cell': function (el) {
-    var d = el.getAttribute('data-day'), s = el.getAttribute('data-slot');
-    setOverride(d, s, baseSlot(d, s)); renderAll(); toast('Original wiederhergestellt');
-  },
-  'reset-all': function () { store.set(LS.overrides, { sig: state.sig, days: {} }); renderAll(); toast('Alle Änderungen zurückgesetzt'); },
   'export-copy': function () { copyText(exportText(), 'JSON in die Zwischenablage kopiert ✓', 'plan.json kopieren'); },
   'export-download': function () { downloadExport(); },
   'shop-check': function (el) { shopCheck(el.getAttribute('data-key')); },
@@ -3182,7 +3802,7 @@ var actions = {
   'shop-edit-close': function () { closeShopEdit(); },
   'shop-edit-save': function () { saveShopEdit(); },
   'shop-edit-restore': function () { restoreShopEdit(); },
-  'shop-day': function (el) { shopDay(+el.getAttribute('data-i')); },
+  'shop-day': function (el) { shopDay(el.getAttribute('data-date')); },
   'shop-quick': function (el) { shopQuick(el.getAttribute('data-q')); },
   'shop-hidden-toggle': function () { shopUi.hiddenOpen = !shopUi.hiddenOpen; renderShop(); },
   'shop-add': function () { shopAdd(); },
@@ -3227,7 +3847,21 @@ function onUserGesture() {
 }
 
 function bindEvents() {
+  var longPress = { timer: null, until: 0 };
+  function longTarget(e) { var t = e.target; if (t && t.nodeType !== 1) { t = t.parentNode; } return t && t.closest ? t.closest('[data-long]') : null; }
+  function fireLong(el) { longPress.until = Date.now() + 450; if (navigator.vibrate) { navigator.vibrate(15); } openPicker(el.getAttribute('data-date'), el.getAttribute('data-slot')); }
+  document.addEventListener('touchstart', function (e) {
+    clearTimeout(longPress.timer);
+    var el = longTarget(e);
+    if (el) { longPress.timer = setTimeout(function () { fireLong(el); }, 550); }
+  }, false);
+  ['touchend', 'touchmove', 'touchcancel'].forEach(function (n) { document.addEventListener(n, function () { clearTimeout(longPress.timer); }, false); });
+  document.addEventListener('contextmenu', function (e) {
+    var el = longTarget(e);
+    if (el) { e.preventDefault(); if (Date.now() > longPress.until) { fireLong(el); } }
+  }, false);
   document.addEventListener('click', function (e) {
+    if (Date.now() < longPress.until) { e.preventDefault(); return; }
     var t = e.target;
     if (t && t.nodeType !== 1) { t = t.parentNode; }
     var el = t && t.closest ? t.closest('[data-action]') : null;
@@ -3246,7 +3880,9 @@ function bindEvents() {
     if (isEnter && t && (t.id === 'seQty' || t.id === 'seName')) { e.preventDefault(); saveShopEdit(); return; }
     if (isEnter && t && (t.id === 'syUrl' || t.id === 'syKey')) { e.preventDefault(); saveSyncSettings(); return; }
     if (isEsc) {
-      if (!$('#syncModal').hidden) { closeSyncSettings(); }
+      if (!$('#pickModal').hidden) { closePicker(); }
+      else if (!$('#schedModal').hidden) { closeSched(); }
+      else if (!$('#syncModal').hidden) { closeSyncSettings(); }
       else if (!$('#shopModal').hidden) { closeShopEdit(); }
       else if (!$('#evModal').hidden) { closeEventEditor(); }
       else if (!$('#modal').hidden) { closeModal(); }
@@ -3260,14 +3896,18 @@ function bindEvents() {
   }, false);
   document.addEventListener('change', function (e) {
     var t = e.target;
-    if (t.matches('select[data-role="plan-select"]')) {
-      setOverride(t.getAttribute('data-day'), t.getAttribute('data-slot'), t.value || null);
-      renderAll(); toast('Wochenplan geändert (nur auf diesem Gerät)');
+    if (t.id === 'impFile' && t.files && t.files[0]) {
+      var reader = new FileReader();
+      reader.onload = function () { $('#impText').value = String(reader.result || ''); if (importData(reader.result)) { $('#impText').value = ''; renderEdit(); } };
+      reader.onerror = function () { toast('Datei konnte nicht gelesen werden.'); };
+      reader.readAsText(t.files[0]);
+      t.value = '';
     } else if (t.id === 'exportArchive') {
       state.exportArchive = t.checked; updateExportPreview();
     }
   }, false);
   $('#search').addEventListener('input', function (e) { state.query = e.target.value; renderBook(); }, false);
+  $('#pkSearch').addEventListener('input', function (e) { pickUi.query = e.target.value; renderPicker(); }, false);
   // iOS: :active-Zustände aktivieren, Aktivität für den Ruhemodus merken, Audio entsperren
   document.addEventListener('touchstart', markActivity, false);
   document.addEventListener('touchmove', markActivity, false);
@@ -3288,7 +3928,7 @@ function bindEvents() {
   document.addEventListener('webkitfullscreenchange', updateFsUI, false);
   window.addEventListener('online', function () { loadPlan(); }, false);
   // Änderungen aus einem anderen Tab desselben Geräts übernehmen
-  window.addEventListener('storage', function (e) { if (e.key && SYNC_WATCH[e.key]) { renderAll(); } }, false);
+  window.addEventListener('storage', function (e) { if (e.key && SYNC_WATCH[e.key]) { if (e.key === LS.myRecipes) { rebuildRecipes(); } renderAll(); } }, false);
 }
 
 /* =========================================================
@@ -3299,6 +3939,8 @@ function init() {
   if (!fsRequest) { $('#fsBtn').hidden = true; } else { updateFsUI(); }
   if (history.state && history.state.cook) { history.replaceState(null, ''); }
   registerSW();
+  setClass(document.body, 'v-today', true);
+  updateSeason();
 
   state.archive = store.get(LS.archive, {}) || {};
   state.cal.mode = store.get(LS.calMode, 'week') === 'month' ? 'month' : 'week';

@@ -294,6 +294,161 @@
         "Eier mit Kochsahne und Reibekäse verquirlen und darübergießen.",
         "Bei 180 °C 30 Min. backen, bis der Guss gestockt und goldbraun ist."
       ]
+    },
+    {
+      "id": "kartoffel-karotten-gratin-mealprep",
+      "title": "Kartoffel-Karotten-Gratin (Meal-Prep)",
+      "category": "abend",
+      "prepTime": 55,
+      "servings": 4,
+      "ingredients": [
+        { "amount": 600, "unit": "g", "name": "Kartoffeln", "note": "vorwiegend festkochend" },
+        { "amount": 300, "unit": "g", "name": "Karotten" },
+        { "amount": 200, "unit": "ml", "name": "Sahne", "note": "oder Kochsahne" },
+        { "amount": 150, "unit": "ml", "name": "Gemüsebrühe" },
+        { "amount": 100, "unit": "g", "name": "geriebener Käse", "note": "z. B. Gouda oder Emmentaler" },
+        { "amount": null, "unit": "", "name": "Butter", "note": "für die Form" },
+        { "amount": null, "unit": "Prise", "name": "Muskatnuss" },
+        { "amount": null, "unit": "", "name": "mildes Salz & Pfeffer", "note": "erst nach dem Abnehmen der Kinderportion" }
+      ],
+      "steps": [
+        "Backofen auf 180 °C Ober-/Unterhitze vorheizen und eine Auflaufform mit Butter einfetten.",
+        "Kartoffeln und Karotten schälen und in möglichst dünne Scheiben hobeln oder schneiden.",
+        "Sahne mit Gemüsebrühe und einer Prise Muskat verrühren.",
+        "Kartoffel- und Karottenscheiben dachziegelartig in die Form schichten, mit der Sahne-Brühe-Mischung übergießen und mit Käse bestreuen.",
+        "Im Ofen 35–40 Minuten goldbraun backen, bis das Gemüse weich ist.",
+        "Für Kleinkinder eine Portion abnehmen, den Rest mit mildem Salz und Pfeffer würzen."
+      ]
+    },
+    {
+      "id": "rote-linsen-bolognese",
+      "title": "Rote-Linsen-Bolognese mit Pasta",
+      "category": "abend",
+      "prepTime": 30,
+      "servings": 4,
+      "ingredients": [
+        { "amount": 150, "unit": "g", "name": "rote Linsen" },
+        { "amount": 2, "unit": "", "name": "Karotten" },
+        { "amount": 1, "unit": "", "name": "kleine Zwiebel", "note": "optional" },
+        { "amount": 400, "unit": "g", "name": "stückige oder passierte Tomaten", "note": "1 Dose" },
+        { "amount": 350, "unit": "ml", "name": "Gemüsebrühe" },
+        { "amount": 1, "unit": "EL", "name": "Olivenöl" },
+        { "amount": 1, "unit": "EL", "name": "Tomatenmark" },
+        { "amount": null, "unit": "", "name": "italienische Kräuter", "note": "Oregano, Basilikum" },
+        { "amount": 350, "unit": "g", "name": "Pasta", "note": "z. B. Fusilli oder Hörnchennudeln, 300–400 g" }
+      ],
+      "steps": [
+        "Karotten schälen und fein raspeln oder sehr klein würfeln.",
+        "Olivenöl in einem Topf erhitzen, Karotten (und ggf. Zwiebel) kurz andünsten und das Tomatenmark unterrühren.",
+        "Rote Linsen abspülen und zusammen mit den Tomaten, der Gemüsebrühe und den Kräutern zugeben.",
+        "Bei schwacher Hitze 20 Minuten sanft köcheln lassen, bis die Linsen weich sind; bei Bedarf etwas Wasser nachgießen.",
+        "Parallel die Nudeln nach Packungsangabe kochen und zusammen servieren."
+      ]
+    },
+    {
+      "id": "ofen-lachs-kartoffelbett",
+      "title": "Ofen-Lachs auf Kartoffelbett",
+      "category": "abend",
+      "prepTime": 35,
+      "servings": 4,
+      "ingredients": [
+        { "amount": 3, "unit": "", "name": "Lachsfilets", "note": "ohne Haut und Gräten, 2–3 Stück" },
+        { "amount": 600, "unit": "g", "name": "Kartoffeln", "note": "oder gemischt mit Süßkartoffeln" },
+        { "amount": 2, "unit": "EL", "name": "Olivenöl" },
+        { "amount": null, "unit": "", "name": "Zitronensaft" },
+        { "amount": null, "unit": "", "name": "Dill oder Petersilie" },
+        { "amount": null, "unit": "Prise", "name": "mildes Salz" }
+      ],
+      "steps": [
+        "Backofen auf 200 °C Ober-/Unterhitze vorheizen.",
+        "Kartoffeln (und ggf. Süßkartoffeln) schälen, in dünne Scheiben oder kleine Spalten schneiden, mit Olivenöl mischen und auf einem Backblech verteilen.",
+        "Kartoffeln 15 Minuten im Ofen vorgaren.",
+        "Lachsfilets trocken tupfen, auf die Kartoffeln legen, mit etwas Zitronensaft beträufeln und weitere 10–12 Minuten mitbacken, bis der Lachs saftig durchgegart ist.",
+        "Mit Dill oder Petersilie bestreuen und mild salzen."
+      ]
+    },
+    {
+      "id": "veggie-bauerneintopf",
+      "title": "Veggie-Bauerneintopf",
+      "category": "abend",
+      "prepTime": 35,
+      "servings": 4,
+      "ingredients": [
+        { "amount": 250, "unit": "g", "name": "vegetarisches Hack", "note": "auf Erbsen- oder Sojabasis" },
+        { "amount": 500, "unit": "g", "name": "Kartoffeln" },
+        { "amount": 300, "unit": "g", "name": "Karotten" },
+        { "amount": 650, "unit": "ml", "name": "Gemüsebrühe", "note": "600–700 ml" },
+        { "amount": 1, "unit": "EL", "name": "Raps- oder Olivenöl" },
+        { "amount": null, "unit": "", "name": "edelsüßes Paprikapulver" },
+        { "amount": null, "unit": "", "name": "Petersilie" }
+      ],
+      "steps": [
+        "Kartoffeln und Karotten schälen und in mundgerechte Würfel schneiden.",
+        "Öl in einem großen Topf erhitzen und das Veggie-Hack krümelig anbraten.",
+        "Kartoffeln, Karotten und etwas Paprikapulver kurz mitdünsten.",
+        "Mit Gemüsebrühe ablöschen und zugedeckt 15–20 Minuten köcheln lassen, bis das Gemüse weich ist.",
+        "Mit Petersilie bestreuen; für Kleinkinder bei Bedarf leicht andrücken."
+      ]
+    },
+    {
+      "id": "karotten-fenchel-ofenrisotto-mealprep",
+      "title": "Karotten-Fenchel-Ofen-Risotto (Meal-Prep)",
+      "category": "abend",
+      "prepTime": 45,
+      "servings": 4,
+      "ingredients": [
+        { "amount": 250, "unit": "g", "name": "Risottoreis" },
+        { "amount": 2, "unit": "", "name": "Karotten" },
+        { "amount": 1, "unit": "", "name": "kleine Fenchelknolle", "note": "alternativ mehr Karotten oder Kürbis" },
+        { "amount": 750, "unit": "ml", "name": "Gemüsebrühe", "note": "heiß" },
+        { "amount": 40, "unit": "g", "name": "Parmesan", "note": "frisch gerieben" },
+        { "amount": 2, "unit": "EL", "name": "Butter", "note": "1–2 EL" }
+      ],
+      "steps": [
+        "Backofen auf 180 °C Ober-/Unterhitze vorheizen und die Gemüsebrühe erhitzen.",
+        "Karotten und Fenchel fein würfeln und zusammen mit dem rohen Risottoreis in eine ofenfeste Form geben.",
+        "Mit der heißen Gemüsebrühe aufgießen, kurz umrühren und die Form mit Deckel oder Alufolie gut verschließen.",
+        "Im Ofen 35 Minuten garen, bis die Flüssigkeit aufgesogen und der Reis weich ist.",
+        "Herausnehmen, Butter und Parmesan cremig unterheben und 2–3 Minuten ziehen lassen."
+      ]
+    },
+    {
+      "id": "ruehrei-kartoffelstampf",
+      "title": "Cremiges Rührei mit Kartoffelstampf",
+      "category": "mittag",
+      "prepTime": 25,
+      "servings": 2,
+      "ingredients": [
+        { "amount": 500, "unit": "g", "name": "mehligkochende Kartoffeln" },
+        { "amount": 3, "unit": "", "name": "Eier" },
+        { "amount": 100, "unit": "ml", "name": "Milch", "note": "für Stampf und Eier" },
+        { "amount": 1, "unit": "EL", "name": "Butter" }
+      ],
+      "steps": [
+        "Kartoffeln schälen, in Stücke schneiden und in Wasser 20 Minuten weich kochen.",
+        "Abgießen und mit einem Schuss Milch und etwas Butter zu Stampf verarbeiten.",
+        "Eier mit etwas Milch verquirlen.",
+        "Restliche Butter in einer Pfanne bei niedriger Hitze schmelzen und die Eier unter langsamem Schieben 3–4 Minuten sanft stocken lassen.",
+        "Rührei mit dem Kartoffelstampf servieren."
+      ]
+    },
+    {
+      "id": "warmer-griessbrei",
+      "title": "Warmer Grießbrei mit Apfelmark",
+      "category": "mittag",
+      "prepTime": 10,
+      "servings": 2,
+      "ingredients": [
+        { "amount": 500, "unit": "ml", "name": "Milch", "note": "oder Pflanzendrink" },
+        { "amount": 55, "unit": "g", "name": "Weichweizengrieß", "note": "50–60 g" },
+        { "amount": null, "unit": "", "name": "ungezuckertes Apfelmark", "note": "oder zerdrückte Banane" }
+      ],
+      "steps": [
+        "Milch (oder Pflanzendrink) in einem Topf aufkochen.",
+        "Den Grieß mit einem Schneebesen einrühren, damit keine Klümpchen entstehen.",
+        "Bei kleiner Hitze 3–5 Minuten unter Rühren quellen lassen.",
+        "Mit ungezuckertem Apfelmark oder zerdrückter Banane servieren."
+      ]
     }
   ]
 }

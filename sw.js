@@ -7,12 +7,15 @@
    index.html  → Network-First (mit Revalidierung), damit
                  App-Updates auf GitHub ebenfalls sofort ankommen.
                  Offline wird die zuletzt geladene Fassung gestartet.
+   Sicherer Start: meldet die App „boot-ok“, wird diese Fassung als
+                 „letzte gute“ (kueche-good) aufgehoben; ?safe=1 startet sie.
    Alles andere geht unverändert ans Netzwerk.
    Hinweis: Ältere Geräte wie das iPad 2 (iOS 9) kennen keine
    Service Worker – dort wird diese Datei einfach nie geladen.
    ========================================================= */
 
-var VERSION = 'v3';
+var VERSION = 'v4';
+var GOOD_CACHE = 'kueche-good';   // zuletzt sauber gestartete App – überlebt Versionswechsel
 var CACHE = 'kueche-' + VERSION;
 var SCOPE = self.registration.scope;
 var SHELL_URL = new URL('./index.html', SCOPE).href;
@@ -39,7 +42,7 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.filter(function (k) {
-        return k.indexOf('kueche-') === 0 && k !== CACHE;
+        return k.indexOf('kueche-') === 0 && k !== CACHE && k !== GOOD_CACHE;
       }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
@@ -57,6 +60,7 @@ self.addEventListener('fetch', function (event) {
     return;
   }
   if (req.mode === 'navigate') {
+    if (/[?&]safe=1/.test(url.search)) { event.respondWith(goodShell(req, url)); return; }
     event.respondWith(shellNetworkFirst(req, url));
     return;
   }
@@ -156,4 +160,20 @@ function imageCacheFirst(req) {
       return net;
     });
   });
+}
+
+/* ---------- Sicherer Start ---------- */
+self.addEventListener('message', function (event) {
+  if (!event.data || event.data.type !== 'boot-ok') { return; }
+  event.waitUntil(caches.open(CACHE).then(function (cache) {
+    return cache.match(SHELL_URL);
+  }).then(function (hit) {
+    if (!hit) { return null; }
+    return caches.open(GOOD_CACHE).then(function (good) { return good.put(SHELL_URL, hit); });
+  }).catch(function () { /* egal */ }));
+});
+function goodShell(req, url) {
+  return caches.open(GOOD_CACHE).then(function (good) { return good.match(SHELL_URL); }).then(function (hit) {
+    return hit || shellNetworkFirst(req, url);
+  }, function () { return shellNetworkFirst(req, url); });
 }

@@ -433,6 +433,7 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
 .time-wrap{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
 .time-wrap input{-webkit-flex:1 1 0%;flex:1 1 0%;min-width:0}
 .time-wrap .icon-btn{margin-left:8px}
+.tr-sep{-webkit-flex-shrink:0;flex-shrink:0;margin:0 10px;font-weight:700;color:#6F665E}
 .swatches{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
 .swatch{width:58px;height:58px;min-height:58px;border-radius:50%;margin:0 10px 6px 0;border:3px solid #fff;box-shadow:0 0 0 2px #ECE5DC;color:#fff}
 .swatch.on{box-shadow:0 0 0 3px #2A2622}
@@ -469,7 +470,7 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
 .amb-meal small{display:block;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#9C8F82}
 .amb-meal span{font-size:1.25rem;font-weight:600;line-height:1.25}
 .amb-ev{font-size:1.15rem;line-height:1.5;color:#E9DED1}
-.amb-ev b{display:inline-block;min-width:4.2em;color:#F5EFE6}
+.amb-ev b{display:inline-block;min-width:4.2em;margin-right:.6em;color:#F5EFE6}
 .amb-ev.done{text-decoration:line-through;color:#8F8378}
 .amb-muted{color:#8F8378;font-size:1.05rem}
 .amb-timer{font-size:1.3rem;color:#F2B79A;font-weight:700}
@@ -507,6 +508,9 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
   .modal{padding:10px;-webkit-align-items:flex-start;align-items:flex-start;overflow-y:auto}
   .modal-card{padding:18px 16px;border-radius:22px;margin-top:4px}
   .ev-actions .btn{padding:0 14px}
+  .time-wrap input{padding:0 8px;font-size:1rem}
+  .tr-sep{margin:0 6px}
+  .time-wrap .icon-btn{width:44px;margin-left:6px}
   .toast{bottom:96px}
   .timer-panel{right:8px;width:auto;left:8px}
   .ed-row{-webkit-flex-wrap:wrap;flex-wrap:wrap}
@@ -742,9 +746,14 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
       <button class="icon-btn" data-action="ev-close" aria-label="Schließen"><span class="bi"><i data-icon="x"></i></span></button>
     </div>
     <label class="field"><span>Titel</span><input id="evTitle" type="text" maxlength="80" placeholder="z. B. Kinderarzt, Elternabend, Oma kommt" autocomplete="off"></label>
-    <div class="field-row">
-      <label class="field"><span>Datum</span><input id="evDate" type="date"></label>
-      <div class="field"><span>Uhrzeit (optional)</span><div class="time-wrap"><input id="evTime" type="time" aria-label="Uhrzeit"><button class="icon-btn" data-action="ev-clear-time" aria-label="Uhrzeit entfernen" title="ganztägig"><span class="bi"><i data-icon="x"></i></span></button></div></div>
+    <label class="field"><span>Datum</span><input id="evDate" type="date"></label>
+    <div class="field"><span>Uhrzeit von – bis (optional)</span>
+      <div class="time-wrap">
+        <input id="evTime" type="time" aria-label="Uhrzeit von">
+        <span class="tr-sep">bis</span>
+        <input id="evEnd" type="time" aria-label="Uhrzeit bis">
+        <button class="icon-btn" data-action="ev-clear-time" aria-label="Uhrzeit entfernen" title="ganztägig"><span class="bi"><i data-icon="x"></i></span></button>
+      </div>
     </div>
     <div class="field"><span>Farbe (optional)</span><div class="swatches" id="evSwatches"></div></div>
     <div class="ev-actions">
@@ -2448,6 +2457,8 @@ function evCompare(a, b) {
 }
 function eventsOn(iso) { return getEvents().filter(function (e) { return e.date === iso; }).sort(evCompare); }
 function colorCls(c) { return c ? ' c-' + c : ''; }
+/* „10:00–11:30“ bzw. „10:00“ (nur Beginn) bzw. '' (ganztägig) */
+function evTimeText(e) { return e.time ? (e.endTime ? e.time + '–' + e.endTime : e.time) : ''; }
 function dayLabel(iso) {
   var t = todayISO(), rel = iso === t ? 'Heute' : iso === addDaysISO(t, 1) ? 'Morgen' : iso === addDaysISO(t, -1) ? 'Gestern' : '';
   var txt = fmtDayLong(parseISO(iso));
@@ -2459,7 +2470,7 @@ function evRowHTML(e) {
     '<button class="ev-check" data-action="ev-toggle" data-id="' + esc(e.id) + '" aria-pressed="' + !!e.done + '" aria-label="' + (e.done ? 'Wieder öffnen' : 'Abhaken') + '">' +
       '<span class="bi"><span class="box">' + ico('check') + '</span></span></button>' +
     '<button class="ev-open' + colorCls(e.color) + '" data-action="ev-edit" data-id="' + esc(e.id) + '">' +
-      (e.time ? '<span class="ev-time">' + esc(e.time) + '</span>' : '<span class="ev-time allday">ganztägig</span>') +
+      (e.time ? '<span class="ev-time">' + esc(evTimeText(e)) + '</span>' : '<span class="ev-time allday">ganztägig</span>') +
       '<span class="ev-title">' + esc(e.title) + '</span></button>' +
     '</div>';
 }
@@ -2494,7 +2505,7 @@ function agendaHTML(list, emptyText) {
 }
 function chipEvHTML(e) {
   return '<button class="chip-ev' + colorCls(e.color) + (e.done ? ' done' : '') + '" data-action="ev-edit" data-id="' + esc(e.id) + '">' +
-    (e.time ? '<b>' + esc(e.time) + '</b>' : '') + esc(e.title) + '</button>';
+    (e.time ? '<b>' + esc(evTimeText(e)) + '</b>' : '') + esc(e.title) + '</button>';
 }
 function weekRangeText(mon) {
   var sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
@@ -2542,7 +2553,7 @@ function renderCal() {
       body += '<button class="cm-cell' + (out ? ' out' : '') + (ciso === today ? ' today' : '') + (ciso === c.selected ? ' sel' : '') + '" data-action="cal-select" data-date="' + ciso + '">' +
         '<span class="cm-num">' + cursor.getDate() + '</span>' +
         cevs.slice(0, 3).map(function (e) {
-          return '<span class="cm-ev' + (e.done ? ' done' : '') + '"><span class="dot' + colorCls(e.color) + '"></span>' + (e.time ? esc(e.time) + ' ' : '') + esc(e.title) + '</span>';
+          return '<span class="cm-ev' + (e.done ? ' done' : '') + '"><span class="dot' + colorCls(e.color) + '"></span>' + (e.time ? esc(evTimeText(e)) + ' ' : '') + esc(e.title) + '</span>';
         }).join('') +
         (cevs.length > 3 ? '<span class="cm-more">+' + (cevs.length - 3) + ' weitere</span>' : '') +
         '</button>';
@@ -2622,6 +2633,7 @@ function openEventEditor(id, dateIso) {
   $('#evTitle').value = e ? e.title : '';
   $('#evDate').value = e ? e.date : (dateIso || todayISO());
   $('#evTime').value = e ? (e.time || '') : '';
+  $('#evEnd').value = e ? (e.endTime || '') : '';
   $('#evEditActions').style.display = e ? '' : 'none';
   $('#evDoneBtn').innerHTML = bi('check', e && e.done ? 'Wieder offen' : 'Erledigt');
   renderSwatches();
@@ -2647,14 +2659,16 @@ function parseTimeInput(v) {
 }
 function saveEventFromEditor() {
   var title = $('#evTitle').value.replace(/^\s+|\s+$/g, '');
-  var date = parseDateInput($('#evDate').value), time = parseTimeInput($('#evTime').value);
+  var date = parseDateInput($('#evDate').value), time = parseTimeInput($('#evTime').value), endTime = parseTimeInput($('#evEnd').value);
   if (!title) { toast('Bitte einen Titel eingeben.'); try { $('#evTitle').focus(); } catch (e) { /* egal */ } return; }
   if (!date) { toast('Bitte ein gültiges Datum wählen.'); return; }
+  if (endTime && !time) { toast('Bitte auch eintragen, ab wann der Termin beginnt („von“).'); return; }
+  if (endTime && endTime <= time) { toast('Das Ende („bis“) muss nach dem Beginn liegen.'); return; }
   var list = getEvents(), wasEdit = !!evEdit.id, color = evEdit.color;
   if (wasEdit) {
-    list.forEach(function (e) { if (e.id === evEdit.id) { e.title = title; e.date = date; e.time = time; e.color = color; } });
+    list.forEach(function (e) { if (e.id === evEdit.id) { e.title = title; e.date = date; e.time = time; e.endTime = endTime; e.color = color; } });
   } else {
-    list.push({ id: uid(), title: title, date: date, time: time, color: color, done: false, created: Date.now() });
+    list.push({ id: uid(), title: title, date: date, time: time, endTime: endTime, color: color, done: false, created: Date.now() });
   }
   saveEvents(list);
   closeEventEditor();
@@ -3052,7 +3066,7 @@ function renderAmbient() {
   }
   html += '<div class="amb-sec"><h3>Termine heute</h3>' +
     (evs.length
-      ? evs.slice(0, 5).map(function (e) { return '<div class="amb-ev' + (e.done ? ' done' : '') + '"><b>' + (e.time ? esc(e.time) : '•') + '</b>' + esc(e.title) + '</div>'; }).join('') +
+      ? evs.slice(0, 5).map(function (e) { return '<div class="amb-ev' + (e.done ? ' done' : '') + '"><b>' + (e.time ? esc(evTimeText(e)) : '•') + '</b>' + esc(e.title) + '</div>'; }).join('') +
         (evs.length > 5 ? '<div class="amb-muted">+' + (evs.length - 5) + ' weitere</div>' : '')
       : '<div class="amb-muted">Keine Termine – genieß den Tag.</div>') +
     '</div>';
@@ -3174,7 +3188,7 @@ var actions = {
   'ev-close': function () { closeEventEditor(); },
   'ev-save': function () { saveEventFromEditor(); },
   'ev-color': function (el) { evEdit.color = el.getAttribute('data-color') || ''; renderSwatches(); },
-  'ev-clear-time': function () { $('#evTime').value = ''; toast('Termin ist jetzt ganztägig'); },
+  'ev-clear-time': function () { $('#evTime').value = ''; $('#evEnd').value = ''; toast('Termin ist jetzt ganztägig'); },
   'ev-delete': function () { deleteEventFromEditor(); },
   'ev-done-toggle': function () {
     if (!evEdit.id) { return; }
@@ -3213,7 +3227,7 @@ function bindEvents() {
     var isSpace = k === ' ' || k === 'Spacebar' || c === 32;
     markActivity();
     if (ambientOn) { exitAmbient(); e.preventDefault(); return; }
-    if (isEnter && t && (t.id === 'evTitle' || t.id === 'evDate' || t.id === 'evTime')) { e.preventDefault(); saveEventFromEditor(); return; }
+    if (isEnter && t && (t.id === 'evTitle' || t.id === 'evDate' || t.id === 'evTime' || t.id === 'evEnd')) { e.preventDefault(); saveEventFromEditor(); return; }
     if (isEnter && t && (t.id === 'seQty' || t.id === 'seName')) { e.preventDefault(); saveShopEdit(); return; }
     if (isEnter && t && (t.id === 'syUrl' || t.id === 'syKey')) { e.preventDefault(); saveSyncSettings(); return; }
     if (isEsc) {

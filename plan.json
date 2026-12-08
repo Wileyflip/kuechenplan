@@ -1,0 +1,285 @@
+{
+  "updated": "2026-12-07",
+  "weekPlan": {
+    "monday":    { "lunch": "bananen-hafer-pancakes",           "dinner": "ofen-lachs-suesskartoffel-stampf" },
+    "tuesday":   { "lunch": "suesskartoffel-roesti-taler",      "dinner": "karotten-fenchel-ofenrisotto" },
+    "wednesday": { "lunch": "kartoffel-karotten-cremesuppe",    "dinner": "kartoffel-karotten-gratin" },
+    "thursday":  { "lunch": "kartoffel-karotten-suppe-vortag",  "dinner": "karotten-linsen-bolognese" },
+    "friday":    { "lunch": "apfel-bananen-pfanne",             "dinner": "kritharaki-kuerbis-karotten" },
+    "saturday":  { "lunch": "pfannen-quesadillas",              "dinner": "pasta-paprika-karotten-feta" },
+    "sunday":    { "lunch": "milchreis-zimt-apfelmark",         "dinner": "kartoffel-karotten-quiche" }
+  },
+  "recipes": [
+    {
+      "id": "bananen-hafer-pancakes",
+      "title": "Goldene Bananen-Hafer-Pancakes",
+      "category": "mittag",
+      "prepTime": 15,
+      "ingredients": [
+        { "amount": 1, "unit": "", "name": "reife Banane" },
+        { "amount": 60, "unit": "g", "name": "zarte Haferflocken" },
+        { "amount": 1, "unit": "", "name": "Ei" },
+        { "amount": null, "unit": "Prise", "name": "Zimt" },
+        { "amount": 1, "unit": "TL", "name": "Öl" }
+      ],
+      "steps": [
+        "Banane in einer Schüssel mit einer Gabel fein zerdrücken.",
+        "Haferflocken, Ei und eine Prise Zimt dazugeben und zu einem dicken Teig verrühren.",
+        "Öl in einer beschichteten Pfanne bei mittlerer Hitze erwärmen. Pro Pancake etwa einen Esslöffel Teig hineingeben und flach streichen.",
+        "Pancakes in der Pfanne 5 Min. goldbraun ausbacken, nach der Hälfte der Zeit wenden.",
+        "Kurz abkühlen lassen und servieren."
+      ]
+    },
+    {
+      "id": "ofen-lachs-suesskartoffel-stampf",
+      "title": "Ofen-Lachs mit Zitronen-Kräuter-Kruste & Süßkartoffel-Stampf",
+      "category": "abend",
+      "prepTime": 35,
+      "ingredients": [
+        { "amount": 2, "unit": "", "name": "Lachsfilets" },
+        { "amount": 1, "unit": "", "name": "große Süßkartoffel" },
+        { "amount": 3, "unit": "", "name": "Karotten" },
+        { "amount": 1, "unit": "", "name": "Zitrone" },
+        { "amount": null, "unit": "", "name": "Dill", "note": "nach Geschmack" },
+        { "amount": 1, "unit": "EL", "name": "Butter" }
+      ],
+      "steps": [
+        "Backofen auf 180 °C (Ober-/Unterhitze) vorheizen.",
+        "Süßkartoffel und Karotten schälen und in gleich große Stücke schneiden.",
+        "Gemüse in Wasser 15 Min. weich kochen, abgießen und mit der Butter zu einem Stampf zerdrücken. Einen Teil für die Rösti-Taler am Dienstag aufheben.",
+        "Lachsfilets in eine Auflaufform legen und bei 180 °C 15 Min. im Ofen garen.",
+        "Erwachsenenportion mit Zitronensaft, etwas Zitronenabrieb und gehacktem Dill würzen.",
+        "Lachs mit dem Süßkartoffel-Stampf servieren."
+      ]
+    },
+    {
+      "id": "suesskartoffel-roesti-taler",
+      "title": "Süßkartoffel-Rösti-Taler mit geriebenem Apfel",
+      "category": "mittag",
+      "prepTime": 20,
+      "ingredients": [
+        { "amount": null, "unit": "", "name": "Reste vom Süßkartoffel-Stampf", "note": "vom Montag" },
+        { "amount": 1, "unit": "", "name": "Apfel" }
+      ],
+      "steps": [
+        "Backofen auf 180 °C vorheizen und ein Blech mit Backpapier belegen.",
+        "Aus dem Süßkartoffel-Stampf mit leicht angefeuchteten Händen kleine, flache Taler formen und auf das Blech legen.",
+        "Taler bei 180 °C 15 Min. im Ofen backen, bis sie leicht gebräunt sind.",
+        "Währenddessen den Apfel waschen und fein reiben.",
+        "Taler mit dem geriebenen Apfel servieren."
+      ]
+    },
+    {
+      "id": "karotten-fenchel-ofenrisotto",
+      "title": "Karotten-Fenchel-Ofen-Risotto mit Parmesan",
+      "category": "abend",
+      "prepTime": 45,
+      "ingredients": [
+        { "amount": 250, "unit": "g", "name": "Risottoreis" },
+        { "amount": 3, "unit": "", "name": "Karotten" },
+        { "amount": 1, "unit": "", "name": "Fenchelknolle" },
+        { "amount": 750, "unit": "ml", "name": "Gemüsebrühe" },
+        { "amount": 40, "unit": "g", "name": "Parmesan" },
+        { "amount": 1, "unit": "EL", "name": "Butter" }
+      ],
+      "steps": [
+        "Backofen auf 180 °C vorheizen und die Gemüsebrühe erhitzen.",
+        "Karotten schälen, Fenchel putzen und beides fein würfeln.",
+        "Gemüse und Risottoreis in eine Auflaufform geben, mit der heißen Brühe übergießen und einmal gut umrühren.",
+        "Form abdecken (Deckel oder Alufolie) und bei 180 °C 35 Min. im Ofen backen.",
+        "Parmesan fein reiben. Risotto aus dem Ofen nehmen, Parmesan und Butter unterheben und kurz ziehen lassen."
+      ]
+    },
+    {
+      "id": "kartoffel-karotten-cremesuppe",
+      "title": "Milde Kartoffel-Karotten-Cremesuppe mit Weißbrotwürfeln",
+      "category": "mittag",
+      "prepTime": 30,
+      "ingredients": [
+        { "amount": 500, "unit": "g", "name": "Kartoffeln" },
+        { "amount": 400, "unit": "g", "name": "Karotten" },
+        { "amount": 700, "unit": "ml", "name": "Gemüsebrühe" },
+        { "amount": 2, "unit": "Scheiben", "name": "Weißbrot" }
+      ],
+      "steps": [
+        "Kartoffeln und Karotten schälen und in Würfel schneiden.",
+        "Gemüse mit der Brühe aufkochen und 20 Min. weich kochen.",
+        "Suppe mit dem Pürierstab fein pürieren.",
+        "Weißbrot in kleine Würfel schneiden und in einer Pfanne ohne Fett 3 Min. goldbraun rösten.",
+        "Suppe mit den Weißbrotwürfeln servieren. Die Hälfte der Suppe abkühlen lassen und für Donnerstag im Kühlschrank aufheben."
+      ]
+    },
+    {
+      "id": "kartoffel-karotten-gratin",
+      "title": "Butterweiches Kartoffel-Karotten-Gratin",
+      "category": "abend",
+      "prepTime": 50,
+      "ingredients": [
+        { "amount": 600, "unit": "g", "name": "Kartoffeln" },
+        { "amount": 300, "unit": "g", "name": "Karotten" },
+        { "amount": 200, "unit": "ml", "name": "Kochsahne" },
+        { "amount": 100, "unit": "ml", "name": "Gemüsebrühe" },
+        { "amount": 80, "unit": "g", "name": "Reibekäse" }
+      ],
+      "steps": [
+        "Backofen auf 180 °C vorheizen und eine Auflaufform einfetten.",
+        "Kartoffeln und Karotten schälen und in dünne Scheiben hobeln oder schneiden.",
+        "Die Scheiben abwechselnd dachziegelartig in die Form schichten.",
+        "Kochsahne und Gemüsebrühe verrühren, gleichmäßig darübergießen und mit Reibekäse bestreuen.",
+        "Bei 180 °C 35 Min. überbacken, bis die Kartoffeln weich sind und der Käse goldbraun ist."
+      ]
+    },
+    {
+      "id": "kartoffel-karotten-suppe-vortag",
+      "title": "Aufgewärmte Kartoffel-Karotten-Suppe vom Mittwoch",
+      "category": "mittag",
+      "prepTime": 10,
+      "ingredients": [
+        { "amount": null, "unit": "", "name": "Kartoffel-Karotten-Suppe", "note": "aufgehobene Hälfte vom Mittwoch" },
+        { "amount": 1, "unit": "Scheibe", "name": "Weißbrot", "note": "für die Würfel" }
+      ],
+      "steps": [
+        "Suppe in einen Topf geben und bei niedriger Hitze unter Rühren 5 Min. langsam erwärmen.",
+        "Weißbrot würfeln und in einer Pfanne ohne Fett kurz goldbraun rösten.",
+        "Suppe mit den Weißbrotwürfeln servieren."
+      ]
+    },
+    {
+      "id": "karotten-linsen-bolognese",
+      "title": "Cremige Karotten-Linsen-Bolognese mit Nudeln",
+      "category": "abend",
+      "prepTime": 30,
+      "ingredients": [
+        { "amount": 150, "unit": "g", "name": "rote Linsen" },
+        { "amount": 3, "unit": "", "name": "Karotten", "note": "fein geraspelt" },
+        { "amount": 400, "unit": "g", "name": "passierte Tomaten" },
+        { "amount": 250, "unit": "ml", "name": "Gemüsebrühe" },
+        { "amount": 250, "unit": "g", "name": "Nudeln" },
+        { "amount": null, "unit": "", "name": "Parmesan", "note": "zum Bestreuen" }
+      ],
+      "steps": [
+        "Rote Linsen in einem Sieb kalt abspülen. Karotten schälen und fein raspeln.",
+        "Linsen, Karotten, passierte Tomaten und Gemüsebrühe in einen Topf geben und aufkochen.",
+        "Bei kleiner Hitze 20 Min. weich köcheln lassen und gelegentlich umrühren.",
+        "Währenddessen die Nudeln nach Packungsangabe kochen und abgießen.",
+        "Bolognese mit den Nudeln servieren und mit Parmesan bestreuen."
+      ]
+    },
+    {
+      "id": "apfel-bananen-pfanne",
+      "title": "Gedünstete Apfel-Bananen-Pfanne mit Zwieback-Bröseln",
+      "category": "mittag",
+      "prepTime": 10,
+      "ingredients": [
+        { "amount": 1, "unit": "", "name": "Apfel" },
+        { "amount": 1, "unit": "", "name": "Banane" },
+        { "amount": 2, "unit": "", "name": "Zwieback" },
+        { "amount": null, "unit": "Schuss", "name": "Haferdrink" },
+        { "amount": null, "unit": "Prise", "name": "Zimt" }
+      ],
+      "steps": [
+        "Apfel schälen, entkernen und in kleine Würfel schneiden. Banane in Scheiben schneiden.",
+        "Obst mit etwas Wasser oder einem Schuss Haferdrink in eine Pfanne geben und 5 Min. weich dünsten.",
+        "Mit einer Prise Zimt abschmecken.",
+        "Zwieback zerbröseln und über das Obst streuen."
+      ]
+    },
+    {
+      "id": "kritharaki-kuerbis-karotten",
+      "title": "Milde Kritharaki mit Kürbis-Karotten-Soße",
+      "category": "abend",
+      "prepTime": 25,
+      "ingredients": [
+        { "amount": 250, "unit": "g", "name": "Kritharaki" },
+        { "amount": 300, "unit": "g", "name": "Hokkaido-Kürbis" },
+        { "amount": 2, "unit": "", "name": "Karotten" },
+        { "amount": 2, "unit": "EL", "name": "Kräuter-Schmand" }
+      ],
+      "steps": [
+        "Hokkaido-Kürbis entkernen und mit Schale würfeln. Karotten schälen und in Scheiben schneiden.",
+        "Kürbis und Karotten in wenig Wasser 15 Min. weich garen.",
+        "Währenddessen die Kritharaki nach Packungsangabe kochen und abgießen.",
+        "Gemüse mit etwas Kochwasser cremig zerdrücken und unter die Kritharaki mischen.",
+        "Für Erwachsene mit Kräuter-Schmand toppen."
+      ]
+    },
+    {
+      "id": "pfannen-quesadillas",
+      "title": "Schnelle Pfannen-Quesadillas",
+      "category": "mittag",
+      "prepTime": 15,
+      "ingredients": [
+        { "amount": 4, "unit": "", "name": "Weizentortillas" },
+        { "amount": 1, "unit": "kleine Dose", "name": "weiße Bohnen" },
+        { "amount": 80, "unit": "g", "name": "milder Reibekäse" }
+      ],
+      "steps": [
+        "Bohnen abgießen, abspülen und mit einer Gabel grob zerdrücken.",
+        "Bohnenmus auf eine Hälfte jeder Tortilla streichen und mit Käse bestreuen.",
+        "Tortillas zusammenklappen.",
+        "In einer Pfanne ohne Fett 5 Min. goldbraun backen, dabei einmal wenden.",
+        "In Dreiecke schneiden und servieren."
+      ]
+    },
+    {
+      "id": "pasta-paprika-karotten-feta",
+      "title": "Pasta mit gerösteter Paprika-Karotten-Soße & Feta",
+      "category": "abend",
+      "prepTime": 40,
+      "ingredients": [
+        { "amount": 250, "unit": "g", "name": "Pasta" },
+        { "amount": 2, "unit": "", "name": "rote Paprika" },
+        { "amount": 3, "unit": "", "name": "Karotten" },
+        { "amount": 100, "unit": "g", "name": "Feta" },
+        { "amount": 2, "unit": "EL", "name": "Olivenöl" }
+      ],
+      "steps": [
+        "Backofen auf 200 °C vorheizen.",
+        "Paprika halbieren und entkernen, Karotten schälen und in Stücke schneiden. Alles auf ein Blech legen und mit Olivenöl beträufeln.",
+        "Gemüse bei 200 °C 25 Min. rösten, bis die Paprikahaut Blasen wirft.",
+        "Währenddessen die Pasta nach Packungsangabe kochen und etwas Nudelwasser auffangen.",
+        "Paprikahaut abziehen. Paprika und Karotten mit etwas Nudelwasser fein pürieren.",
+        "Soße mit der Pasta mischen. Für Erwachsene mit zerbröseltem Feta toppen."
+      ]
+    },
+    {
+      "id": "milchreis-zimt-apfelmark",
+      "title": "Milchreis mit Zimt-Apfelmark",
+      "category": "mittag",
+      "prepTime": 30,
+      "ingredients": [
+        { "amount": 150, "unit": "g", "name": "Milchreis" },
+        { "amount": 600, "unit": "ml", "name": "Haferdrink" },
+        { "amount": null, "unit": "", "name": "Apfelmark", "note": "nach Belieben" },
+        { "amount": null, "unit": "Prise", "name": "Zimt" }
+      ],
+      "steps": [
+        "Haferdrink in einem Topf aufkochen und den Milchreis einrühren.",
+        "Bei kleinster Hitze 25 Min. sanft ausquellen lassen und regelmäßig umrühren, damit nichts ansetzt.",
+        "Etwas abkühlen lassen und lauwarm mit Apfelmark und einer Prise Zimt servieren."
+      ]
+    },
+    {
+      "id": "kartoffel-karotten-quiche",
+      "title": "Bunte Kartoffel-Karotten-Quiche ohne Boden",
+      "category": "abend",
+      "prepTime": 50,
+      "ingredients": [
+        { "amount": 400, "unit": "g", "name": "Kartoffeln" },
+        { "amount": 2, "unit": "", "name": "Karotten" },
+        { "amount": 100, "unit": "g", "name": "Blattspinat" },
+        { "amount": 4, "unit": "", "name": "Eier" },
+        { "amount": 150, "unit": "ml", "name": "Kochsahne" },
+        { "amount": 60, "unit": "g", "name": "Reibekäse" }
+      ],
+      "steps": [
+        "Backofen auf 180 °C vorheizen und eine Quiche- oder Auflaufform einfetten.",
+        "Kartoffeln und Karotten schälen, würfeln und in Wasser 10 Min. vorgaren, dann abgießen.",
+        "Spinat waschen und grob hacken (TK-Spinat gut ausdrücken).",
+        "Kartoffel- und Karottenwürfel mit dem Spinat in der Form verteilen.",
+        "Eier mit Kochsahne und Reibekäse verquirlen und darübergießen.",
+        "Bei 180 °C 30 Min. backen, bis der Guss gestockt und goldbraun ist."
+      ]
+    }
+  ]
+}

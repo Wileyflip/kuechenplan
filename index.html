@@ -65,6 +65,41 @@ code{font-family:Menlo,Consolas,monospace;font-size:.9em;background:#F2EDE6;padd
 .tab + .tab{margin-left:4px}
 .tab.active{background:#fff;color:#2A2622;box-shadow:0 1px 2px rgba(70,50,30,.1)}
 .tab .lbl-short{display:none}
+.tab .lbl-tiny{display:none}
+.tab-home{padding:0 13px}
+.tab-home .ic{display:inline-block!important;width:24px;height:24px}
+/* Startseite als Dashboard: füllt den Bildschirm */
+.dash{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.dash .today-top{-webkit-flex:1.7 1 auto;flex:1.7 1 auto}
+.dash .today-row2{-webkit-flex:1 1 auto;flex:1 1 auto}
+.dash .meal-hero{min-height:0}
+.dash .meal-title{font-size:1.75rem}
+@media (min-height:760px) and (min-width:701px){.dash .meal-title{font-size:2.05rem}.dash .dp-day{font-size:3.1rem}}
+@media (min-height:1000px) and (min-width:701px){.dash .meal-title{font-size:2.4rem}.dash .dp-day{font-size:3.5rem}}
+.dash .mh-water{bottom:auto;top:44%}
+body.v-today main,body.v-week main{padding-bottom:18px}
+/* Wochenplan als eigene Seite: Kacheln füllen die Höhe */
+.wk-page{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.wk-page .wp-head{margin-top:2px}
+.wk-page .week-grid{-webkit-flex:1 1 auto;flex:1 1 auto;-webkit-align-items:stretch;align-items:stretch}
+.wk-page .wd{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.wk-page .wd-meal{-webkit-flex:1 1 0%;flex:1 1 0%;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:flex-start;justify-content:flex-start;-webkit-align-items:stretch;align-items:stretch}
+.wk-page .wd-title{height:auto;-webkit-line-clamp:6;font-size:1rem}
+.wk-page .wd-time{margin-top:auto;padding-top:8px}
+/* Einkauf: sieben Tage passen in die linke Spalte */
+@media (min-width:701px){.shop-split .sd-row{-webkit-flex-wrap:nowrap;flex-wrap:nowrap;width:100%;margin-right:0}.shop-split .sd-day{-webkit-flex:1 1 0%;flex:1 1 0%;width:auto;min-width:0;margin-right:6px}.shop-split .sd-day:last-child{margin-right:0}}
+@media (min-width:701px) and (max-width:1023px){
+  .topbar{-webkit-flex-wrap:wrap;flex-wrap:wrap;height:auto;padding:10px 16px}
+  .tabs{-webkit-order:3;order:3;-webkit-flex:1 1 100%;flex:1 1 100%;width:100%;margin:10px 0 0}
+  .tab{-webkit-flex:1 1 0%;flex:1 1 0%}
+  .tab-home{-webkit-flex:0 0 64px;flex:0 0 64px}
+  .tools{margin-left:auto}
+}
+@media (min-width:701px) and (max-width:900px){
+  .dash .today-row2{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+  .dash .today-row2 > *{-webkit-flex:1 1 auto;flex:1 1 auto}
+}
+.dash .today-row2 > *{display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
 .tools{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-left:14px;-webkit-flex-shrink:0;flex-shrink:0}
 .tool{position:relative;min-height:52px;min-width:52px;padding:0 13px;border-radius:14px;background:#fff;border:1px solid #ECE5DC;font-weight:700;font-size:.9rem;white-space:nowrap}
 .tool + .tool{margin-left:8px}
@@ -322,6 +357,46 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
 .sg-empty{padding:14px 8px;color:#8F867D;font-size:.95rem}
 @media (max-width:1180px){.shop-groups{display:block;margin:16px 0 0}.shop-group{margin:0 0 14px}}
 .shop-hidden{margin-top:16px;padding:6px 10px}
+/* geteilte Einkaufsseite: links Gerichte, rechts zusätzlich */
+.shop-tabs{display:none;margin-top:12px}
+.shop-tabs button{-webkit-flex:1 1 0%;flex:1 1 0%;min-height:52px;font-weight:700}
+.st-n{display:inline-block;min-width:24px;padding:1px 7px;margin-left:6px;border-radius:12px;background:rgba(74,124,89,.14);color:#3E6A4C;font-size:.85rem}
+.shop-split{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;margin-top:14px}
+.shop-col{min-width:0}
+.shop-meals{-webkit-flex:1.3 1 0%;flex:1.3 1 0%}
+.shop-extra{-webkit-flex:1 1 0%;flex:1 1 0%;margin-left:20px}
+.col-h{display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline;-webkit-flex-wrap:wrap;flex-wrap:wrap;font-size:1.2rem;margin:4px 4px 0}
+.col-h svg{width:20px;height:20px;margin-right:8px;color:#4A7C59;-webkit-align-self:center;align-self:center}
+.col-h small{font-size:.85rem;font-weight:600;color:#8A8077;margin-left:10px}
+.shop-split .shop-groups{display:block;margin:14px 0 0}
+.shop-split .shop-group{margin:0 0 14px}
+.shop-extra .add-row input{-webkit-flex:1 1 100%;flex:1 1 100%;margin-right:0}
+.shop-extra .add-row .select-wrap{width:auto;-webkit-flex:1 1 150px;flex:1 1 150px}
+.extra-list{margin-top:14px;padding:10px 10px 8px;border-top:7px solid #4A7C59}
+.xg-h{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;font-weight:800;font-size:.98rem;padding:8px 8px 6px;border-bottom:1px solid #F0EAE2;margin-top:6px}
+.xg-h span{font-weight:600;font-size:.85rem;color:#8A8077}
+.x-empty{color:#8A8077;font-size:.95rem;padding:10px 8px}
+.s-star{color:#C9A66B}
+.std-card{margin-top:14px;padding:14px 16px 10px}
+.std-head{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:flex-start;align-items:flex-start}
+.std-head h3{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;font-size:1.1rem}
+.std-head h3 svg{width:19px;height:19px;margin-right:7px;color:#C9A66B}
+.std-head p{font-size:.86rem;margin:3px 12px 4px 0}
+.std-head .btn{-webkit-flex:none;flex:none}
+.std-sec{margin-top:12px}
+.std-title{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8A8077;margin-bottom:6px}
+.std-note{text-transform:none;letter-spacing:0;color:#D97757;font-weight:700;margin-left:6px}
+.std-chips{margin:0 -3px}
+.std-chip{margin:3px;min-height:42px;font-size:.93rem}
+.std-chip svg{width:15px;height:15px}
+.std-chip.del{border-color:#E8C9BE;background:#FCF2EE;color:#A8553A}
+.std-restore{margin-top:12px}
+@media (max-width:899px){.shop-tabs{display:-webkit-flex;display:flex}.shop-split{display:block}.shop-extra{margin-left:0}.pane-meals .shop-extra,.pane-extra .shop-meals{display:none}.col-h{display:none}}
+/* Import & Export im eigenen Fenster */
+.io-card{max-width:1000px;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.io-cols{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;margin:0 -8px}
+.io-cols > .card{-webkit-flex:1 1 0%;flex:1 1 0%;min-width:0;margin:0 8px;box-shadow:none;border:1px solid #EFE8DF}
+@media (max-width:820px){.io-cols{display:block;margin:0}.io-cols > .card{margin:0 0 14px}}
 .sh-toggle{display:block;width:100%;text-align:left;min-height:58px;padding:0 8px;border-radius:14px;font-weight:800;font-size:1.05rem}
 .sh-toggle .bi > * + *{margin-left:10px}
 .sh-toggle .chev{-webkit-transition:-webkit-transform .2s;transition:transform .2s;color:#6F665E}
@@ -514,6 +589,9 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
   .tab .bi > * + *{margin-left:0;margin-top:3px}
   .tab .ic{display:inline-block;width:24px;height:24px}
   .tab.active{background:#E8F0EA;color:#3A6447;box-shadow:none}
+  .tab .lbl-wp{display:none!important}.tab .lbl-tiny{display:inline}
+  .tab-home{-webkit-flex:0.75 1 0%;flex:0.75 1 0%}
+  body.v-today main,body.v-week main{padding-bottom:110px}
   main{padding:14px 12px 110px}
   body.cook-open .tabs{display:none}
   .modal{padding:10px;-webkit-align-items:flex-start;align-items:flex-start;overflow-y:auto}
@@ -825,15 +903,15 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
   </div>
   <div class="weather" id="weather" hidden title="Wetter in Regensburg"><span id="weatherIcon"></span><span class="w-text"><span class="w-temp" id="weatherTemp"></span><span class="w-desc" id="weatherDesc"></span></span></div>
   <nav class="tabs" role="tablist" aria-label="Ansichten">
-    <button class="tab active" role="tab" aria-selected="true" data-action="view" data-view="today"><span class="bi"><i data-icon="calendar"></i><span class="lbl-long">Heute &amp; Woche</span><span class="lbl-short">Heute</span></span></button>
+    <button class="tab tab-home active" role="tab" aria-selected="true" data-action="view" data-view="today" aria-label="Start" title="Start"><span class="bi"><i data-icon="home"></i></span></button>
+    <button class="tab" role="tab" aria-selected="false" data-action="view" data-view="week"><span class="bi"><i data-icon="calendar"></i><span class="lbl-long">Wochenplan</span><span class="lbl-short lbl-wp">Wochenplan</span><span class="lbl-tiny">Woche</span></span></button>
     <button class="tab" role="tab" aria-selected="false" data-action="view" data-view="book"><span class="bi"><i data-icon="book"></i><span class="lbl-long">Rezeptbuch</span><span class="lbl-short">Rezepte</span></span></button>
     <button class="tab" role="tab" aria-selected="false" data-action="view" data-view="shop"><span class="bi"><i data-icon="cart"></i><span class="lbl-long">Einkaufsliste</span><span class="lbl-short">Einkauf</span></span></button>
     <button class="tab" role="tab" aria-selected="false" data-action="view" data-view="cal"><span class="bi"><i data-icon="calendarDays"></i><span class="lbl-long">Kalender</span><span class="lbl-short">Kalender</span></span></button>
-    <button class="tab" role="tab" aria-selected="false" data-action="view" data-view="edit"><span class="bi"><i data-icon="edit"></i><span class="lbl-long">Wochen planen</span><span class="lbl-short">Planen</span></span></button>
+    <button class="tab" role="tab" aria-selected="false" data-action="view" data-view="edit"><span class="bi"><i data-icon="edit"></i><span class="lbl-long">Planen</span><span class="lbl-short">Planen</span></span></button>
   </nav>
   <div class="tools">
     <button class="tool" id="timerBtn" data-action="timer-open" title="Küchen-Timer"><span class="bi"><i data-icon="timer"></i><span class="tool-label" id="timerBtnLabel">Timer</span><span class="t-time" id="timerBtnTime" hidden></span></span><span class="t-count" id="timerBtnCount" hidden></span></button>
-    <button class="tool" id="wakeBtn" data-action="wake" aria-pressed="false" title="Display wach halten"><span class="bi"><i data-icon="eye"></i><span class="tool-label" id="wakeLabel">Wach halten</span></span></button>
     <button class="tool" id="reloadBtn" data-action="reload" title="Plan neu laden"><span class="bi"><i data-icon="refresh"></i><span class="tool-label">Plan neu laden</span></span><span class="status-dot" id="statusDot"></span></button>
     <button class="tool" id="fsBtn" data-action="fullscreen" title="Vollbild"><span class="bi" id="fsIcon"><i data-icon="expand"></i></span></button>
     <button class="tool tool-quiet" id="syncBtn" data-action="sync-open" title="Einstellungen" aria-label="Einstellungen"><span class="bi"><i data-icon="gear"></i></span><span class="status-dot" id="syncDot" hidden></span></button>
@@ -842,6 +920,7 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
 
 <main>
   <section class="view" id="view-today" data-view="today"></section>
+  <section class="view" id="view-week" data-view="week" hidden></section>
 
   <section class="view" id="view-book" data-view="book" hidden>
     <div class="book-toolbar">
@@ -960,6 +1039,16 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
   </div>
 </div>
 
+<div class="modal" id="ioModal" hidden>
+  <div class="modal-card io-card" role="dialog" aria-modal="true" aria-labelledby="ioHead">
+    <div class="modal-head">
+      <h2 id="ioHead">Import &amp; Export</h2>
+      <button class="icon-btn" data-action="io-close" aria-label="Schließen"><span class="bi"><i data-icon="x"></i></span></button>
+    </div>
+    <div id="ioBody"></div>
+  </div>
+</div>
+
 <div class="modal" id="syncModal" hidden>
   <div class="modal-card ev-card" role="dialog" aria-modal="true" aria-labelledby="syHead">
     <div class="modal-head">
@@ -976,6 +1065,17 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
     </div>
     <p class="muted set-note" id="ambNote"></p>
     <button class="btn soft set-start" data-action="ambient-start"><span class="bi"><i data-icon="moon"></i><span>Ruhemodus jetzt starten</span></span></button>
+    <h3 class="set-h set-h2">Display</h3>
+    <div class="set-row">
+      <span class="set-lbl">Display bleibt an</span>
+      <div class="seg" id="wakeSeg" role="group" aria-label="Display bleibt an">
+        <button data-action="wake-set" data-on="0">Aus</button><button data-action="wake-set" data-on="1">An</button>
+      </div>
+    </div>
+    <p class="muted set-note" id="wakeNote"></p>
+    <h3 class="set-h set-h2">Rezepte, Pläne &amp; Einkauf</h3>
+    <p class="muted sync-intro">Rezepte, Wochenpläne und Einkaufsartikel als JSON importieren oder alles als Datei sichern.</p>
+    <button class="btn soft set-start" data-action="io-open"><span class="bi"><i data-icon="download"></i><span>Import &amp; Export öffnen</span></span></button>
     <h3 class="set-h set-h2">Geräte-Sync</h3>
     <p class="muted sync-intro">Termine, Einkaufsliste und Änderungen am Wochenplan werden über Supabase zwischen euren Geräten abgeglichen. Die Zugangsdaten werden <b>nur auf diesem Gerät</b> gespeichert – nicht im GitHub-Repository.</p>
     <label class="field"><span>Supabase URL</span><input id="syUrl" type="url" placeholder="https://xxxx.supabase.co" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
@@ -1148,6 +1248,7 @@ var ICONS = {
   book: '<path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20v-5"/>',
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+  home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/>',
   cart: '<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/>',
   copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',
   download: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
@@ -1263,7 +1364,8 @@ var LS = {
   syncBase: 'kueche.syncbase.v1', // zuletzt abgeglichener Stand (Basis für den Dreiwege-Abgleich)
   plans: 'kueche.plans.v1',       // eigene Wochenplanungen { "2026-W51": { monday: { lunch, dinner } } }
   myRecipes: 'kueche.myrecipes.v1', // importierte / eigene Rezepte
-  ambient: 'kueche.ambient.v1'     // { auto: 0 | 2 | 5 | 10 } Minuten bis zum Ruhemodus – nur dieses Gerät
+  ambient: 'kueche.ambient.v1',    // { auto: 0 | 2 | 5 | 10 } Minuten bis zum Ruhemodus – nur dieses Gerät
+  shopStd: 'kueche.shopstd.v1'     // Standard-Einkauf: { add: {id: Vorlage}, del: {id: true} } – Änderungen gegenüber plan.json
 };
 var store = {
   get: function (k, def) {
@@ -1278,7 +1380,7 @@ var store = {
 };
 var SYNC_WATCH = {}, syncApplying = false;
 SYNC_WATCH[LS.events] = true; SYNC_WATCH[LS.shop] = true; SYNC_WATCH[LS.overrides] = true;
-SYNC_WATCH[LS.plans] = true; SYNC_WATCH[LS.myRecipes] = true;
+SYNC_WATCH[LS.plans] = true; SYNC_WATCH[LS.myRecipes] = true; SYNC_WATCH[LS.shopStd] = true;
 
 /* ---------- Toast ---------- */
 var toastTimer = null;
@@ -1364,7 +1466,7 @@ function normalizePlan(raw) {
     legacyKey = raw.updated ? weekKeyOf(parseISO(raw.updated)) : currentWeekKey();
     if (!weeks[legacyKey]) { weeks[legacyKey] = weekPlan; }
   }
-  return { updated: raw.updated || null, weeks: weeks, weekPlan: weekPlan, legacyKey: legacyKey, recipes: recipes };
+  return { updated: raw.updated || null, weeks: weeks, weekPlan: weekPlan, legacyKey: legacyKey, recipes: recipes, shopStandard: parseStdSections(raw.shopStandard) };
 }
 
 function getMyRecipes() { var m = store.get(LS.myRecipes, {}); return (m && typeof m === 'object' && !isArray(m)) ? m : {}; }
@@ -1680,8 +1782,24 @@ function renderToday() {
     mealHero('lunch', week[i].lunch, week[i].changed.lunch, iso) +
     mealHero('dinner', week[i].dinner, week[i].changed.dinner, iso) +
     '</div>' +
-    '<div class="today-row2">' + todayEventsHTML() + quoteCardHTML() + '</div>' +
-    '<div class="section-head wp-head"><h2>Wochenplan</h2>' +
+    '<div class="today-row2">' + todayEventsHTML() + quoteCardHTML() + '</div>';
+  el.innerHTML = '<div class="dash" id="dash">' + html + '</div>';
+  fitDashboard();
+}
+// Startseite füllt immer genau den Bildschirm (Tablet quer/hoch); auf dem Handy normal scrollen
+function fitDashboard() {
+  var d = state.view === 'today' ? $('#dash') : state.view === 'week' ? $('#wkPage') : null;
+  if (!d) { return; }
+  if (window.innerWidth <= 700) { d.style.minHeight = ''; return; }
+  var top = d.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+  d.style.minHeight = Math.max(420, window.innerHeight - top - 18) + 'px';
+}
+
+function renderWeek() {
+  var el = $('#view-week');
+  if (!state.plan && !recipeCount()) { el.innerHTML = emptyPlanHTML(); return; }
+  var key = todayWeekKey(), week = effectiveWeek(key), today = todayISO(), i = state.dayIndex;
+  var html = '<div class="section-head wp-head"><h2>Wochenplan</h2>' +
       weekNavHTML('week', key, '<button class="btn soft small" data-action="plan-week" data-week="' + key + '">' + bi('edit', 'Planen') + '</button>') +
     '</div>';
   if (!weekCount(key).planned) {
@@ -1692,9 +1810,9 @@ function renderToday() {
   html += '<div class="week-grid">';
   week.forEach(function (w, idx) {
     var dIso = isoDate(w.date);
-    var cls = 'wd' + (dIso === today ? ' is-today' : '') + (idx === i ? ' is-sel' : '');
+    var cls = 'wd' + (dIso === today ? ' is-today' : '') + (idx === i && key === todayWeekKey() && dIso === isoDate(dateOf(key, i)) && dIso !== today ? ' is-sel' : '');
     html += '<div class="' + cls + '">' +
-      '<button class="wd-head" data-action="select-day" data-day="' + idx + '">' +
+      '<button class="wd-head" data-action="select-day" data-day="' + idx + '" title="Auf der Startseite anzeigen">' +
         '<span class="wd-name">' + DAYS[idx].short + '</span><span class="wd-date">' + fmtShort(w.date) + '</span>' +
         (dIso === today ? '<span class="wd-today">Heute</span>' : '') +
       '</button>' +
@@ -1702,8 +1820,9 @@ function renderToday() {
       wdMeal('dinner', w.dinner, w.changed.dinner, dIso) +
       '</div>';
   });
-  html += '</div><p class="plan-status">Tippen = Kochmodus · ✎ oder lange drücken = Gericht ändern' + (planStatusText() ? ' · ' + esc(planStatusText()) : '') + '</p>';
-  el.innerHTML = html;
+  html += '</div><p class="plan-status">Tippen = Kochmodus · ✎ oder lange drücken = Gericht ändern · Tag antippen = auf der Startseite zeigen' + (planStatusText() ? ' · ' + esc(planStatusText()) : '') + '</p>';
+  el.innerHTML = '<div class="wk-page" id="wkPage">' + html + '</div>';
+  fitDashboard();
 }
 
 /* =========================================================
@@ -1971,6 +2090,11 @@ var GROUPS = [
   { key: 'kuehl',  label: 'Kühlregal',          emoji: '🧀' },
   { key: 'vorrat', label: 'Vorrat & Sonstiges', emoji: '🥫' }
 ];
+// Für den zusätzlichen Einkauf gibt es außerdem Drogerie & Haushalt
+var ALL_GROUPS = GROUPS.concat([{ key: 'drogerie', label: 'Drogerie & Haushalt', emoji: '🧴' }]);
+var RX_DROGERIE = /klopapier|toilettenpapier|kuchenrolle|taschentu|zahnpasta|zahnburste|shampoo|duschgel|seife|(^|[ -])deo|spulmittel|spultabs|tabs$|waschmittel|weichspul|reiniger|schwamm|mullbeutel|mulltut|alufolie|frischhaltefolie|backpapier|gefrierbeutel|batterie|windel|feuchttuch|feuchttucher|wundschutz|pflaster|watte|rasier|bodylotion|entkalker|spulmaschin|putz/;
+function groupOf(key) { for (var i = 0; i < ALL_GROUPS.length; i++) { if (ALL_GROUPS[i].key === key) { return ALL_GROUPS[i]; } } return null; }
+function classifyExtra(name) { return RX_DROGERIE.test(norm(name)) ? 'drogerie' : classify(name, ''); }
 var RX_VORRAT_FIRST = /passiert|dose|konserve|getrocknet|tiefkuhl|^tk[ -]|mark$|bruhe|milchreis|haferdrink|haferflocken|tortilla|zwieback|brot|pulver|gewurz/;
 var RX_KUEHL = /(^|[ -])ei(er)?$|butter|sahne|schmand|joghurt|quark|(^|[ -])milch$|kase|parmesan|feta|mozzarella|ricotta|lachs|fisch|forelle|hahnchen|huhn|pute|fleisch|hack|wurst|schinken|tofu|creme fraiche/;
 var RX_OBST = /karott|mohre|kartoffel|banane|apfel|zitron|limett|orange|mandarin|fenchel|kurbis|hokkaido|paprika|spinat|dill|petersil|schnittlauch|basilikum|koriander|minze|zwiebel|knoblauch|tomate|gurke|zucchini|brokkoli|blumenkohl|kohl|birne|beere|salat|lauch|porree|sellerie|ingwer|avocado|pilz|champignon|erbse|aubergine|traube|kiwi|mango|rucola|radieschen|pastinak|rote bete|obst/;
@@ -2049,7 +2173,7 @@ var SHOP_QUICK = [
   { key: 'do-so', label: 'Do–So',       days: [3, 4, 5, 6] },
   { key: 'rest',  label: 'Ab heute',    days: null }
 ];
-var shopUi = { editKey: null, resetArmed: false, resetTimer: null, hiddenOpen: false, week: null };
+var shopUi = { editKey: null, resetArmed: false, resetTimer: null, hiddenOpen: false, week: null, pane: 'meals', stdEdit: false };
 
 function weekDates(key, idxs) { return idxs.map(function (i) { return isoDate(dateOf(key, i)); }); }
 function restOfWeekDates() { var out = [], key = currentWeekKey(); for (var i = todayIndex(); i < 7; i++) { out.push(isoDate(dateOf(key, i))); } return out; }
@@ -2167,7 +2291,9 @@ function buildShopping(shop) {
   shop.custom.forEach(function (c) {
     items.push({ key: 'c:' + c.id, id: c.id, custom: true, uses: [], pre: c.qty || '', name: c.name || '', post: '', group: c.group || 'vorrat', edited: false });
   });
+  var stdNames = stdNameSet();
   items.forEach(function (it) {
+    it.isStd = it.custom && !!stdNames[norm(it.name)];
     it.text = itemText(it);
     it.sort = norm(it.name);
     it.done = !!shop.checked[it.key];
@@ -2184,9 +2310,10 @@ function shopItemHTML(it) {
     '<button class="shop-item' + (it.done ? ' done' : '') + '" data-action="shop-check" data-key="' + key + '" aria-pressed="' + it.done + '">' +
       '<span class="bi start"><span class="box">' + ico('check') + '</span>' +
       '<span class="txt">' + label +
-        (it.custom ? '<span class="own">eigener</span>' : '') + (it.edited ? '<span class="edited">angepasst</span>' : '') +
+        (it.custom ? '<span class="own">' + (it.isStd ? 'Standard' : 'zusätzlich') + '</span>' : '') + (it.edited ? '<span class="edited">angepasst</span>' : '') +
         (it.uses.length ? '<span class="uses">' + esc(it.uses.join(', ')) + '</span>' : '') +
       '</span></span></button>' +
+    (it.custom && !it.isStd ? '<button class="s-tool s-star" data-action="std-remember" data-key="' + key + '" aria-label="Als Standard merken" title="Als Standard merken">' + bi('star') + '</button>' : '') +
     '<button class="s-tool" data-action="shop-edit" data-key="' + key + '" aria-label="Bearbeiten" title="Menge oder Name ändern">' + bi('edit') + '</button>' +
     '<button class="s-tool s-hide" data-action="shop-hide" data-key="' + key + '" aria-label="Hab ich da – von der Liste nehmen" title="Hab ich da / Entfernen">' + bi('x') + '</button>' +
     '</li>';
@@ -2200,17 +2327,27 @@ function renderShop() {
   var shop = getShop(), items = buildShopping(shop);
   var visible = items.filter(function (x) { return !x.hidden; });
   var hiddenItems = items.filter(function (x) { return x.hidden; }).sort(byShopSort);
-  var open = visible.filter(function (x) { return !x.done; }).length, done = visible.length - open;
+  var meals = visible.filter(function (x) { return !x.custom; }), extra = visible.filter(function (x) { return x.custom; });
+  function openOf(l) { return l.filter(function (x) { return !x.done; }).length; }
+  var mOpen = openOf(meals), xOpen = openOf(extra), done = visible.length - mOpen - xOpen;
   var sel = selectedDates(shop);
 
   var html = '<div class="card shop-head">' +
       '<div class="shop-title"><h2>Einkaufsliste</h2>' +
-        '<p class="muted"><b>' + open + ' offen</b>' + (done ? ' · ' + done + ' erledigt' : '') + (hiddenItems.length ? ' · ' + hiddenItems.length + ' ausgeblendet' : '') + ' · für ' + esc(daysDesc(shop)) + '</p></div>' +
+        '<p class="muted"><b>' + (mOpen + xOpen) + ' offen</b> (' + mOpen + ' für Gerichte, ' + xOpen + ' zusätzlich)' + (done ? ' · ' + done + ' erledigt' : '') + (hiddenItems.length ? ' · ' + hiddenItems.length + ' ausgeblendet' : '') + '</p></div>' +
       '<div class="shop-actions">' +
         '<button class="btn primary" data-action="shop-copy">' + bi('share', 'Für WhatsApp kopieren') + '</button>' +
         '<button class="btn ' + (shopUi.resetArmed ? 'danger confirm' : 'soft') + '" data-action="shop-reset">' + bi('undo', shopUi.resetArmed ? 'Wirklich zurücksetzen?' : 'Liste zurücksetzen') + '</button>' +
       '</div>' +
     '</div>';
+
+  // Handy & Hochformat: zwei Reiter statt zwei Spalten
+  html += '<div class="seg shop-tabs" role="tablist">' +
+    '<button class="' + (shopUi.pane === 'meals' ? 'active' : '') + '" data-action="shop-pane" data-p="meals">Für die Gerichte <span class="st-n">' + mOpen + '</span></button>' +
+    '<button class="' + (shopUi.pane === 'extra' ? 'active' : '') + '" data-action="shop-pane" data-p="extra">Zusätzlich <span class="st-n">' + xOpen + '</span></button></div>';
+
+  html += '<div class="shop-split pane-' + shopUi.pane + '"><div class="shop-col shop-meals">';
+  html += '<h2 class="col-h">' + ico('cart') + 'Für die Gerichte <small>' + esc(daysDesc(shop)) + '</small></h2>';
 
   // Tage- & Mahlzeiten-Auswahl (auch über Wochengrenzen)
   var vk = shopViewWeek(), vweek = effectiveWeek(vk), tIso = todayISO();
@@ -2228,28 +2365,42 @@ function renderShop() {
   });
   html += '</div></div></div>';
 
-  // eigener Artikel
-  html += '<div class="card add-row">' +
-      '<input id="shopInput" type="text" maxlength="60" placeholder="+ Eigenen Artikel hinzufügen, z. B. 2 Pakete Kaffee" autocomplete="off">' +
-      '<div class="select-wrap"><select id="shopGroup" aria-label="Kategorie">' +
-        '<option value="auto">Kategorie automatisch</option>' +
-        GROUPS.map(function (g) { return '<option value="' + g.key + '">' + esc(g.label) + '</option>'; }).join('') +
-      '</select>' + ico('chevD') + '</div>' +
-      '<button class="btn terra" data-action="shop-add">' + bi('plus', 'Hinzufügen') + '</button>' +
-    '</div>';
-
-  // Liste nach Kategorien
   html += '<div class="shop-groups">';
   GROUPS.forEach(function (g) {
-    var list = visible.filter(function (x) { return x.group === g.key; });
+    var list = meals.filter(function (x) { return (groupOf(x.group) && x.group !== 'drogerie' ? x.group : 'vorrat') === g.key; });
     list.sort(function (a, b) { if (a.done !== b.done) { return a.done ? 1 : -1; } return byShopSort(a, b); });
-    var gOpen = list.filter(function (x) { return !x.done; }).length;
     html += '<section class="shop-group g-' + g.key + '">' +
-      '<div class="sg-head"><h3>' + g.emoji + ' ' + esc(g.label) + '</h3><span class="sg-count">' + (list.length ? gOpen + ' offen' : '–') + '</span></div>' +
+      '<div class="sg-head"><h3>' + g.emoji + ' ' + esc(g.label) + '</h3><span class="sg-count">' + (list.length ? openOf(list) + ' offen' : '–') + '</span></div>' +
       '<ul class="shop-list">' + (list.length ? list.map(shopItemHTML).join('') : '<li class="sg-empty">' + (sel.length ? 'Nichts nötig.' : 'Wähle oben mindestens einen Tag.') + '</li>') + '</ul>' +
       '</section>';
   });
+  html += '</div></div>';
+
+  // ---------- rechte Spalte: zusätzlicher Einkauf ----------
+  html += '<div class="shop-col shop-extra"><h2 class="col-h">' + ico('plus') + 'Zusätzlich <small>Vorrat, Frühstück, Haushalt</small></h2>';
+  html += '<div class="card add-row">' +
+      '<input id="shopInput" type="text" maxlength="60" placeholder="+ Artikel, z. B. 2 Pakete Kaffee" autocomplete="off">' +
+      '<div class="select-wrap"><select id="shopGroup" aria-label="Kategorie">' +
+        '<option value="auto">Kategorie automatisch</option>' +
+        ALL_GROUPS.map(function (g) { return '<option value="' + g.key + '">' + esc(g.label) + '</option>'; }).join('') +
+      '</select>' + ico('chevD') + '</div>' +
+      '<button class="btn terra" data-action="shop-add">' + bi('plus', 'Hinzufügen') + '</button>' +
+    '</div>';
+  html += '<div class="card extra-list">';
+  if (extra.length) {
+    ALL_GROUPS.forEach(function (g) {
+      var list = extra.filter(function (x) { return (groupOf(x.group) ? x.group : 'vorrat') === g.key; });
+      if (!list.length) { return; }
+      list.sort(function (a, b) { if (a.done !== b.done) { return a.done ? 1 : -1; } return byShopSort(a, b); });
+      html += '<div class="xg-h g-' + g.key + '">' + g.emoji + ' ' + esc(g.label) + '<span>' + openOf(list) + ' offen</span></div>' +
+        '<ul class="shop-list">' + list.map(shopItemHTML).join('') + '</ul>';
+    });
+  } else {
+    html += '<p class="x-empty">Noch nichts zusätzlich auf der Liste. Tippe unten auf einen Standard-Artikel oder gib oben etwas ein.</p>';
+  }
   html += '</div>';
+  html += stdCardHTML(shop);
+  html += '</div></div>';
 
   // Bereits vorhanden / Ausgeblendet
   html += '<div class="card shop-hidden">' +
@@ -2270,10 +2421,145 @@ function renderShop() {
   if (prevGroup) { $('#shopGroup').value = prevGroup; }
 }
 
+/* ---------- Standard-Einkauf: Vorlagen aus plan.json + eigene Änderungen (synchronisiert) ---------- */
+function parseStdSections(raw) {
+  // erlaubt: { sections: [ { title, group, note, items: ["Name" | {name, qty}] } ] }  oder  [ {name, qty, group, section} ]
+  var out = [], byTitle = {};
+  function sec(title, group, note) {
+    var k = norm(title);
+    if (!byTitle[k]) { byTitle[k] = { title: title, group: group, note: note || '', items: [] }; out.push(byTitle[k]); }
+    else if (note && !byTitle[k].note) { byTitle[k].note = note; }
+    return byTitle[k];
+  }
+  function item(x, group, section) {
+    var o = typeof x === 'string' ? { name: x } : x;
+    if (!o || !o.name) { return; }
+    var name = String(o.name).replace(/^\s+|\s+$/g, ''), g = groupOf(o.group) ? o.group : (group || classifyExtra(name));
+    var t = o.section || section || groupOf(g).label;
+    sec(t, g).items.push({ id: o.id || slug(name), name: name, qty: o.qty ? String(o.qty) : '', group: g, section: t });
+  }
+  if (raw && isArray(raw.sections)) {
+    raw.sections.forEach(function (x) {
+      if (!x || !x.title) { return; }
+      var g = groupOf(x.group) ? x.group : 'vorrat';
+      sec(x.title, g, x.note);
+      (isArray(x.items) ? x.items : []).forEach(function (it) { item(it, g, x.title); });
+    });
+  } else if (isArray(raw)) {
+    raw.forEach(function (it) { item(it, null, null); });
+  }
+  return out;
+}
+function getStdState() {
+  var v = store.get(LS.shopStd, null);
+  if (!v || typeof v !== 'object') { v = {}; }
+  if (!v.add || typeof v.add !== 'object' || isArray(v.add)) { v.add = {}; }
+  if (!v.del || typeof v.del !== 'object' || isArray(v.del)) { v.del = {}; }
+  return v;
+}
+function stdSections() {
+  var st = getStdState(), base = (state.plan && state.plan.shopStandard) || [], out = [], byTitle = {}, seen = {};
+  base.forEach(function (sx) {
+    var c = { title: sx.title, group: sx.group, note: sx.note, items: [] };
+    sx.items.forEach(function (it) { if (!st.del[it.id] && !seen[it.id]) { seen[it.id] = 1; c.items.push(it); } });
+    out.push(c); byTitle[norm(sx.title)] = c;
+  });
+  Object.keys(st.add).forEach(function (id) {
+    var it = st.add[id];
+    if (!it || !it.name || st.del[id] || seen[id]) { return; }
+    seen[id] = 1;
+    var g = groupOf(it.group) ? it.group : 'vorrat', t = it.section || groupOf(g).label, c = byTitle[norm(t)];
+    if (!c) { c = byTitle[norm(t)] = { title: t, group: g, note: '', items: [] }; out.push(c); }
+    c.items.push({ id: id, name: it.name, qty: it.qty || '', group: g, section: t });
+  });
+  return out.filter(function (c) { return c.items.length; });
+}
+function stdFind(id) {
+  var list = stdSections();
+  for (var i = 0; i < list.length; i++) { for (var j = 0; j < list[i].items.length; j++) { if (list[i].items[j].id === id) { return list[i].items[j]; } } }
+  return null;
+}
+function stdNameSet() { var m = {}; stdSections().forEach(function (c) { c.items.forEach(function (it) { m[norm(it.name)] = it.id; }); }); return m; }
+function shopCustomByName(shop) {
+  var m = {};
+  shop.custom.forEach(function (c) { if (!shop.hidden['c:' + c.id]) { m[norm(c.name)] = c; } });
+  return m;
+}
+function stdCardHTML(shop) {
+  var secs = stdSections(), onList = shopCustomByName(shop), st = getStdState(), delN = Object.keys(st.del).length;
+  var html = '<div class="card std-card' + (shopUi.stdEdit ? ' editing' : '') + '"><div class="std-head"><div><h3>' + ico('star') + 'Standard-Einkauf</h3>' +
+    '<p class="muted">' + (shopUi.stdEdit ? 'Tippe auf ✕, um einen Artikel aus den Standards zu entfernen.' : 'Ein Tipp setzt den Artikel auf die Liste, noch ein Tipp nimmt ihn wieder runter.') + '</p></div>' +
+    '<button class="btn small ' + (shopUi.stdEdit ? 'primary' : 'soft') + '" data-action="std-edit">' + bi(shopUi.stdEdit ? 'check' : 'edit', shopUi.stdEdit ? 'Fertig' : 'Bearbeiten') + '</button></div>';
+  if (!secs.length) {
+    html += '<p class="x-empty">Noch keine Standard-Artikel. Tippe in der Liste oben auf ☆ bei einem Artikel, um ihn als Standard zu merken.</p>';
+  }
+  secs.forEach(function (c) {
+    html += '<div class="std-sec"><div class="std-title">' + esc(c.title) + (c.note ? ' <span class="std-note">' + esc(c.note) + '</span>' : '') + '</div><div class="std-chips">';
+    c.items.forEach(function (it) {
+      var on = !!onList[norm(it.name)];
+      html += shopUi.stdEdit
+        ? '<button class="chip std-chip del" data-action="std-del" data-id="' + esc(it.id) + '">' + bi('x', esc(it.name)) + '</button>'
+        : '<button class="chip std-chip' + (on ? ' active' : '') + '" data-action="std-toggle" data-id="' + esc(it.id) + '" aria-pressed="' + on + '">' + bi(on ? 'check' : 'plus', esc((it.qty ? it.qty + ' ' : '') + it.name)) + '</button>';
+    });
+    html += '</div></div>';
+  });
+  if (shopUi.stdEdit && delN) {
+    html += '<button class="btn soft small std-restore" data-action="std-restore">' + bi('undo', delN + ' entfernte' + (delN > 1 ? '' : 'n') + ' Standard' + (delN > 1 ? 's' : '') + ' wiederherstellen') + '</button>';
+  }
+  return html + '</div>';
+}
+function stdToggle(id) {
+  var it = stdFind(id); if (!it) { return; }
+  var s = getShop(), on = shopCustomByName(s)[norm(it.name)];
+  if (on) {
+    s.custom = s.custom.filter(function (c) { return c.id !== on.id; });
+    delete s.checked['c:' + on.id]; delete s.hidden['c:' + on.id];
+    toast('„' + it.name + '“ von der Liste genommen');
+  } else {
+    s.custom.push({ id: uid(), qty: it.qty || '', name: it.name, group: it.group });
+    toast('„' + it.name + '“ auf der Liste ✓');
+  }
+  saveShop(s); renderShop();
+}
+function stdDel(id) {
+  var st = getStdState(), it = stdFind(id);
+  st.del[id] = true; delete st.add[id];
+  store.set(LS.shopStd, st); renderShop();
+  if (it) { toast('„' + it.name + '“ aus den Standards entfernt'); }
+}
+function stdRestore() {
+  var st = getStdState(); st.del = {}; store.set(LS.shopStd, st); renderShop(); toast('Standards wiederhergestellt');
+}
+function stdRemember(key) {
+  var it = findShopItem(key); if (!it || !it.custom) { return; }
+  var st = getStdState(), id = slug(it.name), g = groupOf(it.group) ? it.group : 'vorrat';
+  if (!id) { return; }
+  delete st.del[id];
+  st.add[id] = { name: it.name, qty: '', group: g, section: groupOf(g).label };
+  store.set(LS.shopStd, st); renderShop();
+  toast('„' + it.name + '“ als Standard gemerkt ★');
+}
+function stdAddMany(list) {
+  // aus dem Import: [{name, qty, group, section}]
+  var st = getStdState(), n = 0;
+  list.forEach(function (c) { c.items.forEach(function (it) { delete st.del[it.id]; st.add[it.id] = { name: it.name, qty: it.qty || '', group: it.group, section: it.section }; n++; }); });
+  if (n) { store.set(LS.shopStd, st); }
+  return n;
+}
+function stdExport() {
+  var secs = stdSections();
+  return secs.length ? { sections: secs.map(function (c) {
+    var o = { title: c.title, group: c.group };
+    if (c.note) { o.note = c.note; }
+    o.items = c.items.map(function (it) { return it.qty ? { name: it.name, qty: it.qty } : it.name; });
+    return o;
+  }) } : null;
+}
+
 function shopText() {
   var shop = getShop(), items = buildShopping(shop);
   var lines = ['🛒 *Einkaufsliste* – ' + daysDesc(shop)], count = 0;
-  GROUPS.forEach(function (g) {
+  ALL_GROUPS.forEach(function (g) {
     var list = items.filter(function (x) { return x.group === g.key && !x.done && !x.hidden; }).sort(byShopSort);
     if (!list.length) { return; }
     lines.push('');
@@ -2322,7 +2608,7 @@ function shopAdd() {
   if (!text) { toast('Bitte zuerst einen Artikel eingeben.'); if (input) { input.focus(); } return; }
   var g = $('#shopGroup') ? $('#shopGroup').value : 'auto';
   var pq = parseQtyName(text), s = getShop();
-  s.custom.push({ id: uid(), qty: pq.qty, name: pq.name, group: g === 'auto' ? classify(pq.name, '') : g });
+  s.custom.push({ id: uid(), qty: pq.qty, name: pq.name, group: g === 'auto' ? classifyExtra(pq.name) : g });
   saveShop(s);
   input.value = '';
   renderShop();
@@ -2354,7 +2640,7 @@ function openShopEdit(key) {
   shopUi.editKey = key;
   $('#seQty').value = it.pre || it.post || '';
   $('#seName').value = it.name;
-  $('#seGroup').innerHTML = GROUPS.map(function (g) { return '<option value="' + g.key + '"' + (g.key === it.group ? ' selected' : '') + '>' + esc(g.label) + '</option>'; }).join('');
+  $('#seGroup').innerHTML = ALL_GROUPS.map(function (g) { return '<option value="' + g.key + '"' + (g.key === it.group ? ' selected' : '') + '>' + esc(g.label) + '</option>'; }).join('');
   $('#seCalc').textContent = it.custom
     ? 'Eigener Artikel'
     : 'Aus dem Wochenplan berechnet: ' + itemText(it.calc) + (it.uses.length ? ' (' + it.uses.join(', ') + ')' : '');
@@ -2474,7 +2760,9 @@ function buildExport() {
     if (seen[r.id]) { return; }
     if (state.exportArchive || state.currentIds[r.id] || state.myIds[r.id]) { seen[r.id] = true; ordered.push(r); }
   });
-  return { updated: todayISO(), weeks: weeks, recipes: ordered.map(cleanRecipe) };
+  var out = { updated: todayISO(), weeks: weeks, recipes: ordered.map(cleanRecipe) }, std = stdExport();
+  if (std) { out.shopStandard = std; }
+  return out;
 }
 function exportText() { return JSON.stringify(buildExport(), null, 2); }
 function updateExportPreview() { var ta = $('#exportText'); if (ta) { ta.value = exportText(); } }
@@ -2547,11 +2835,8 @@ function planCellHTML(key, i, slot, id, changed) {
 function renderEdit() {
   var el = $('#view-edit');
   if (!state.plan && !recipeCount()) { el.innerHTML = emptyPlanHTML(); return; }
-  var prevImp = $('#impText'), impVal = prevImp ? prevImp.value : '';
   var key = planWeekKey(), week = effectiveWeek(key), today = todayISO(), cnt = weekCount(key);
   var hasFileWeek = !!(state.plan && state.plan.weeks && state.plan.weeks[key]);
-  var mine = getMyRecipes(), mineIds = Object.keys(mine).sort(function (a, b) { return (mine[a].title || '') < (mine[b].title || '') ? -1 : 1; });
-  var arch = archivedCount();
   var rows = '<div class="pg-row pg-head"><div class="pg-day"></div><div class="pg-h">' + ico('sun') + 'Mittag</div><div class="pg-h">' + ico('moon') + 'Abend</div></div>';
   week.forEach(function (w, i) {
     var iso = isoDate(w.date);
@@ -2576,11 +2861,23 @@ function renderEdit() {
           '</div>' +
         '</div>' +
         '<div class="card plan-grid">' + rows + '</div>' +
-        '<p class="plan-status">Tippe auf eine Mahlzeit, um ein Gericht auszuwählen. Geplante Wochen werden auf allen Geräten abgeglichen.</p>' +
+        '<p class="plan-status">Tippe auf eine Mahlzeit, um ein Gericht auszuwählen. Geplante Wochen werden auf allen Geräten abgeglichen. Rezepte und Pläne importieren oder sichern: ⚙ Einstellungen → Import &amp; Export.</p>' +
       '</div>' +
-      '<div class="edit-side">' +
+    '</div>';
+}
+
+
+
+/* ---------- Import & Export (eigenes Fenster, aus den Einstellungen) ---------- */
+function renderIO() {
+  var prevImp = $('#impText'), impVal = prevImp ? prevImp.value : '';
+  var key = planWeekKey();
+  var mine = getMyRecipes(), mineIds = Object.keys(mine).sort(function (a, b) { return (mine[a].title || '') < (mine[b].title || '') ? -1 : 1; });
+  var arch = archivedCount();
+  $('#ioBody').innerHTML =
+    '<div class="io-cols">' +
         '<div class="card import-card"><h2>Importieren</h2>' +
-          '<p class="muted">Neue Rezepte und Wochenpläne als JSON einfügen oder als Datei wählen – im Format von <code>plan.json</code> (<code>recipes</code>, <code>weeks</code> oder <code>weekPlan</code>). Ein <code>weekPlan</code> ohne Woche landet in KW ' + weekNum(key) + '.</p>' +
+          '<p class="muted">Neue Rezepte und Wochenpläne als JSON einfügen oder als Datei wählen – im Format von <code>plan.json</code> (<code>recipes</code>, <code>weeks</code> oder <code>weekPlan</code>). Ein <code>weekPlan</code> ohne Woche landet in KW ' + weekNum(key) + '. Einkauf: <code>shopCustom</code> setzt Artikel direkt auf die Liste, <code>shopStandard</code> ergänzt den Standard-Einkauf.</p>' +
           '<textarea id="impText" spellcheck="false" placeholder=\'{ "recipes": [ … ], "weeks": { "2026-W51": { "monday": { "lunch": "…", "dinner": "…" } } } }\'></textarea>' +
           '<div class="btn-row">' +
             '<button class="btn primary" data-action="import-run">' + bi('download', 'Importieren') + '</button>' +
@@ -2593,7 +2890,7 @@ function renderEdit() {
         '</div>' +
         '<div class="card export">' +
           '<h2>Exportieren</h2>' +
-          '<p class="muted">Alle Wochen und Rezepte im <code>plan.json</code>-Format – zum Sichern oder um den Stand dauerhaft ins GitHub-Repository zu übernehmen.</p>' +
+          '<p class="muted">Alle Wochen, Rezepte und der Standard-Einkauf im <code>plan.json</code>-Format – zum Sichern oder um den Stand dauerhaft ins GitHub-Repository zu übernehmen.</p>' +
           '<label class="check-row"><input type="checkbox" id="exportArchive"' + (state.exportArchive ? ' checked' : '') + '>Archiv-Rezepte mit exportieren' + (arch ? ' (' + arch + ')' : '') + '</label>' +
           '<div class="btn-row">' +
             '<button class="btn primary" data-action="export-copy">' + bi('copy', 'JSON kopieren') + '</button>' +
@@ -2611,6 +2908,14 @@ function renderEdit() {
   if (impVal) { $('#impText').value = impVal; }
   updateExportPreview();
 }
+function openIO() {
+  if (!$('#syncModal').hidden) { closeSyncSettings(); }
+  closeTimerPanel();
+  renderIO();
+  $('#ioModal').hidden = false;
+  $('#ioModal .modal-card').scrollTop = 0;
+}
+function closeIO() { $('#ioModal').hidden = true; try { if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } } catch (e) { /* egal */ } }
 
 /* ---------- Import ---------- */
 function importData(text) {
@@ -2621,6 +2926,20 @@ function importData(text) {
   else if (raw && raw.title && (raw.ingredients || raw.steps)) { raw = { recipes: [raw] }; }
   if (!raw || typeof raw !== 'object') { toast('Unbekanntes Format.'); return false; }
   var recs = (isArray(raw.recipes) ? raw.recipes : []).map(normalizeRecipe).filter(Boolean);
+  // Einkauf: shopCustom = direkt auf die Liste, shopStandard = als Standard-Vorlagen merken
+  var custN = 0, stdN = 0;
+  if (isArray(raw.shopCustom)) {
+    var sh = getShop(), have = shopCustomByName(sh);
+    raw.shopCustom.forEach(function (c) {
+      var o = typeof c === 'string' ? parseQtyName(c) : c;
+      if (!o || !o.name || have[norm(o.name)]) { return; }
+      var g = groupOf(o.group) ? o.group : classifyExtra(o.name);
+      var it = { id: uid(), qty: o.qty ? String(o.qty) : '', name: String(o.name), group: g };
+      sh.custom.push(it); have[norm(it.name)] = it; custN++;
+    });
+    if (custN) { saveShop(sh); }
+  }
+  if (raw.shopStandard) { stdN = stdAddMany(parseStdSections(raw.shopStandard)); }
   var mine = getMyRecipes();
   recs.forEach(function (r) { mine[r.id] = cleanRecipe(r); });
   if (recs.length) { store.set(LS.myRecipes, mine); rebuildRecipes(); }
@@ -2640,22 +2959,25 @@ function importData(text) {
       });
     });
   });
-  if (!recs.length && !wkCount) { toast('Keine Rezepte oder Wochen im JSON gefunden.', 5000); return false; }
+  if (!recs.length && !wkCount && !custN && !stdN) { toast(isArray(raw.shopCustom) || raw.shopStandard ? 'Alles schon vorhanden – nichts Neues importiert.' : 'Keine Rezepte, Wochen oder Einkaufsartikel im JSON gefunden.', 5000); return false; }
   renderAll();
-  var miss = Object.keys(missing).length;
-  toast((recs.length ? recs.length + ' Rezept' + (recs.length > 1 ? 'e' : '') : '') + (recs.length && wkCount ? ' und ' : '') +
-    (wkCount ? wkCount + ' Woche' + (wkCount > 1 ? 'n' : '') : '') + ' importiert ✓' + (miss ? ' – ' + miss + ' Rezept-ID(s) fehlen noch' : ''), 6000);
+  var miss = Object.keys(missing).length, parts = [];
+  if (recs.length) { parts.push(recs.length + ' Rezept' + (recs.length > 1 ? 'e' : '')); }
+  if (wkCount) { parts.push(wkCount + ' Woche' + (wkCount > 1 ? 'n' : '')); }
+  if (custN) { parts.push(custN + ' Artikel auf die Einkaufsliste'); }
+  if (stdN) { parts.push(stdN + ' Standard-Artikel'); }
+  toast(parts.join(', ') + ' importiert ✓' + (miss ? ' – ' + miss + ' Rezept-ID(s) fehlen noch' : ''), 6000);
   return true;
 }
 function deleteMyRecipe(id) {
   if (planUi.delArmed !== id) {
     planUi.delArmed = id; clearTimeout(planUi.delTimer);
-    planUi.delTimer = setTimeout(function () { planUi.delArmed = null; if (state.view === 'edit') { renderEdit(); } }, 4000);
-    renderEdit(); return;
+    planUi.delTimer = setTimeout(function () { planUi.delArmed = null; if (!$('#ioModal').hidden) { renderIO(); } }, 4000);
+    renderIO(); return;
   }
   planUi.delArmed = null;
   var mine = getMyRecipes(), title = mine[id] && mine[id].title;
-  delete mine[id]; store.set(LS.myRecipes, mine); rebuildRecipes(); renderAll();
+  delete mine[id]; store.set(LS.myRecipes, mine); rebuildRecipes(); renderAll(); renderIO();
   toast('„' + (title || id) + '“ gelöscht');
 }
 
@@ -2955,10 +3277,11 @@ function toggleWake() {
   updateWakeUI();
 }
 function updateWakeUI() {
-  var b = $('#wakeBtn');
-  setClass(b, 'on', wakeWanted);
-  b.setAttribute('aria-pressed', wakeWanted ? 'true' : 'false');
-  $('#wakeLabel').textContent = wakeWanted ? 'Display an' : 'Wach halten';
+  var bs = $$('#wakeSeg button');
+  for (var i = 0; i < bs.length; i++) { setClass(bs[i], 'active', (bs[i].getAttribute('data-on') === '1') === wakeWanted); }
+  $('#wakeNote').textContent = !navigator.wakeLock
+    ? 'Auf diesem Gerät nicht verfügbar. Tipp fürs iPad: Einstellungen → Allgemein → Automatische Sperre → „Nie“.'
+    : wakeWanted ? (wakeLock ? 'An – der Bildschirm geht nicht aus, solange die App offen ist.' : 'An – wird wieder aktiv, sobald die App im Vordergrund ist.') : 'Aus – der Bildschirm geht nach der Zeit des Geräts aus.';
 }
 var docEl = document.documentElement;
 var fsRequest = docEl.requestFullscreen || docEl.webkitRequestFullscreen || null;
@@ -3360,7 +3683,7 @@ function deviceName() {
 
 /* ---------- Zustand ↔ flache Einträge (Basis für den Abgleich) ---------- */
 function syncCollect() {
-  return { events: store.get(LS.events, []), shop: store.get(LS.shop, null), overrides: store.get(LS.overrides, null), plans: getPlans(), myRecipes: getMyRecipes() };
+  return { events: store.get(LS.events, []), shop: store.get(LS.shop, null), overrides: store.get(LS.overrides, null), plans: getPlans(), myRecipes: getMyRecipes(), shopStd: getStdState() };
 }
 function flattenSync(d) {
   var f = {};
@@ -3396,10 +3719,15 @@ function flattenSync(d) {
   });
   var mr = (d.myRecipes && typeof d.myRecipes === 'object') ? d.myRecipes : {};
   Object.keys(mr).forEach(function (id) { if (mr[id]) { f['rc:' + id] = JSON.stringify(mr[id]); } });
+  var sd = (d.shopStd && typeof d.shopStd === 'object') ? d.shopStd : {};
+  ['add', 'del'].forEach(function (m) {
+    var mm = (sd[m] && typeof sd[m] === 'object') ? sd[m] : {};
+    Object.keys(mm).forEach(function (k) { if (mm[k]) { f['sd:' + m + ':' + k] = JSON.stringify(mm[k]); } });
+  });
   return f;
 }
 function unflattenSync(f) {
-  var d = { events: [], overrides: { sig: null, days: {} }, shop: null, plans: {}, myRecipes: {} }, shop = { checked: {}, hidden: {}, edits: {}, custom: [] }, hasShop = false;
+  var d = { events: [], overrides: { sig: null, days: {} }, shop: null, plans: {}, myRecipes: {}, shopStd: { add: {}, del: {} } }, shop = { checked: {}, hidden: {}, edits: {}, custom: [] }, hasShop = false;
   Object.keys(f).sort().forEach(function (k) {
     var v, m;
     try { v = JSON.parse(f[k]); } catch (e) { return; }
@@ -3413,6 +3741,7 @@ function unflattenSync(f) {
     else if (k.indexOf('rc:') === 0) { d.myRecipes[k.slice(3)] = v; }
     else if ((m = k.match(/^sh:(checked|hidden|edits):(.*)$/))) { shop[m[1]][m[2]] = v; hasShop = true; }
     else if (k.indexOf('sh:custom:') === 0) { shop.custom.push(v); hasShop = true; }
+    else if ((m = k.match(/^sd:(add|del):(.*)$/))) { d.shopStd[m[1]][m[2]] = v; }
   });
   d.events.sort(evCompare);
   if (hasShop) { d.shop = shop; }
@@ -3446,6 +3775,7 @@ function applySync(flat) {
     if (d.shop) { store.set(LS.shop, d.shop); } else { store.remove(LS.shop); }
     store.set(LS.plans, d.plans);
     store.set(LS.myRecipes, d.myRecipes);
+    store.set(LS.shopStd, d.shopStd);
   } finally { syncApplying = false; }
   rebuildRecipes();
   if (state.plan) { migrateOverrides(state.plan); }
@@ -3566,6 +3896,7 @@ function openSyncSettings() {
   $('#syOffWrap').style.display = getSyncCfg() ? '' : 'none';
   renderSyncStatus(sync.busy);
   renderAmbientSettings();
+  updateWakeUI();
   $('#syncModal').hidden = false;
 }
 function closeSyncSettings() {
@@ -3788,17 +4119,19 @@ function updateStatusUI() {
   var st = planStatusText();
   $('#reloadBtn').title = 'Plan neu laden' + (st ? ' – ' + st : '');
 }
-function renderAll() { renderToday(); renderBook(); renderShop(); renderCal(); renderEdit(); updateStatusUI(); if (ambientOn) { renderAmbient(); } }
+function renderAll() { renderToday(); renderWeek(); renderBook(); renderShop(); renderCal(); renderEdit(); updateStatusUI(); if (ambientOn) { renderAmbient(); } }
 function setView(v) {
   if (state.cookId) { closeCook(); }
   closeTimerPanel();
   state.view = v;
-  ['today', 'book', 'shop', 'cal', 'edit'].forEach(function (n) { setClass(document.body, 'v-' + n, n === v); });
+  ['today', 'week', 'book', 'shop', 'cal', 'edit'].forEach(function (n) { setClass(document.body, 'v-' + n, n === v); });
   $$('.view').forEach(function (s) { s.hidden = s.getAttribute('data-view') !== v; });
   $$('.tab').forEach(function (t) { var on = t.getAttribute('data-view') === v; setClass(t, 'active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
   if (v === 'shop') { renderShop(); }
   if (v === 'cal') { renderCal(); }
+  if (v === 'week') { renderWeek(); }
   window.scrollTo(0, 0);
+  if (v === 'today' || v === 'week') { fitDashboard(); }
 }
 function tickClock() {
   var now = new Date(), hm = pad(now.getHours()) + ':' + pad(now.getMinutes());
@@ -3822,9 +4155,9 @@ var actions = {
   'day-prev': function () { if (state.dayIndex > 0) { state.dayIndex--; } else { state.weekOffset--; state.dayIndex = 6; } renderToday(); },
   'day-next': function () { if (state.dayIndex < 6) { state.dayIndex++; } else { state.weekOffset++; state.dayIndex = 0; } renderToday(); },
   'day-today': function () { state.dayIndex = todayIndex(); state.weekOffset = 0; renderToday(); },
-  'week-prev': function () { state.weekOffset--; renderToday(); },
-  'week-next': function () { state.weekOffset++; renderToday(); },
-  'week-now': function () { state.weekOffset = 0; state.dayIndex = todayIndex(); renderToday(); },
+  'week-prev': function () { state.weekOffset--; renderToday(); renderWeek(); },
+  'week-next': function () { state.weekOffset++; renderToday(); renderWeek(); },
+  'week-now': function () { state.weekOffset = 0; state.dayIndex = todayIndex(); renderToday(); renderWeek(); },
   'plan-week': function (el) { state.planWeekOffset = weekOffsetOf(el.getAttribute('data-week')); setView('edit'); renderEdit(); },
   'plan-w-prev': function () { state.planWeekOffset = (state.planWeekOffset || 0) - 1; planUi.armed = null; renderEdit(); },
   'plan-w-next': function () { state.planWeekOffset = (state.planWeekOffset || 0) + 1; planUi.armed = null; renderEdit(); },
@@ -3845,12 +4178,12 @@ var actions = {
   'sched-set': function (el) { schedSet(el.getAttribute('data-date')); },
   'sched-prev': function () { if (schedUi.offset > 0) { schedUi.offset--; renderSched(); } },
   'sched-next': function () { schedUi.offset++; renderSched(); },
-  'import-run': function () { if (importData($('#impText').value)) { $('#impText').value = ''; renderEdit(); } },
+  'import-run': function () { if (importData($('#impText').value)) { $('#impText').value = ''; renderIO(); } },
   'myrec-del': function (el) { deleteMyRecipe(el.getAttribute('data-id')); },
   'shop-week-prev': function () { shopUi.week = shiftWeekKey(shopViewWeek(), -1); renderShop(); },
   'shop-week-next': function () { shopUi.week = shiftWeekKey(shopViewWeek(), 1); renderShop(); },
   'shop-week-now': function () { shopUi.week = null; renderShop(); },
-  'select-day': function (el) { state.dayIndex = +el.getAttribute('data-day'); renderToday(); window.scrollTo(0, 0); },
+  'select-day': function (el) { state.dayIndex = +el.getAttribute('data-day'); renderToday(); setView('today'); },
   'cook': function (el) { openCook(el.getAttribute('data-id')); },
   'cook-close': function () { closeCook(); },
   'cook-reset': function () { resetCook(); },
@@ -3879,6 +4212,7 @@ var actions = {
   'alarm-dismiss': function () { dismissAlarm(false); },
   'alarm-snooze': function () { dismissAlarm(true); },
   'wake': function () { toggleWake(); },
+  'wake-set': function (el) { if ((el.getAttribute('data-on') === '1') !== wakeWanted) { toggleWake(); } },
   'reload': function () { loadPlan({ manual: true }); },
   'fullscreen': function () { toggleFullscreen(); },
   'export-copy': function () { copyText(exportText(), 'JSON in die Zwischenablage kopiert ✓', 'plan.json kopieren'); },
@@ -3896,6 +4230,14 @@ var actions = {
   'shop-add': function () { shopAdd(); },
   'shop-reset': function () { shopReset(); },
   'shop-copy': function () { shopCopy(); },
+  'shop-pane': function (el) { shopUi.pane = el.getAttribute('data-p') === 'extra' ? 'extra' : 'meals'; renderShop(); window.scrollTo(0, 0); },
+  'std-toggle': function (el) { stdToggle(el.getAttribute('data-id')); },
+  'std-edit': function () { shopUi.stdEdit = !shopUi.stdEdit; renderShop(); },
+  'std-del': function (el) { stdDel(el.getAttribute('data-id')); },
+  'std-restore': function () { stdRestore(); },
+  'std-remember': function (el) { stdRemember(el.getAttribute('data-key')); },
+  'io-open': function () { openIO(); },
+  'io-close': function () { closeIO(); },
   'modal-close': function () { closeModal(); },
   'modal-select': function () { modalSelect(); },
   'quote-prev': function () { state.quoteOffset--; renderToday(); },
@@ -3973,6 +4315,7 @@ function bindEvents() {
       if (!$('#pickModal').hidden) { closePicker(); }
       else if (!$('#schedModal').hidden) { closeSched(); }
       else if (!$('#syncModal').hidden) { closeSyncSettings(); }
+      else if (!$('#ioModal').hidden) { closeIO(); }
       else if (!$('#shopModal').hidden) { closeShopEdit(); }
       else if (!$('#evModal').hidden) { closeEventEditor(); }
       else if (!$('#modal').hidden) { closeModal(); }
@@ -3988,7 +4331,7 @@ function bindEvents() {
     var t = e.target;
     if (t.id === 'impFile' && t.files && t.files[0]) {
       var reader = new FileReader();
-      reader.onload = function () { $('#impText').value = String(reader.result || ''); if (importData(reader.result)) { $('#impText').value = ''; renderEdit(); } };
+      reader.onload = function () { $('#impText').value = String(reader.result || ''); if (importData(reader.result)) { $('#impText').value = ''; renderIO(); } };
       reader.onerror = function () { toast('Datei konnte nicht gelesen werden.'); };
       reader.readAsText(t.files[0]);
       t.value = '';
@@ -4008,6 +4351,10 @@ function bindEvents() {
   document.addEventListener('touchend', onUserGesture, false);
   document.addEventListener('mousedown', onUserGesture, false);
   window.addEventListener('popstate', function () { if (state.cookId) { hideCook(); } }, false);
+  var fitT = null;
+  function refit() { clearTimeout(fitT); fitT = setTimeout(fitDashboard, 120); }
+  window.addEventListener('resize', refit, false);
+  window.addEventListener('orientationchange', refit, false);
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState !== 'visible') { return; }
     if (wakeWanted && !wakeLock) { acquireWake(); }

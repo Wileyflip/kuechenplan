@@ -270,37 +270,72 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
 }
 
 /* ---------- Einkaufsliste ---------- */
-.shop-head{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between}
+.shop-head{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding-bottom:12px}
 .shop-title{margin:0 16px 8px 0}
 .shop-title p{margin-top:6px;font-size:.92rem}
-.shop-head .seg{margin-bottom:8px}
-.shop-tools{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:10px -5px 0}
-.shop-tools .btn{margin:5px}
+.shop-actions{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -5px}
+.shop-actions .btn{margin:0 5px 6px}
+.shop-days{margin-top:12px;padding:14px 16px 8px}
+.sd-label{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:#6F665E;margin:0 0 8px 2px}
+.sd-wrap{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center}
+.sd-row{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-right:auto}
+.sd-day{width:86px;min-height:74px;margin:0 8px 8px 0;border-radius:16px;background:#F2EDE6;border:2px solid transparent;color:#6F665E;padding:6px 4px}
+.sd-day b{display:block;font-size:1.25rem;line-height:1.1;color:#2A2622}
+.sd-day span{display:block;font-size:.72rem;font-weight:700;margin-top:2px}
+.sd-day.on{background:#4A7C59;color:#DDEBE0}
+.sd-day.on b{color:#fff}
+.sd-day.today{border-color:#D97757}
+.sd-day:active{opacity:.85}
+.sd-quick{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.sd-quick .chip{margin:0 8px 8px 0}
 .add-row{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;margin-top:12px;padding:14px 16px 8px}
 .add-row > *{margin:0 10px 6px 0}
 .add-row input{-webkit-flex:1 1 260px;flex:1 1 260px;min-width:0;min-height:56px;border:1.5px solid #ECE5DC;border-radius:14px;padding:0 14px;font-size:1.05rem;-webkit-appearance:none}
 .add-row .select-wrap{width:230px;-webkit-flex:0 0 auto;flex:0 0 auto}
 .add-row .btn{margin-right:0}
 .shop-groups{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;margin:16px -8px 0}
-.shop-group{-webkit-flex:1 1 0%;flex:1 1 0%;min-width:0;margin:0 8px;background:#fff;border-radius:20px;box-shadow:0 1px 2px rgba(70,50,30,.05),0 6px 22px rgba(70,50,30,.07);padding:12px 10px 10px;border-top:7px solid #D97757}
+.shop-group{-webkit-flex:1 1 0%;flex:1 1 0%;min-width:0;margin:0 8px;background:#fff;border-radius:20px;box-shadow:0 1px 2px rgba(70,50,30,.05),0 6px 22px rgba(70,50,30,.07);padding:12px 8px 8px;border-top:7px solid #D97757}
 .shop-group.g-kuehl{border-top-color:#7FA6C4}
 .shop-group.g-vorrat{border-top-color:#C9A66B}
 .sg-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding:4px 8px 10px;border-bottom:1px solid #ECE5DC;margin-bottom:6px}
 .sg-head h3{font-size:1.15rem}
 .sg-count{font-size:.8rem;font-weight:800;color:#6F665E;background:#F2EDE6;border-radius:999px;padding:3px 10px;white-space:nowrap;margin-left:8px}
-.shop-list li{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
-.shop-item{-webkit-flex:1 1 0%;flex:1 1 0%;min-width:0;display:block;text-align:left;min-height:62px;padding:8px;border-radius:14px}
+.shop-list li{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;border-radius:14px}
+.shop-list li + li{margin-top:2px}
+.shop-item{-webkit-flex:1 1 0%;flex:1 1 0%;min-width:0;display:block;text-align:left;min-height:62px;padding:8px 6px;border-radius:14px}
 .shop-item:active{background:#F2EDE6}
 .shop-item .txt{margin-left:12px;font-size:1.1rem;line-height:1.3;min-width:0}
 .shop-item .txt b{font-weight:800}
 .shop-item .post{color:#6F665E;font-weight:600}
 .shop-item .uses{display:block;font-size:.74rem;color:#8F867D;font-weight:600;margin-top:2px}
-.shop-item .own{display:inline-block;font-size:.7rem;font-weight:800;color:#3A6447;background:#E8F0EA;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.shop-item .own,.shop-item .edited{display:inline-block;font-size:.7rem;font-weight:800;color:#3A6447;background:#E8F0EA;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px;text-decoration:none}
+.shop-item .edited{color:#B65A3C;background:#FBEBE3}
 .shop-item.done .box{background:#4A7C59;border-color:#4A7C59;color:#fff}
 .shop-item.done .txt{color:#A39A91;text-decoration:line-through}
-.shop-list .icon-btn{width:46px;height:46px;min-height:46px;margin-left:4px;background:transparent;color:#B8AFA5}
+.s-tool{width:46px;height:46px;min-height:46px;border-radius:12px;background:transparent;color:#9C9187;-webkit-flex-shrink:0;flex-shrink:0}
+.s-tool:active{background:#F2EDE6}
+.s-tool.s-hide{color:#B65A3C}
+.s-tool .ic{width:22px;height:22px}
 .sg-empty{padding:14px 8px;color:#8F867D;font-size:.95rem}
-@media (max-width:900px){.shop-groups{display:block;margin:16px 0 0}.shop-group{margin:0 0 14px}}
+@media (max-width:1180px){.shop-groups{display:block;margin:16px 0 0}.shop-group{margin:0 0 14px}}
+.shop-hidden{margin-top:16px;padding:6px 10px}
+.sh-toggle{display:block;width:100%;text-align:left;min-height:58px;padding:0 8px;border-radius:14px;font-weight:800;font-size:1.05rem}
+.sh-toggle .bi > * + *{margin-left:10px}
+.sh-toggle .chev{-webkit-transition:-webkit-transform .2s;transition:transform .2s;color:#6F665E}
+.sh-toggle.open .chev{-webkit-transform:rotate(180deg);transform:rotate(180deg)}
+.sh-count{font-size:.8rem;font-weight:800;color:#6F665E;background:#F2EDE6;border-radius:999px;padding:3px 10px}
+.sh-list{padding:0 0 6px}
+.sh-list li + li{border-top:1px solid #ECE5DC}
+.sh-item{display:block;width:100%;text-align:left;min-height:58px;padding:6px 10px;border-radius:12px;color:#8F867D;font-size:1.05rem}
+.sh-item:active{background:#F2EDE6}
+.sh-item .sh-name{-webkit-flex:1 1 0%;flex:1 1 0%;min-width:0;text-decoration:line-through}
+.sh-item .sh-restore{-webkit-flex-shrink:0;flex-shrink:0;color:#3A6447;font-weight:800;font-size:.92rem}
+.sh-item .sh-restore .ic{margin-right:5px;vertical-align:-4px}
+.sh-empty{padding:2px 10px 14px;color:#8F867D;font-size:.95rem}
+.field-row > .f-qty{-webkit-flex:.8 1 0%;flex:.8 1 0%}
+.field-row > .f-name{-webkit-flex:1.4 1 0%;flex:1.4 1 0%}
+.se-calc{margin-top:14px;font-size:.88rem;background:#F2EDE6;border-radius:12px;padding:10px 12px}
+.se-calc:empty{display:none}
 
 /* ---------- Heute: Termine & Wochenzitat ---------- */
 .today-row2{display:-webkit-flex;display:flex;-webkit-align-items:stretch;align-items:stretch;margin-top:16px}
@@ -667,6 +702,28 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
   </div>
 </div>
 
+<div class="modal" id="shopModal" hidden>
+  <div class="modal-card ev-card" role="dialog" aria-modal="true" aria-labelledby="seHead">
+    <div class="modal-head">
+      <h2 id="seHead">Artikel bearbeiten</h2>
+      <button class="icon-btn" data-action="shop-edit-close" aria-label="Schließen"><span class="bi"><i data-icon="x"></i></span></button>
+    </div>
+    <div class="field-row">
+      <label class="field f-qty"><span>Menge &amp; Einheit</span><input id="seQty" type="text" maxlength="30" placeholder="z. B. 1 Sack" autocomplete="off"></label>
+      <label class="field f-name"><span>Name</span><input id="seName" type="text" maxlength="60" placeholder="z. B. Karotten" autocomplete="off"></label>
+    </div>
+    <div class="field"><span>Kategorie</span><div class="select-wrap"><select id="seGroup" aria-label="Kategorie"></select><i data-icon="chevD"></i></div></div>
+    <p class="se-calc muted" id="seCalc"></p>
+    <div class="ev-actions">
+      <div id="seRestoreWrap"><button class="btn soft" data-action="shop-edit-restore"><span class="bi"><i data-icon="undo"></i><span>Wie berechnet</span></span></button></div>
+      <div>
+        <button class="btn soft" data-action="shop-edit-close"><span class="bi"><span>Abbrechen</span></span></button>
+        <button class="btn primary" data-action="shop-edit-save"><span class="bi"><i data-icon="check"></i><span>Speichern</span></span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="ambient" id="ambient" data-action="ambient-exit" hidden></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -896,7 +953,8 @@ var LS = {
   progress: 'kueche.progress.v1',
   wake: 'kueche.wake.v1',
   timers: 'kueche.timers.v1',
-  shop: 'kueche.shop.v1',
+  shop: 'kueche.shop.v2',       // Einkaufsliste: Tage, Häkchen, Ausgeblendet, Anpassungen, eigene Artikel
+  shopOld: 'kueche.shop.v1',
   events: 'kueche.events.v1',   // Kalender-Termine – nur lokal, nie in plan.json
   calMode: 'kueche.calmode.v1'
 };
@@ -1565,25 +1623,80 @@ function fmtUnitQty(p) {
   return fmtNum(v, '') + ' ' + (Math.abs(v - 1) > 1e-9 && p.unit.plur ? p.unit.plur : k);
 }
 
+/* ---------- Zustand der Einkaufsliste (nur localStorage) ----------
+   days    : welche Wochentage eingekauft werden (Mo..So)
+   checked : im Supermarkt abgehakt          (Schlüssel g:… / c:…)
+   hidden  : „Hab ich da“ – ausgeblendet     (wiederherstellbar)
+   edits   : angepasste Menge/Name/Kategorie berechneter Zutaten
+   custom  : eigene Artikel { id, qty, name, group }                  */
+var SHOP_QUICK = [
+  { key: 'all',   label: 'Alle',     days: [0, 1, 2, 3, 4, 5, 6] },
+  { key: 'mo-mi', label: 'Mo–Mi',    days: [0, 1, 2] },
+  { key: 'do-so', label: 'Do–So',    days: [3, 4, 5, 6] },
+  { key: 'rest',  label: 'Ab heute', days: null }
+];
+var shopUi = { editKey: null, resetArmed: false, resetTimer: null, hiddenOpen: false };
+
+function allDays() { return [true, true, true, true, true, true, true]; }
+function defaultShop() { return { sig: state.sig, days: allDays(), checked: {}, hidden: {}, edits: {}, custom: [] }; }
+function parseQtyName(text) {
+  var t = String(text || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  var m = t.match(/^(\d+(?:[.,]\d+)?\s*(?:x|g|kg|ml|l|stk\.?|stück|pck\.?|päckchen|pakete?|packungen?|flaschen?|dosen?|gläser|glas|becher|bund|beutel|tüten?|rollen?|säcke?|sack|kisten?|netze?|tafeln?|scheiben?)?)\s+(.+)$/i);
+  if (m) { return { qty: m[1].replace(/\s+$/, ''), name: m[2] }; }
+  return { qty: '', name: t };
+}
+function quickDays(q) {
+  if (q.key === 'rest') { var t = todayIndex(), out = []; for (var i = t; i < 7; i++) { out.push(i); } return out; }
+  return q.days;
+}
+function selectedDays(shop) { var out = []; for (var i = 0; i < 7; i++) { if (shop.days[i]) { out.push(i); } } return out; }
+function sameDays(a, b) { return a.length === b.length && a.join(',') === b.join(','); }
+function daysDesc(shop) {
+  var sel = selectedDays(shop), kw = ' (KW ' + isoWeek(new Date()) + ')';
+  if (!sel.length) { return 'keine Tage gewählt'; }
+  if (sel.length === 7) { return 'ganze Woche' + kw; }
+  var parts = [], start = sel[0], prev = sel[0];
+  function flush() {
+    if (start === prev) { parts.push(DAYS[start].short); }
+    else if (prev === start + 1) { parts.push(DAYS[start].short); parts.push(DAYS[prev].short); }
+    else { parts.push(DAYS[start].short + '–' + DAYS[prev].short); }
+  }
+  for (var i = 1; i < sel.length; i++) {
+    if (sel[i] === prev + 1) { prev = sel[i]; } else { flush(); start = prev = sel[i]; }
+  }
+  flush();
+  return parts.join(', ') + kw;
+}
+
 function getShop() {
   var s = store.get(LS.shop, null);
-  if (!s || typeof s !== 'object') { s = {}; }
-  if (!s.checked || typeof s.checked !== 'object') { s.checked = {}; }
+  if (!s || typeof s !== 'object') {
+    s = defaultShop();
+    // eigene Punkte aus der alten Einkaufsliste übernehmen
+    var old = store.get(LS.shopOld, null);
+    if (old && isArray(old.custom)) {
+      old.custom.forEach(function (c) {
+        if (c && c.text && !c.checked) { var pq = parseQtyName(c.text); s.custom.push({ id: c.id || uid(), qty: pq.qty, name: pq.name, group: c.group || classify(c.text, '') }); }
+      });
+    }
+    store.set(LS.shop, s);
+  }
+  if (!isArray(s.days) || s.days.length !== 7) { s.days = allDays(); }
+  ['checked', 'hidden', 'edits'].forEach(function (k) { if (!s[k] || typeof s[k] !== 'object' || isArray(s[k])) { s[k] = {}; } });
   if (!isArray(s.custom)) { s.custom = []; }
-  if (s.scope !== 'rest') { s.scope = 'week'; }
   if (state.sig && s.sig !== state.sig) {
-    // neue Woche: Häkchen zurücksetzen, nur offene eigene Punkte behalten
-    s.sig = state.sig; s.checked = {};
-    s.custom = s.custom.filter(function (c) { return !c.checked; });
+    // neuer Wochenplan: Auswahl, Häkchen und Anpassungen zurücksetzen, offene eigene Artikel behalten
+    var keep = s.custom.filter(function (c) { var k = 'c:' + c.id; return !s.checked[k] && !s.hidden[k]; });
+    s = defaultShop(); s.custom = keep;
     store.set(LS.shop, s);
   }
   return s;
 }
 function saveShop(s) { store.set(LS.shop, s); }
+function itemText(it) { return (it.pre ? it.pre + ' ' : '') + it.name + (it.post ? ' (' + it.post + ')' : ''); }
 
 function buildShopping(shop) {
-  var from = shop.scope === 'rest' ? todayIndex() : 0;
-  var week = effectiveWeek(), map = {}, order = [], i;
+  var week = effectiveWeek(), map = {}, order = [];
   function addRecipe(id, use) {
     var r = id && state.recipes[id];
     if (!r) { return; }
@@ -1599,10 +1712,10 @@ function buildShopping(shop) {
       if (it.uses.indexOf(use) < 0) { it.uses.push(use); }
     });
   }
-  for (i = from; i < 7; i++) {
+  selectedDays(shop).forEach(function (i) {
     addRecipe(week[i].lunch, DAYS[i].short + ' Mittag');
     addRecipe(week[i].dinner, DAYS[i].short + ' Abend');
-  }
+  });
   var items = order.map(function (k) {
     var it = map[k], c = it.canon, numParts = [], vague = false;
     it.partOrder.forEach(function (uk) { var p = it.parts[uk]; if (p.num) { numParts.push(p); } if (p.vague) { vague = true; } });
@@ -1614,25 +1727,38 @@ function buildShopping(shop) {
     } else if (numParts.length) {
       post = numParts.map(function (p) { return p.unit.key ? fmtUnitQty(p) : fmtNum(p.sum, '') + ' Stk.'; }).join(' + ') + (vague ? ' + etwas' : '');
     }
-    var text = (pre ? pre + ' ' : '') + name + (post ? ' (' + post + ')' : '');
-    return { key: c.key + '|' + text, text: text, pre: pre, name: name, post: post, uses: it.uses, group: it.group, sort: norm(name), custom: false };
+    var key = 'g:' + c.key, ed = shop.edits[key];
+    var item = { key: key, custom: false, uses: it.uses, calc: { pre: pre, name: name, post: post, group: it.group } };
+    if (ed) { item.pre = ed.qty || ''; item.name = ed.name || name; item.post = ''; item.group = ed.group || it.group; item.edited = true; }
+    else { item.pre = pre; item.name = name; item.post = post; item.group = it.group; item.edited = false; }
+    return item;
   });
   shop.custom.forEach(function (c) {
-    items.push({ key: 'custom:' + c.id, id: c.id, text: c.text, pre: '', name: c.text, post: '', uses: [], group: c.group, sort: norm(c.text), custom: true, done: !!c.checked });
+    items.push({ key: 'c:' + c.id, id: c.id, custom: true, uses: [], pre: c.qty || '', name: c.name || '', post: '', group: c.group || 'vorrat', edited: false });
   });
-  items.forEach(function (it) { if (!it.custom) { it.done = !!shop.checked[it.key]; } });
+  items.forEach(function (it) {
+    it.text = itemText(it);
+    it.sort = norm(it.name);
+    it.done = !!shop.checked[it.key];
+    it.hidden = !!shop.hidden[it.key];
+  });
   return items;
 }
+function byShopSort(a, b) { return a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : 0; }
 
 function shopItemHTML(it) {
+  var key = esc(it.key);
   var label = (it.pre ? '<b>' + esc(it.pre) + '</b> ' : '') + esc(it.name) + (it.post ? ' <span class="post">(' + esc(it.post) + ')</span>' : '');
-  var btn = '<button class="shop-item' + (it.done ? ' done' : '') + '" ' +
-    (it.custom ? 'data-action="shop-toggle-custom" data-cid="' + esc(it.id) + '"' : 'data-action="shop-toggle" data-key="' + esc(it.key) + '"') +
-    ' aria-pressed="' + it.done + '"><span class="bi start"><span class="box">' + ico('check') + '</span>' +
-    '<span class="txt">' + label + (it.custom ? '<span class="own">eigener</span>' : '') +
-    (it.uses.length ? '<span class="uses">' + esc(it.uses.join(', ')) + '</span>' : '') + '</span></span></button>';
-  var del = it.custom ? '<button class="icon-btn" data-action="shop-del" data-cid="' + esc(it.id) + '" aria-label="Punkt löschen">' + bi('trash') + '</button>' : '';
-  return '<li>' + btn + del + '</li>';
+  return '<li>' +
+    '<button class="shop-item' + (it.done ? ' done' : '') + '" data-action="shop-check" data-key="' + key + '" aria-pressed="' + it.done + '">' +
+      '<span class="bi start"><span class="box">' + ico('check') + '</span>' +
+      '<span class="txt">' + label +
+        (it.custom ? '<span class="own">eigener</span>' : '') + (it.edited ? '<span class="edited">angepasst</span>' : '') +
+        (it.uses.length ? '<span class="uses">' + esc(it.uses.join(', ')) + '</span>' : '') +
+      '</span></span></button>' +
+    '<button class="s-tool" data-action="shop-edit" data-key="' + key + '" aria-label="Bearbeiten" title="Menge oder Name ändern">' + bi('edit') + '</button>' +
+    '<button class="s-tool s-hide" data-action="shop-hide" data-key="' + key + '" aria-label="Hab ich da – von der Liste nehmen" title="Hab ich da / Entfernen">' + bi('x') + '</button>' +
+    '</li>';
 }
 
 function renderShop() {
@@ -1640,45 +1766,71 @@ function renderShop() {
   if (!state.plan && !recipeCount()) { el.innerHTML = emptyPlanHTML(); return; }
   var prevInput = $('#shopInput'), prevVal = prevInput ? prevInput.value : '';
   var prevGroupEl = $('#shopGroup'), prevGroup = prevGroupEl ? prevGroupEl.value : 'auto';
-  var shop = getShop(), items = buildShopping(shop);
-  var total = items.length, open = items.filter(function (x) { return !x.done; }).length;
-  var scopeText = shop.scope === 'rest' ? 'ab ' + DAYS[todayIndex()].long : 'ganze Woche';
+  var shop = getShop(), items = buildShopping(shop), week = effectiveWeek(), ti = todayIndex();
+  var visible = items.filter(function (x) { return !x.hidden; });
+  var hiddenItems = items.filter(function (x) { return x.hidden; }).sort(byShopSort);
+  var open = visible.filter(function (x) { return !x.done; }).length, done = visible.length - open;
+  var sel = selectedDays(shop);
 
   var html = '<div class="card shop-head">' +
       '<div class="shop-title"><h2>Einkaufsliste</h2>' +
-        '<p class="muted">KW ' + isoWeek(new Date()) + ' · ' + scopeText + ' · <b>' + open + ' offen</b> von ' + total + '</p></div>' +
-      '<div class="seg" role="group" aria-label="Zeitraum">' +
-        '<button data-action="shop-scope" data-scope="week" class="' + (shop.scope === 'week' ? 'active' : '') + '">Ganze Woche</button>' +
-        '<button data-action="shop-scope" data-scope="rest" class="' + (shop.scope === 'rest' ? 'active' : '') + '">Ab heute</button>' +
+        '<p class="muted"><b>' + open + ' offen</b>' + (done ? ' · ' + done + ' erledigt' : '') + (hiddenItems.length ? ' · ' + hiddenItems.length + ' ausgeblendet' : '') + ' · für ' + esc(daysDesc(shop)) + '</p></div>' +
+      '<div class="shop-actions">' +
+        '<button class="btn primary" data-action="shop-copy">' + bi('share', 'Für WhatsApp kopieren') + '</button>' +
+        '<button class="btn ' + (shopUi.resetArmed ? 'danger confirm' : 'soft') + '" data-action="shop-reset">' + bi('undo', shopUi.resetArmed ? 'Wirklich zurücksetzen?' : 'Liste zurücksetzen') + '</button>' +
       '</div>' +
-    '</div>' +
-    '<div class="shop-tools">' +
-      '<button class="btn primary" data-action="shop-copy">' + bi('share', 'Für WhatsApp kopieren') + '</button>' +
-      '<button class="btn soft" data-action="shop-reset">' + bi('undo', 'Häkchen zurücksetzen') + '</button>' +
-    '</div>' +
-    '<div class="card add-row">' +
-      '<input id="shopInput" type="text" maxlength="60" placeholder="Eigenen Punkt hinzufügen, z. B. Spülmittel" autocomplete="off">' +
-      '<div class="select-wrap"><select id="shopGroup" aria-label="Gruppe">' +
-        '<option value="auto">Gruppe automatisch</option>' +
+    '</div>';
+
+  // Tage- & Mahlzeiten-Auswahl
+  html += '<div class="card shop-days"><div class="sd-label">Einkaufen für</div><div class="sd-wrap"><div class="sd-row">';
+  DAYS.forEach(function (d, i) {
+    var n = (week[i].lunch ? 1 : 0) + (week[i].dinner ? 1 : 0);
+    html += '<button class="sd-day' + (shop.days[i] ? ' on' : '') + (i === ti ? ' today' : '') + '" data-action="shop-day" data-i="' + i + '" aria-pressed="' + !!shop.days[i] + '">' +
+      '<b>' + d.short + '</b><span>' + fmtShort(dateForIndex(i)) + '</span><span>' + (n ? n + (n > 1 ? ' Gerichte' : ' Gericht') : '–') + '</span></button>';
+  });
+  html += '</div><div class="sd-quick">';
+  SHOP_QUICK.forEach(function (q) {
+    html += '<button class="chip' + (sameDays(sel, quickDays(q)) ? ' active' : '') + '" data-action="shop-quick" data-q="' + q.key + '">' + bi('', q.label) + '</button>';
+  });
+  html += '</div></div></div>';
+
+  // eigener Artikel
+  html += '<div class="card add-row">' +
+      '<input id="shopInput" type="text" maxlength="60" placeholder="+ Eigenen Artikel hinzufügen, z. B. 2 Pakete Kaffee" autocomplete="off">' +
+      '<div class="select-wrap"><select id="shopGroup" aria-label="Kategorie">' +
+        '<option value="auto">Kategorie automatisch</option>' +
         GROUPS.map(function (g) { return '<option value="' + g.key + '">' + esc(g.label) + '</option>'; }).join('') +
       '</select>' + ico('chevD') + '</div>' +
       '<button class="btn terra" data-action="shop-add">' + bi('plus', 'Hinzufügen') + '</button>' +
-    '</div>' +
-    '<div class="shop-groups">';
+    '</div>';
 
+  // Liste nach Kategorien
+  html += '<div class="shop-groups">';
   GROUPS.forEach(function (g) {
-    var list = items.filter(function (x) { return x.group === g.key; });
-    list.sort(function (a, b) {
-      if (a.done !== b.done) { return a.done ? 1 : -1; }
-      return a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : 0;
-    });
+    var list = visible.filter(function (x) { return x.group === g.key; });
+    list.sort(function (a, b) { if (a.done !== b.done) { return a.done ? 1 : -1; } return byShopSort(a, b); });
     var gOpen = list.filter(function (x) { return !x.done; }).length;
     html += '<section class="shop-group g-' + g.key + '">' +
       '<div class="sg-head"><h3>' + g.emoji + ' ' + esc(g.label) + '</h3><span class="sg-count">' + (list.length ? gOpen + ' offen' : '–') + '</span></div>' +
-      '<ul class="shop-list">' + (list.length ? list.map(shopItemHTML).join('') : '<li class="sg-empty">Diese Woche nichts nötig.</li>') + '</ul>' +
+      '<ul class="shop-list">' + (list.length ? list.map(shopItemHTML).join('') : '<li class="sg-empty">' + (sel.length ? 'Nichts nötig.' : 'Wähle oben mindestens einen Tag.') + '</li>') + '</ul>' +
       '</section>';
   });
   html += '</div>';
+
+  // Bereits vorhanden / Ausgeblendet
+  html += '<div class="card shop-hidden">' +
+    '<button class="sh-toggle' + (shopUi.hiddenOpen ? ' open' : '') + '" data-action="shop-hidden-toggle" aria-expanded="' + shopUi.hiddenOpen + '">' +
+      '<span class="bi start">' + ico('chevD', 'chev') + '<span>Bereits vorhanden / Ausgeblendet</span><span class="sh-count">' + hiddenItems.length + '</span></span></button>';
+  if (shopUi.hiddenOpen) {
+    html += hiddenItems.length
+      ? '<ul class="sh-list">' + hiddenItems.map(function (it) {
+          return '<li><button class="sh-item" data-action="shop-restore" data-key="' + esc(it.key) + '"><span class="bi start">' +
+            '<span class="sh-name">' + esc(it.text) + '</span><span class="sh-restore">' + ico('undo') + 'Wiederherstellen</span></span></button></li>';
+        }).join('') + '</ul>'
+      : '<p class="sh-empty">Noch nichts ausgeblendet. Tippe bei einer Zutat auf ✕, wenn du sie schon zu Hause hast.</p>';
+  }
+  html += '</div>';
+
   el.innerHTML = html;
   if (prevVal) { $('#shopInput').value = prevVal; }
   if (prevGroup) { $('#shopGroup').value = prevGroup; }
@@ -1686,56 +1838,120 @@ function renderShop() {
 
 function shopText() {
   var shop = getShop(), items = buildShopping(shop);
-  var lines = ['🛒 *Einkaufsliste* – KW ' + isoWeek(new Date()) + (shop.scope === 'rest' ? ' (ab ' + DAYS[todayIndex()].long + ')' : '')];
-  var count = 0;
+  var lines = ['🛒 *Einkaufsliste* – ' + daysDesc(shop)], count = 0;
   GROUPS.forEach(function (g) {
-    var list = items.filter(function (x) { return x.group === g.key && !x.done; });
+    var list = items.filter(function (x) { return x.group === g.key && !x.done && !x.hidden; }).sort(byShopSort);
     if (!list.length) { return; }
-    list.sort(function (a, b) { return a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : 0; });
     lines.push('');
     lines.push(g.emoji + ' *' + g.label + '*');
     list.forEach(function (x) { lines.push('• ' + x.text); count++; });
   });
   return count ? lines.join('\n') : '';
 }
+function findShopItem(key) {
+  var items = buildShopping(getShop());
+  for (var i = 0; i < items.length; i++) { if (items[i].key === key) { return items[i]; } }
+  return null;
+}
 
-function shopToggle(key) {
+function shopCheck(key) {
   var s = getShop();
   if (s.checked[key]) { delete s.checked[key]; } else { s.checked[key] = true; }
   saveShop(s); renderShop();
 }
-function shopToggleCustom(cid) {
-  var s = getShop();
-  s.custom.forEach(function (c) { if (c.id === cid) { c.checked = !c.checked; } });
+function shopHide(key) {
+  var it = findShopItem(key), s = getShop();
+  s.hidden[key] = true; delete s.checked[key];
+  saveShop(s); renderShop();
+  toast('„' + (it ? it.name : 'Artikel') + '“ ausgeblendet – unten unter „Bereits vorhanden“ wiederherstellbar');
+}
+function shopRestore(key) {
+  var it = findShopItem(key), s = getShop();
+  delete s.hidden[key];
+  saveShop(s); renderShop();
+  toast('„' + (it ? it.name : 'Artikel') + '“ ist wieder auf der Liste');
+}
+function shopDay(i) { var s = getShop(); s.days[i] = !s.days[i]; saveShop(s); renderShop(); }
+function shopQuick(qkey) {
+  var s = getShop(), q = null;
+  SHOP_QUICK.forEach(function (x) { if (x.key === qkey) { q = x; } });
+  if (!q) { return; }
+  var d = quickDays(q);
+  s.days = [false, false, false, false, false, false, false];
+  d.forEach(function (i) { s.days[i] = true; });
   saveShop(s); renderShop();
 }
 function shopAdd() {
   var input = $('#shopInput'), text = input ? input.value.replace(/^\s+|\s+$/g, '') : '';
-  if (!text) { toast('Bitte zuerst einen Punkt eingeben.'); if (input) { input.focus(); } return; }
+  if (!text) { toast('Bitte zuerst einen Artikel eingeben.'); if (input) { input.focus(); } return; }
   var g = $('#shopGroup') ? $('#shopGroup').value : 'auto';
-  var s = getShop();
-  s.custom.push({ id: uid(), text: text, group: g === 'auto' ? classify(text, '') : g, checked: false });
+  var pq = parseQtyName(text), s = getShop();
+  s.custom.push({ id: uid(), qty: pq.qty, name: pq.name, group: g === 'auto' ? classify(pq.name, '') : g });
   saveShop(s);
   input.value = '';
   renderShop();
   toast('„' + text + '“ hinzugefügt');
 }
-function shopDel(cid) {
-  var s = getShop();
-  s.custom = s.custom.filter(function (c) { return c.id !== cid; });
-  saveShop(s); renderShop();
-}
 function shopReset() {
-  var s = getShop();
-  s.checked = {};
-  s.custom.forEach(function (c) { c.checked = false; });
-  saveShop(s); renderShop(); toast('Alle Häkchen zurückgesetzt');
+  if (!shopUi.resetArmed) {
+    shopUi.resetArmed = true; renderShop();
+    clearTimeout(shopUi.resetTimer);
+    shopUi.resetTimer = setTimeout(function () { shopUi.resetArmed = false; if (state.view === 'shop') { renderShop(); } }, 4000);
+    return;
+  }
+  clearTimeout(shopUi.resetTimer); shopUi.resetArmed = false;
+  saveShop(defaultShop());
+  shopUi.hiddenOpen = false;
+  renderShop();
+  toast('Liste zurückgesetzt – bereit für die nächste Woche');
 }
-function shopScope(scope) { var s = getShop(); s.scope = scope === 'rest' ? 'rest' : 'week'; saveShop(s); renderShop(); }
 function shopCopy() {
   var text = shopText();
-  if (!text) { toast('Alles erledigt – nichts mehr offen 🎉'); return; }
+  if (!text) { toast('Nichts mehr offen – alles erledigt oder ausgeblendet 🎉'); return; }
   copyText(text, 'Einkaufsliste kopiert – jetzt in WhatsApp einfügen ✓', 'Einkaufsliste kopieren');
+}
+
+/* ---------- Artikel bearbeiten (Menge/Einheit, Name, Kategorie) ---------- */
+function openShopEdit(key) {
+  var it = findShopItem(key);
+  if (!it) { toast('Artikel nicht gefunden'); return; }
+  shopUi.editKey = key;
+  $('#seQty').value = it.pre || it.post || '';
+  $('#seName').value = it.name;
+  $('#seGroup').innerHTML = GROUPS.map(function (g) { return '<option value="' + g.key + '"' + (g.key === it.group ? ' selected' : '') + '>' + esc(g.label) + '</option>'; }).join('');
+  $('#seCalc').textContent = it.custom
+    ? 'Eigener Artikel'
+    : 'Aus dem Wochenplan berechnet: ' + itemText(it.calc) + (it.uses.length ? ' (' + it.uses.join(', ') + ')' : '');
+  $('#seRestoreWrap').style.display = (!it.custom && it.edited) ? '' : 'none';
+  $('#shopModal').hidden = false;
+}
+function closeShopEdit() {
+  $('#shopModal').hidden = true; shopUi.editKey = null;
+  try { if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } } catch (e) { /* egal */ }
+}
+function saveShopEdit() {
+  var key = shopUi.editKey; if (!key) { return; }
+  var qty = $('#seQty').value.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  var name = $('#seName').value.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  var group = $('#seGroup').value;
+  if (!name) { toast('Bitte einen Namen eingeben.'); try { $('#seName').focus(); } catch (e) { /* egal */ } return; }
+  var s = getShop();
+  if (key.indexOf('c:') === 0) {
+    var id = key.slice(2);
+    s.custom.forEach(function (c) { if (c.id === id) { c.qty = qty; c.name = name; c.group = group; } });
+  } else {
+    var it = findShopItem(key), calcQty = it ? (it.calc.pre || it.calc.post) : '';
+    if (it && qty === calcQty && name === it.calc.name && group === it.calc.group) { delete s.edits[key]; }
+    else { s.edits[key] = { qty: qty, name: name, group: group }; }
+  }
+  saveShop(s); closeShopEdit(); renderShop();
+  toast('Gespeichert ✓');
+}
+function restoreShopEdit() {
+  var key = shopUi.editKey; if (!key) { return; }
+  var s = getShop(); delete s.edits[key];
+  saveShop(s); closeShopEdit(); renderShop();
+  toast('Wieder wie berechnet');
 }
 
 /* ---------- Kopieren mit Fallbacks (iOS 9 kennt weder Clipboard-API noch execCommand('copy')) ---------- */
@@ -2437,7 +2653,7 @@ var IDLE_MS = 2 * 60 * 1000, lastActivity = Date.now(), ambientOn = false, ambie
 function markActivity() { lastActivity = Date.now(); }
 function canEnterAmbient() {
   if (ambientOn || state.cookId || alarms.length) { return false; }
-  if (!$('#modal').hidden || !$('#evModal').hidden) { return false; }
+  if (!$('#modal').hidden || !$('#evModal').hidden || !$('#shopModal').hidden) { return false; }
   var a = document.activeElement;
   if (a && a !== document.body && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) { return false; }
   return true;
@@ -2572,12 +2788,18 @@ var actions = {
   'reset-all': function () { store.set(LS.overrides, { sig: state.sig, days: {} }); renderAll(); toast('Alle Änderungen zurückgesetzt'); },
   'export-copy': function () { copyText(exportText(), 'JSON in die Zwischenablage kopiert ✓', 'plan.json kopieren'); },
   'export-download': function () { downloadExport(); },
-  'shop-toggle': function (el) { shopToggle(el.getAttribute('data-key')); },
-  'shop-toggle-custom': function (el) { shopToggleCustom(el.getAttribute('data-cid')); },
-  'shop-del': function (el) { shopDel(el.getAttribute('data-cid')); },
+  'shop-check': function (el) { shopCheck(el.getAttribute('data-key')); },
+  'shop-hide': function (el) { shopHide(el.getAttribute('data-key')); },
+  'shop-restore': function (el) { shopRestore(el.getAttribute('data-key')); },
+  'shop-edit': function (el) { openShopEdit(el.getAttribute('data-key')); },
+  'shop-edit-close': function () { closeShopEdit(); },
+  'shop-edit-save': function () { saveShopEdit(); },
+  'shop-edit-restore': function () { restoreShopEdit(); },
+  'shop-day': function (el) { shopDay(+el.getAttribute('data-i')); },
+  'shop-quick': function (el) { shopQuick(el.getAttribute('data-q')); },
+  'shop-hidden-toggle': function () { shopUi.hiddenOpen = !shopUi.hiddenOpen; renderShop(); },
   'shop-add': function () { shopAdd(); },
   'shop-reset': function () { shopReset(); },
-  'shop-scope': function (el) { shopScope(el.getAttribute('data-scope')); },
   'shop-copy': function () { shopCopy(); },
   'modal-close': function () { closeModal(); },
   'modal-select': function () { modalSelect(); },
@@ -2629,8 +2851,10 @@ function bindEvents() {
     markActivity();
     if (ambientOn) { exitAmbient(); e.preventDefault(); return; }
     if (isEnter && t && (t.id === 'evTitle' || t.id === 'evDate' || t.id === 'evTime')) { e.preventDefault(); saveEventFromEditor(); return; }
+    if (isEnter && t && (t.id === 'seQty' || t.id === 'seName')) { e.preventDefault(); saveShopEdit(); return; }
     if (isEsc) {
-      if (!$('#evModal').hidden) { closeEventEditor(); }
+      if (!$('#shopModal').hidden) { closeShopEdit(); }
+      else if (!$('#evModal').hidden) { closeEventEditor(); }
       else if (!$('#modal').hidden) { closeModal(); }
       else if (alarms.length) { dismissAlarm(false); }
       else if (!$('#timerPanel').hidden) { closeTimerPanel(); }

@@ -348,6 +348,13 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
 .shop-item .uses{display:block;font-size:.74rem;color:#8F867D;font-weight:600;margin-top:2px}
 .shop-item .own,.shop-item .edited{display:inline-block;font-size:.7rem;font-weight:800;color:#3A6447;background:#E8F0EA;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px;text-decoration:none}
 .shop-item .edited{color:#B65A3C;background:#FBEBE3}
+.shop-split .shop-item{min-height:52px;padding:6px}
+.extra-list .shop-item .own{display:none}
+.shop-item .post.sub{font-size:.85rem;font-weight:600;color:#8F867D}
+.std-head h3{white-space:nowrap}
+@media (max-width:560px){.std-head{display:block}.std-head .btn{margin-top:8px}}
+.extra-list .shop-list li + li{margin-top:0}
+.extra-list .xg-h{margin-top:2px}
 .shop-item.done .box{background:#4A7C59;border-color:#4A7C59;color:#fff}
 .shop-item.done .txt{color:#A39A91;text-decoration:line-through}
 .s-tool{width:46px;height:46px;min-height:46px;border-radius:12px;background:transparent;color:#9C9187;-webkit-flex-shrink:0;flex-shrink:0}
@@ -386,7 +393,19 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
 .std-sec{margin-top:12px}
 .std-title{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#8A8077;margin-bottom:6px}
 .std-note{text-transform:none;letter-spacing:0;color:#D97757;font-weight:700;margin-left:6px}
-.std-chips{margin:0 -3px}
+.std-chips{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -3px}
+.std-tile{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;width:-webkit-calc(50% - 6px);width:calc(50% - 6px);margin:3px;min-height:46px;padding:6px 10px 6px 8px;border-radius:12px;background:#fff;border:1px solid #ECE5DC;text-align:left;color:#2A2622}
+.std-tile:active{background:#F2EDE6}
+.st-ic{-webkit-flex:none;flex:none;width:24px;height:24px;border-radius:50%;background:#F2EDE6;color:#6F665E;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;margin-right:8px}
+.st-ic .ic{width:14px;height:14px}
+.st-tx{min-width:0;line-height:1.2}
+.st-tx b{display:block;font-size:.95rem;font-weight:700;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;word-wrap:break-word}
+.st-tx small{display:block;font-size:.74rem;color:#8F867D;font-weight:600;margin-top:1px}
+.std-tile.on{background:#E8F0EA;border-color:#4A7C59}
+.std-tile.on .st-ic{background:#4A7C59;color:#fff}
+.std-tile.del{background:#FCF2EE;border-color:#E8C9BE}
+.std-tile.del .st-ic{background:#F3D9CF;color:#A8553A}
+@media (min-width:1500px),(min-width:600px) and (max-width:899px){.std-tile{width:-webkit-calc(33.333% - 6px);width:calc(33.333% - 6px)}}
 .std-chip{margin:3px;min-height:42px;font-size:.93rem}
 .std-chip svg{width:15px;height:15px}
 .std-chip.del{border-color:#E8C9BE;background:#FCF2EE;color:#A8553A}
@@ -2305,7 +2324,8 @@ function byShopSort(a, b) { return a.sort < b.sort ? -1 : a.sort > b.sort ? 1 : 
 
 function shopItemHTML(it) {
   var key = esc(it.key);
-  var label = (it.pre ? '<b>' + esc(it.pre) + '</b> ' : '') + esc(it.name) + (it.post ? ' <span class="post">(' + esc(it.post) + ')</span>' : '');
+  var pm = it.custom && !it.post ? String(it.name).match(/^(.*?)\s*\((.+)\)\s*$/) : null;
+  var label = (it.pre ? '<b>' + esc(it.pre) + '</b> ' : '') + (pm ? esc(pm[1]) + ' <span class="post sub">' + esc(pm[2]) + '</span>' : esc(it.name)) + (it.post ? ' <span class="post">(' + esc(it.post) + ')</span>' : '');
   return '<li>' +
     '<button class="shop-item' + (it.done ? ' done' : '') + '" data-action="shop-check" data-key="' + key + '" aria-pressed="' + it.done + '">' +
       '<span class="bi start"><span class="box">' + ico('check') + '</span>' +
@@ -2498,8 +2518,8 @@ function stdCardHTML(shop) {
     c.items.forEach(function (it) {
       var on = !!onList[norm(it.name)];
       html += shopUi.stdEdit
-        ? '<button class="chip std-chip del" data-action="std-del" data-id="' + esc(it.id) + '">' + bi('x', esc(it.name)) + '</button>'
-        : '<button class="chip std-chip' + (on ? ' active' : '') + '" data-action="std-toggle" data-id="' + esc(it.id) + '" aria-pressed="' + on + '">' + bi(on ? 'check' : 'plus', esc((it.qty ? it.qty + ' ' : '') + it.name)) + '</button>';
+        ? '<button class="std-tile del" data-action="std-del" data-id="' + esc(it.id) + '">' + stdTileInner(it, false, true) + '</button>'
+        : '<button class="std-tile' + (on ? ' on' : '') + '" data-action="std-toggle" data-id="' + esc(it.id) + '" aria-pressed="' + on + '">' + stdTileInner(it, on) + '</button>';
     });
     html += '</div></div>';
   });
@@ -2507,6 +2527,12 @@ function stdCardHTML(shop) {
     html += '<button class="btn soft small std-restore" data-action="std-restore">' + bi('undo', delN + ' entfernte' + (delN > 1 ? '' : 'n') + ' Standard' + (delN > 1 ? 's' : '') + ' wiederherstellen') + '</button>';
   }
   return html + '</div>';
+}
+// Kachel: Hauptname groß, Klammer-Zusatz klein darunter
+function stdTileInner(it, on, del) {
+  var m = String(it.name).match(/^(.*?)\s*\((.+)\)\s*$/), main = m ? m[1] : it.name, sub = m ? m[2] : '';
+  if (it.qty) { sub = it.qty + (sub ? ' · ' + sub : ''); }
+  return '<span class="st-ic">' + ico(del ? 'x' : on ? 'check' : 'plus') + '</span><span class="st-tx"><b>' + esc(main) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>';
 }
 function stdToggle(id) {
   var it = stdFind(id); if (!it) { return; }

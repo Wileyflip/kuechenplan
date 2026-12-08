@@ -12,11 +12,12 @@
    Service Worker – dort wird diese Datei einfach nie geladen.
    ========================================================= */
 
-var VERSION = 'v2';
+var VERSION = 'v3';
 var CACHE = 'kueche-' + VERSION;
 var SCOPE = self.registration.scope;
 var SHELL_URL = new URL('./index.html', SCOPE).href;
 var PLAN_URL = new URL('./plan.json', SCOPE).href;   // Cache-Schlüssel ohne ?t=…
+var PHOTO_URLS = [new URL('./img/ruhemodus-winter.jpg', SCOPE).href];  // Ruhemodus-Bilder
 var SCOPE_PATH = new URL(SCOPE).pathname;
 var NET_TIMEOUT = 10000; // ms – danach gilt das Netz als „hängend“ (z. B. WLAN ohne Internet)
 
@@ -24,7 +25,7 @@ var NET_TIMEOUT = 10000; // ms – danach gilt das Netz als „hängend“ (z. B
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE).then(function (cache) {
-      return Promise.all([SHELL_URL, PLAN_URL].map(function (url) {
+      return Promise.all([SHELL_URL, PLAN_URL].concat(PHOTO_URLS).map(function (url) {
         return fetch(url, { cache: 'no-store' }).then(function (res) {
           if (res.ok) { return cache.put(url, res); }
         }).catch(function () { /* offline bei der Installation – wird später nachgeholt */ });
@@ -57,6 +58,10 @@ self.addEventListener('fetch', function (event) {
   }
   if (req.mode === 'navigate') {
     event.respondWith(shellNetworkFirst(req, url));
+    return;
+  }
+  if (url.pathname.indexOf(SCOPE_PATH + 'img/') === 0) {
+    event.respondWith(imageCacheFirst(req));
   }
 });
 
@@ -135,6 +140,20 @@ function shellNetworkFirst(req, url) {
         '<h1>Keine Verbindung</h1><p>Die Küchen-App wurde auf diesem Gerät noch nicht gespeichert.<br>Bitte einmal mit WLAN öffnen.</p></body></html>',
         { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
       );
+    });
+  });
+}
+
+/* ---------- Bilder (Ruhemodus): aus dem Cache, im Hintergrund nachladen ---------- */
+function imageCacheFirst(req) {
+  return caches.open(CACHE).then(function (cache) {
+    return cache.match(req).then(function (hit) {
+      var net = fetch(req).then(function (res) {
+        if (res.ok) { cache.put(req, res.clone()); }
+        return res;
+      });
+      if (hit) { net.catch(function () { /* offline – Cache reicht */ }); return hit; }
+      return net;
     });
   });
 }

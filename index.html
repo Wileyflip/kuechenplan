@@ -1225,6 +1225,13 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
       </div>
     </div>
     <p class="muted set-note" id="wakeNote"></p>
+    <div class="set-row">
+      <span class="set-lbl">Vollbild beim ersten Tippen</span>
+      <div class="seg" id="fsSeg" role="group" aria-label="Vollbild beim ersten Tippen">
+        <button data-action="fs-auto" data-on="0">Aus</button><button data-action="fs-auto" data-on="1">An</button>
+      </div>
+    </div>
+    <p class="muted set-note" id="fsNote"></p>
     <h3 class="set-h set-h2">Familie</h3>
     <p class="muted sync-intro">Gilt für alle verbundenen Geräte.</p>
     <div class="field"><span>Wetter-Ort</span><div class="fam-row"><input id="wxInput" type="text" placeholder="Ort suchen, z. B. Regensburg" autocomplete="off"><button class="btn soft" data-action="wx-search"><span class="bi"><i data-icon="search"></i><span>Suchen</span></span></button></div></div>
@@ -1501,6 +1508,7 @@ var LS = {
   syncBase: 'kueche.syncbase.v1', // zuletzt abgeglichener Stand (Basis für den Dreiwege-Abgleich)
   plans: 'kueche.plans.v1',       // eigene Wochenplanungen { "2026-W51": { monday: { lunch, dinner } } }
   myRecipes: 'kueche.myrecipes.v1', // importierte / eigene Rezepte
+  fsAuto: 'kueche.fsauto.v1',       // Vollbild automatisch beim ersten Tippen – nur dieses Gerät
   bookView: 'kueche.bookview.v1',   // Rezeptbuch als Kacheln oder Liste – nur dieses Gerät
   ambient: 'kueche.ambient.v1',    // { auto: 0 | 2 | 5 | 10 } Minuten bis zum Ruhemodus – nur dieses Gerät
   shopStd: 'kueche.shopstd.v1',    // Standard-Einkauf: { add: {id: Vorlage}, del: {id: true} } – Änderungen gegenüber plan.json
@@ -3860,6 +3868,7 @@ var docEl = document.documentElement;
 var fsRequest = docEl.requestFullscreen || docEl.webkitRequestFullscreen || null;
 function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
 function toggleFullscreen() {
+  fsArmed = false;
   if (!fsElement()) {
     try {
       var p = fsRequest.call(docEl);
@@ -3871,6 +3880,28 @@ function toggleFullscreen() {
   }
 }
 function updateFsUI() { var s = $('#fsIcon'); if (s) { s.innerHTML = ico(fsElement() ? 'shrink' : 'expand'); } }
+// Vollbild automatisch: Apple erlaubt es nur nach einem Fingertipp – also beim ersten Tippen nach dem Öffnen
+// bzw. nach der Rückkehr in die App (iPadOS beendet Vollbild im Hintergrund). Selbst beendet = bis dahin aus.
+var fsArmed = true;
+function fsAutoOn() { return !!store.get(LS.fsAuto, false); }
+function fsAutoTry() {
+  if (!fsArmed || !fsAutoOn() || !fsRequest || fsElement()) { return; }
+  fsArmed = false;
+  try { var p = fsRequest.call(docEl); if (p && p.then) { p.then(null, function () { /* nicht erlaubt – egal */ }); } } catch (e) { /* egal */ }
+}
+function setFsAuto(on) {
+  store.set(LS.fsAuto, on);
+  renderFsSettings();
+  if (on && !fsElement() && fsRequest) { fsArmed = true; fsAutoTry(); }
+  toast(on ? 'Die App geht ab jetzt beim ersten Tippen ins Vollbild.' : 'Kein automatisches Vollbild mehr.');
+}
+function renderFsSettings() {
+  var on = fsAutoOn(), bs = $$('#fsSeg button');
+  for (var i = 0; i < bs.length; i++) { setClass(bs[i], 'active', (bs[i].getAttribute('data-on') === '1') === on); }
+  $('#fsNote').textContent = !fsRequest ? 'Auf diesem Gerät nicht verfügbar.'
+    : on ? 'An – nach dem Öffnen und nach jeder Rückkehr in die App reicht ein Tipp, dann sind Uhrzeit und Akku oben weg. Beendest du das Vollbild selbst, bleibt es bis zum nächsten Öffnen aus.'
+    : 'Aus – Vollbild nur über den Knopf oben rechts.';
+}
 
 /* =========================================================
    Service Worker (Offline-Start – auf iOS 9 nicht verfügbar)
@@ -4689,6 +4720,7 @@ function openSyncSettings() {
   renderSyncStatus(sync.busy);
   renderAmbientSettings();
   updateWakeUI();
+  renderFsSettings();
   renderFamSettings();
   $('#syncModal').hidden = false;
 }
@@ -5007,6 +5039,7 @@ var actions = {
   'alarm-dismiss': function () { dismissAlarm(false); },
   'alarm-snooze': function () { dismissAlarm(true); },
   'wake': function () { toggleWake(); },
+  'fs-auto': function (el) { setFsAuto(el.getAttribute('data-on') === '1'); },
   'wake-set': function (el) { if ((el.getAttribute('data-on') === '1') !== wakeWanted) { toggleWake(); } },
   'reload': function () { loadPlan({ manual: true }); },
   'fullscreen': function () { toggleFullscreen(); },
@@ -5106,8 +5139,10 @@ function haptic(ms) {
     hapticLabel.click();
   } catch (e) { /* kein Feedback möglich – egal */ }
 }
-function onUserGesture() {
+function onUserGesture(e) {
   markActivity();
+  var t = e && e.target;
+  if (!(t && t.closest && t.closest('#fsSeg'))) { fsAutoTry(); }
   ensureAudio();
   if (wakeWanted && !wakeLock) { acquireWake(); }
 }
@@ -5222,7 +5257,7 @@ function bindEvents() {
   window.addEventListener('resize', refit, false);
   window.addEventListener('orientationchange', refit, false);
   document.addEventListener('visibilitychange', function () {
-    if (document.visibilityState !== 'visible') { return; }
+    if (document.visibilityState !== 'visible') { fsArmed = true; return; }
     if (wakeWanted && !wakeLock) { acquireWake(); }
     tickTimers(); tickClock();
     if (Date.now() - state.lastAttempt > 5 * 60000) { loadPlan(); } else { syncNow(); }

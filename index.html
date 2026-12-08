@@ -477,6 +477,63 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
 @media (max-width:900px){.amb-time{font-size:6rem}.amb-quote{font-size:1.3rem}}
 @media (max-width:760px){.amb-wrap{display:block}.amb-left{padding:0}.amb-right{border:0;padding:4vh 0 0}.amb-quote{margin-top:4vh}}
 
+/* ---------- Geräte-Sync ---------- */
+.tool-quiet{background:transparent;border-color:transparent;color:#8F867D}
+.tool-quiet .ic{width:22px;height:22px}
+.sync-intro{font-size:.92rem;margin:2px 0 4px}
+.field input.mono{font-family:Menlo,Consolas,monospace;font-size:.88rem}
+.sync-status{margin-top:16px;border-radius:12px;padding:12px 14px;font-size:.92rem;font-weight:600;background:#F2EDE6;color:#6F665E}
+.sync-status.s-ok{background:#E8F0EA;color:#3A6447}
+.sync-status.s-offline,.sync-status.s-error{background:#FBEBE3;color:#B65A3C}
+
+/* ---------- iPhone & schmale Bildschirme: Navigation unten ---------- */
+@media (max-width:700px){
+  /* backdrop-filter würde die fixierte Tab-Leiste in der Kopfzeile „einsperren“ */
+  .topbar{padding:0 10px;-webkit-backdrop-filter:none;backdrop-filter:none;background:#FAF8F5}
+  .clock{margin-right:8px}
+  .weather{margin-right:6px;padding:4px 8px 4px 6px}
+  .weather .ic{width:24px;height:24px}
+  .w-text{margin-left:4px}
+  .tools{margin-left:auto}
+  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:52;margin:0;border-radius:0;padding:6px 4px;padding-bottom:6px;padding-bottom:-webkit-calc(6px + env(safe-area-inset-bottom));padding-bottom:calc(6px + env(safe-area-inset-bottom));background:#FFFFFF;background:rgba(255,255,255,.97);border-top:1px solid #ECE5DC;box-shadow:0 -4px 18px rgba(70,50,30,.08)}
+  .tab{-webkit-flex:1 1 0%;flex:1 1 0%;min-width:0;padding:0 2px;min-height:58px;font-size:.72rem;border-radius:12px}
+  .tab + .tab{margin-left:2px}
+  .tab .bi{-webkit-flex-direction:column;flex-direction:column}
+  .tab .bi > * + *{margin-left:0;margin-top:3px}
+  .tab .ic{display:inline-block;width:24px;height:24px}
+  .tab.active{background:#E8F0EA;color:#3A6447;box-shadow:none}
+  main{padding:14px 12px 110px}
+  body.cook-open .tabs{display:none}
+  .modal{padding:10px;-webkit-align-items:flex-start;align-items:flex-start;overflow-y:auto}
+  .modal-card{padding:18px 16px;border-radius:22px;margin-top:4px}
+  .ev-actions .btn{padding:0 14px}
+  .toast{bottom:96px}
+  .timer-panel{right:8px;width:auto;left:8px}
+  .ed-row{-webkit-flex-wrap:wrap;flex-wrap:wrap}
+  .ed-row:first-child{display:none}
+  .ed-row + .ed-row{margin-top:14px;padding-top:12px;border-top:1px solid #ECE5DC}
+  .ed-day{width:100%;margin-bottom:6px}
+  .ed-cell{-webkit-flex:1 1 100%;flex:1 1 100%;margin-left:0}
+  .ed-cell + .ed-cell{margin-top:6px}
+  .ed-cell:before{content:attr(data-label);width:64px;-webkit-flex-shrink:0;flex-shrink:0;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#6F665E}
+  .sd-day{width:-webkit-calc(25% - 8px);width:calc(25% - 8px)}
+  .shop-actions{width:100%}
+  .shop-actions .btn{-webkit-flex:1 1 auto;flex:1 1 auto}
+  .add-row .select-wrap{width:auto;-webkit-flex:1 1 auto;flex:1 1 auto}
+  .cal-head .btn.xl{width:100%;margin-right:0}
+  .cal-nav{-webkit-flex:1 1 auto;flex:1 1 auto}
+  .cal-nav .btn{-webkit-flex:1 1 auto;flex:1 1 auto}
+  .meal-title{font-size:1.4rem}
+  .dp-day{font-size:2rem}
+  .amb-time{font-size:4.6rem}
+}
+@media (max-width:420px){
+  .weather .w-text{display:none}
+  .clock-time{font-size:1.35rem}
+  .tool{min-width:42px;padding:0 7px}
+  .tool + .tool{margin-left:3px}
+}
+
 /* ---------- Bearbeiten ---------- */
 .edit-layout{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start}
 .edit-main{-webkit-flex:1.65 1 0%;flex:1.65 1 0%;min-width:0}
@@ -606,6 +663,7 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
     <button class="tool" id="wakeBtn" data-action="wake" aria-pressed="false" title="Display wach halten"><span class="bi"><i data-icon="eye"></i><span class="tool-label" id="wakeLabel">Wach halten</span></span></button>
     <button class="tool" id="reloadBtn" data-action="reload" title="Plan neu laden"><span class="bi"><i data-icon="refresh"></i><span class="tool-label">Plan neu laden</span></span><span class="status-dot" id="statusDot"></span></button>
     <button class="tool" id="fsBtn" data-action="fullscreen" title="Vollbild"><span class="bi" id="fsIcon"><i data-icon="expand"></i></span></button>
+    <button class="tool tool-quiet" id="syncBtn" data-action="sync-open" title="Geräte-Sync" aria-label="Geräte-Sync einrichten"><span class="bi"><i data-icon="gear"></i></span><span class="status-dot" id="syncDot" hidden></span></button>
   </div>
 </header>
 
@@ -719,6 +777,26 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
       <div>
         <button class="btn soft" data-action="shop-edit-close"><span class="bi"><span>Abbrechen</span></span></button>
         <button class="btn primary" data-action="shop-edit-save"><span class="bi"><i data-icon="check"></i><span>Speichern</span></span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="syncModal" hidden>
+  <div class="modal-card ev-card" role="dialog" aria-modal="true" aria-labelledby="syHead">
+    <div class="modal-head">
+      <h2 id="syHead">Geräte-Sync</h2>
+      <button class="icon-btn" data-action="sync-close" aria-label="Schließen"><span class="bi"><i data-icon="x"></i></span></button>
+    </div>
+    <p class="muted sync-intro">Termine, Einkaufsliste und Änderungen am Wochenplan werden über Supabase zwischen euren Geräten abgeglichen. Die Zugangsdaten werden <b>nur auf diesem Gerät</b> gespeichert – nicht im GitHub-Repository.</p>
+    <label class="field"><span>Supabase URL</span><input id="syUrl" type="url" placeholder="https://xxxx.supabase.co" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+    <label class="field"><span>API Key (anon / publishable)</span><input id="syKey" class="mono" type="text" placeholder="sb_publishable_… oder eyJ…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+    <div class="sync-status s-off" id="syStatus"></div>
+    <div class="ev-actions">
+      <div id="syOffWrap"><button class="btn danger" id="syOffBtn" data-action="sync-off"></button></div>
+      <div>
+        <button class="btn soft" data-action="sync-now"><span class="bi"><i data-icon="refresh"></i><span>Jetzt abgleichen</span></span></button>
+        <button class="btn primary" data-action="sync-save"><span class="bi"><i data-icon="check"></i><span>Speichern &amp; verbinden</span></span></button>
       </div>
     </div>
   </div>
@@ -880,7 +958,8 @@ var ICONS = {
   fog: '<path d="M5 8h14M3 12h18M5 16h14M8 20h8"/>',
   rain: '<path d="M7 15h10.5a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 6.6 7.3 3.9 3.9 0 0 0 7 15z"/><path d="M8.5 18l-1 2.5M12.5 18l-1 2.5M16.5 18l-1 2.5"/>',
   snow: '<path d="M7 15h10.5a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 6.6 7.3 3.9 3.9 0 0 0 7 15z"/><path d="M8 18.5h.01M12 18.5h.01M16 18.5h.01M10 21.5h.01M14 21.5h.01"/>',
-  storm: '<path d="M7 15h10.5a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 6.6 7.3 3.9 3.9 0 0 0 7 15z"/><path d="M12.5 15.5l-2 3.5h3l-2 3.5"/>'
+  storm: '<path d="M7 15h10.5a3.5 3.5 0 0 0 .5-6.96A5 5 0 0 0 6.6 7.3 3.9 3.9 0 0 0 7 15z"/><path d="M12.5 15.5l-2 3.5h3l-2 3.5"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
 };
 function ico(n, cls) { return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[n] || '') + '</svg>'; }
 
@@ -955,8 +1034,10 @@ var LS = {
   timers: 'kueche.timers.v1',
   shop: 'kueche.shop.v2',       // Einkaufsliste: Tage, Häkchen, Ausgeblendet, Anpassungen, eigene Artikel
   shopOld: 'kueche.shop.v1',
-  events: 'kueche.events.v1',   // Kalender-Termine – nur lokal, nie in plan.json
-  calMode: 'kueche.calmode.v1'
+  events: 'kueche.events.v1',   // Kalender-Termine – lokal bzw. über Supabase, nie in plan.json
+  calMode: 'kueche.calmode.v1',
+  sync: 'kueche.sync.v1',         // { url, key } – nur auf diesem Gerät, nie im Repository
+  syncBase: 'kueche.syncbase.v1'  // zuletzt abgeglichener Stand (Basis für den Dreiwege-Abgleich)
 };
 var store = {
   get: function (k, def) {
@@ -964,8 +1045,13 @@ var store = {
   },
   set: function (k, v) {
     try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) { if (window.console) { console.warn('localStorage nicht verfügbar', e); } }
-  }
+    // Änderungen an Terminen, Einkaufsliste und Plan-Anpassungen automatisch mit Supabase abgleichen
+    if (SYNC_WATCH[k] && !syncApplying) { scheduleSync(); }
+  },
+  remove: function (k) { try { window.localStorage.removeItem(k); } catch (e) { /* egal */ } }
 };
+var SYNC_WATCH = {}, syncApplying = false;
+SYNC_WATCH[LS.events] = true; SYNC_WATCH[LS.shop] = true; SYNC_WATCH[LS.overrides] = true;
 
 /* ---------- Toast ---------- */
 var toastTimer = null;
@@ -1066,7 +1152,8 @@ function applyPlan(raw, source, fetchedAt) {
 
   // Lokale Änderungen gehören zu genau einem Wochenplan
   var ov = store.get(LS.overrides, null);
-  if (!ov || ov.sig !== sig) {
+  // (nur bei frisch geladenem Plan zurücksetzen – ein alter Offline-Stand darf synchronisierte Änderungen nicht löschen)
+  if (!ov || (ov.sig !== sig && source === 'network')) {
     var had = ov && ov.days && Object.keys(ov.days).length;
     store.set(LS.overrides, { sig: sig, days: {} });
     if (had && hadPlan) { toast('Neuer Wochenplan geladen – lokale Änderungen der alten Woche wurden zurückgesetzt.'); }
@@ -1088,6 +1175,7 @@ function loadPlan(opts) {
   function finish() {
     state.loading = false; state.lastAttempt = Date.now();
     updateStatusUI(); renderAll();
+    syncNow(); // beim Start und bei „Plan neu laden“ auch den Familien-Stand abgleichen
   }
   function fail(msg, isJson) {
     if (window.console) { console.warn('plan.json konnte nicht geladen werden:', msg); }
@@ -1684,7 +1772,7 @@ function getShop() {
   if (!isArray(s.days) || s.days.length !== 7) { s.days = allDays(); }
   ['checked', 'hidden', 'edits'].forEach(function (k) { if (!s[k] || typeof s[k] !== 'object' || isArray(s[k])) { s[k] = {}; } });
   if (!isArray(s.custom)) { s.custom = []; }
-  if (state.sig && s.sig !== state.sig) {
+  if (state.sig && s.sig !== state.sig && state.source === 'network') {
     // neuer Wochenplan: Auswahl, Häkchen und Anpassungen zurücksetzen, offene eigene Artikel behalten
     var keep = s.custom.filter(function (c) { var k = 'c:' + c.id; return !s.checked[k] && !s.hidden[k]; });
     s = defaultShop(); s.custom = keep;
@@ -2023,7 +2111,7 @@ function selectOptions(sel, slot) {
   return html;
 }
 function edCell(dayKey, slot, id, changed) {
-  return '<div class="ed-cell' + (changed ? ' changed' : '') + '">' +
+  return '<div class="ed-cell' + (changed ? ' changed' : '') + '" data-label="' + (slot === 'lunch' ? 'Mittag' : 'Abend') + '">' +
     '<div class="select-wrap"><select data-role="plan-select" data-day="' + dayKey + '" data-slot="' + slot + '" aria-label="' + (slot === 'lunch' ? 'Mittag' : 'Abend') + '">' + selectOptions(id, slot) + '</select>' + ico('chevD') + '</div>' +
     (changed ? '<button class="icon-btn" data-action="reset-cell" data-day="' + dayKey + '" data-slot="' + slot + '" title="Original wiederherstellen" aria-label="Original wiederherstellen">' + bi('undo') + '</button>' : '') +
     '</div>';
@@ -2647,13 +2735,283 @@ function renderWeather() {
 }
 
 /* =========================================================
+   Geräte-Sync über Supabase (optional)
+   ---------------------------------------------------------
+   • URL & Key werden nur im localStorage dieses Geräts gespeichert.
+   • Abgeglichen werden: Kalender-Termine, Einkaufsliste, lokale Plan-Änderungen.
+   • Tabelle kueche_sync, Zeile id=familie, Spalte data (JSON).
+   • Dreiwege-Abgleich (Basis = letzter gemeinsamer Stand): Änderungen
+     verschiedener Geräte an verschiedenen Einträgen gehen nicht verloren.
+   • Ohne Netz bleibt alles lokal gespeichert und wird später nachgeholt.
+   ========================================================= */
+var SYNC_TABLE_PATH = '/rest/v1/kueche_sync';
+var sync = { busy: false, again: false, timer: null, status: 'off', msg: '', lastOk: 0, offArmed: false, offTimer: null };
+
+function getSyncCfg() {
+  var c = store.get(LS.sync, null);
+  return (c && c.url && c.key) ? c : null;
+}
+function normSyncUrl(u) {
+  u = String(u || '').replace(/^\s+|\s+$/g, '').replace(/\/+$/, '').replace(/\/rest\/v1$/, '').replace(/\/+$/, '');
+  if (/^https:\/\/[^\s\/]+$/.test(u) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(u)) { return u; }
+  return '';
+}
+function keyIsSecret(k) {
+  if (/^sb_secret_/.test(k)) { return true; }
+  if (/^eyJ/.test(k)) {
+    try {
+      var p = k.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      while (p.length % 4) { p += '='; }
+      return /"role"\s*:\s*"service_role"/.test(window.atob(p));
+    } catch (e) { return false; }
+  }
+  return false;
+}
+function deviceName() {
+  var ua = navigator.userAgent || '';
+  if (/iPad|Macintosh/.test(ua) && 'ontouchend' in document) { return 'iPad'; }
+  if (/iPhone/.test(ua)) { return 'iPhone'; }
+  if (/Android/.test(ua)) { return /Mobile/.test(ua) ? 'Android-Handy' : 'Android-Tablet'; }
+  return 'Browser';
+}
+
+/* ---------- Zustand ↔ flache Einträge (Basis für den Abgleich) ---------- */
+function syncCollect() {
+  return { events: store.get(LS.events, []), shop: store.get(LS.shop, null), overrides: store.get(LS.overrides, null) };
+}
+function flattenSync(d) {
+  var f = {};
+  if (!d || typeof d !== 'object') { return f; }
+  (isArray(d.events) ? d.events : []).forEach(function (e) { if (e && e.id) { f['ev:' + e.id] = JSON.stringify(e); } });
+  var ov = d.overrides;
+  if (ov && typeof ov === 'object') {
+    if (ov.sig != null) { f['ov:sig'] = JSON.stringify(ov.sig); }
+    var days = (ov.days && typeof ov.days === 'object') ? ov.days : {};
+    Object.keys(days).forEach(function (dk) {
+      var o = days[dk] || {};
+      Object.keys(o).forEach(function (sl) { f['ov:d:' + dk + ':' + sl] = JSON.stringify(o[sl]); });
+    });
+  }
+  var sh = d.shop;
+  if (sh && typeof sh === 'object') {
+    if (sh.sig != null) { f['sh:sig'] = JSON.stringify(sh.sig); }
+    if (isArray(sh.days)) { f['sh:days'] = JSON.stringify(sh.days); }
+    ['checked', 'hidden', 'edits'].forEach(function (m) {
+      var mm = (sh[m] && typeof sh[m] === 'object') ? sh[m] : {};
+      Object.keys(mm).forEach(function (k) { f['sh:' + m + ':' + k] = JSON.stringify(mm[k]); });
+    });
+    (isArray(sh.custom) ? sh.custom : []).forEach(function (c) { if (c && c.id) { f['sh:custom:' + c.id] = JSON.stringify(c); } });
+  }
+  return f;
+}
+function unflattenSync(f) {
+  var d = { events: [], overrides: { sig: null, days: {} }, shop: null }, shop = { sig: null, days: null, checked: {}, hidden: {}, edits: {}, custom: [] }, hasShop = false;
+  Object.keys(f).sort().forEach(function (k) {
+    var v, m;
+    try { v = JSON.parse(f[k]); } catch (e) { return; }
+    if (k.indexOf('ev:') === 0) { d.events.push(v); }
+    else if (k === 'ov:sig') { d.overrides.sig = v; }
+    else if ((m = k.match(/^ov:d:([^:]+):(.+)$/))) { if (!d.overrides.days[m[1]]) { d.overrides.days[m[1]] = {}; } d.overrides.days[m[1]][m[2]] = v; }
+    else if (k === 'sh:sig') { shop.sig = v; hasShop = true; }
+    else if (k === 'sh:days') { shop.days = v; hasShop = true; }
+    else if ((m = k.match(/^sh:(checked|hidden|edits):(.*)$/))) { shop[m[1]][m[2]] = v; hasShop = true; }
+    else if (k.indexOf('sh:custom:') === 0) { shop.custom.push(v); hasShop = true; }
+  });
+  d.events.sort(evCompare);
+  if (hasShop) { if (!isArray(shop.days) || shop.days.length !== 7) { shop.days = allDays(); } d.shop = shop; }
+  return d;
+}
+function mergeSync(base, ours, theirs, oursWins) {
+  var out = {}, keys = {};
+  [base, ours, theirs].forEach(function (m) { Object.keys(m).forEach(function (k) { keys[k] = true; }); });
+  Object.keys(keys).forEach(function (k) {
+    var b = base[k], o = ours[k], t = theirs[k], v;
+    if (o === t) { v = o; }
+    else if (o === b) { v = t; }        // nur das andere Gerät hat geändert
+    else if (t === b) { v = o; }        // nur dieses Gerät hat geändert
+    else { v = oursWins ? o : t; }      // beide geändert: neuere lokale Eingabe gewinnt (beim ersten Abgleich der Familien-Stand)
+    if (v !== undefined) { out[k] = v; }
+  });
+  return out;
+}
+function sameSync(a, b) {
+  var ka = Object.keys(a), kb = Object.keys(b);
+  if (ka.length !== kb.length) { return false; }
+  for (var i = 0; i < ka.length; i++) { if (a[ka[i]] !== b[ka[i]]) { return false; } }
+  return true;
+}
+function applySync(flat) {
+  var d = unflattenSync(flat);
+  syncApplying = true;
+  try {
+    store.set(LS.events, d.events);
+    store.set(LS.overrides, d.overrides);
+    if (d.shop) { store.set(LS.shop, d.shop); } else { store.remove(LS.shop); }
+  } finally { syncApplying = false; }
+  renderAll();
+}
+
+/* ---------- Netz ---------- */
+function syncRequest(cfg, method, path, body, cb) {
+  var xhr = new XMLHttpRequest(), done = false;
+  function finish(err, status, text) { if (done) { return; } done = true; cb(err, status, text); }
+  try {
+    xhr.open(method, cfg.url + path, true);
+    xhr.setRequestHeader('apikey', cfg.key);
+    // Klassische anon-Keys (JWT) zusätzlich als Bearer; neue sb_publishable_-Keys nur im apikey-Header
+    if (/^eyJ/.test(cfg.key)) { xhr.setRequestHeader('Authorization', 'Bearer ' + cfg.key); }
+    if (body != null) {
+      xhr.setRequestHeader('Content-Type', 'application/json');
+      xhr.setRequestHeader('Prefer', 'return=minimal');
+    }
+    xhr.timeout = 15000;
+  } catch (e) { finish('Ungültige Supabase-Adresse', 0, ''); return; }
+  xhr.onreadystatechange = function () { if (xhr.readyState === 4) { finish(xhr.status ? null : 'offline', xhr.status, xhr.responseText); } };
+  xhr.ontimeout = function () { finish('offline', 0, ''); };
+  try { xhr.send(body == null ? null : body); } catch (e2) { finish('offline', 0, ''); }
+}
+function syncErrorText(err, status, text) {
+  if (!status) { return ''; }
+  if (status === 401 || status === 403) { return 'Zugriff verweigert (' + status + ') – API Key bzw. Tabellen-Rechte prüfen.'; }
+  if (status === 404) { return 'Tabelle „kueche_sync“ nicht gefunden (404).'; }
+  var msg = '';
+  try { msg = JSON.parse(text).message || ''; } catch (e) { /* egal */ }
+  return 'Fehler ' + status + (msg ? ': ' + msg : '');
+}
+
+function scheduleSync() {
+  if (!getSyncCfg()) { return; }
+  clearTimeout(sync.timer);
+  sync.timer = setTimeout(syncNow, 800);
+}
+function syncNow() {
+  var cfg = getSyncCfg();
+  if (!cfg) { setSyncStatus('off'); return; }
+  if (sync.busy) { sync.again = true; return; }
+  sync.busy = true; setSyncStatus('busy');
+
+  function fail(err, status, text) {
+    sync.busy = false;
+    if (!status) { setSyncStatus('offline'); } else { setSyncStatus('error', syncErrorText(err, status, text)); }
+    if (sync.again) { sync.again = false; }   // lokale Änderungen bleiben gespeichert und gehen beim nächsten Abgleich mit
+  }
+  function done(base) {
+    store.set(LS.syncBase, base);
+    sync.busy = false; sync.lastOk = Date.now();
+    var first = sync.status !== 'ok';
+    setSyncStatus('ok');
+    if (first && sync.toastOnConnect) { sync.toastOnConnect = false; toast('Geräte-Sync verbunden ✓'); }
+    if (sync.again) { sync.again = false; setTimeout(syncNow, 300); }
+  }
+
+  syncRequest(cfg, 'GET', SYNC_TABLE_PATH + '?id=eq.familie&select=data', null, function (err, status, text) {
+    if (err || status !== 200) { fail(err, status, text); return; }
+    var rows;
+    try { rows = JSON.parse(text); } catch (e) { fail('Antwort unlesbar', 500, ''); return; }
+    var rowMissing = !isArray(rows) || !rows.length;
+    var remote = rowMissing ? null : rows[0].data;
+    var storedBase = store.get(LS.syncBase, null);
+    var ours = flattenSync(syncCollect()), theirs = flattenSync(remote);
+    var merged = mergeSync(storedBase || {}, ours, theirs, !!storedBase);
+
+    if (!sameSync(merged, ours)) { applySync(merged); }
+    if (!rowMissing && sameSync(merged, theirs)) { done(merged); return; }
+
+    var payload = unflattenSync(merged);
+    payload.v = 1; payload.updatedAt = new Date().toISOString(); payload.device = deviceName();
+    var req = rowMissing
+      ? ['POST', SYNC_TABLE_PATH, JSON.stringify({ id: 'familie', data: payload })]
+      : ['PATCH', SYNC_TABLE_PATH + '?id=eq.familie', JSON.stringify({ data: payload })];
+    syncRequest(cfg, req[0], req[1], req[2], function (err2, status2, text2) {
+      if (err2 || status2 < 200 || status2 >= 300) { fail(err2, status2, text2); return; }
+      done(merged);
+    });
+  });
+}
+
+/* ---------- Status & Einstellungen ---------- */
+function setSyncStatus(st, msg) {
+  if (st !== 'busy') { sync.status = st; sync.msg = msg || ''; }
+  var dot = $('#syncDot');
+  if (dot) {
+    var s = st === 'busy' ? sync.status : st;
+    dot.className = 'status-dot' + (s === 'ok' ? ' ok' : (s === 'offline' || s === 'error') ? ' off' : '');
+    dot.hidden = s === 'off';
+  }
+  var b = $('#syncBtn');
+  if (b) { setClass(b, 'spinning', st === 'busy'); b.title = 'Geräte-Sync – ' + syncStatusText(); }
+  renderSyncStatus(st === 'busy');
+}
+function syncStatusText(busy) {
+  if (busy) { return 'Gleiche ab …'; }
+  if (sync.status === 'off') { return 'Nicht eingerichtet – die App speichert alles nur auf diesem Gerät.'; }
+  if (sync.status === 'ok') { return 'Verbunden ✓ · zuletzt abgeglichen um ' + fmtTime(sync.lastOk) + ':' + pad(new Date(sync.lastOk).getSeconds()) + ' Uhr'; }
+  if (sync.status === 'offline') { return 'Keine Verbindung – Änderungen bleiben auf diesem Gerät gespeichert und werden automatisch nachgeholt.'; }
+  if (sync.status === 'error') { return sync.msg || 'Fehler beim Abgleich.'; }
+  return 'Verbinde …';
+}
+function renderSyncStatus(busy) {
+  var el = $('#syStatus');
+  if (!el) { return; }
+  el.className = 'sync-status s-' + (busy ? 'busy' : sync.status);
+  el.textContent = syncStatusText(busy);
+}
+function openSyncSettings() {
+  var c = store.get(LS.sync, null) || {};
+  closeTimerPanel();
+  $('#syUrl').value = c.url || '';
+  $('#syKey').value = c.key || '';
+  disarmSyncOff();
+  $('#syOffWrap').style.display = getSyncCfg() ? '' : 'none';
+  renderSyncStatus(sync.busy);
+  $('#syncModal').hidden = false;
+}
+function closeSyncSettings() {
+  $('#syncModal').hidden = true;
+  disarmSyncOff();
+  try { if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } } catch (e) { /* egal */ }
+}
+function saveSyncSettings() {
+  var url = normSyncUrl($('#syUrl').value);
+  var key = $('#syKey').value.replace(/\s+/g, '');
+  if (!url) { toast('Bitte die Supabase URL im Format https://xxxx.supabase.co eingeben.', 5000); return; }
+  if (!key) { toast('Bitte den API Key eingeben.'); return; }
+  if (keyIsSecret(key)) { toast('Das ist ein geheimer Key! Bitte nur den öffentlichen anon- bzw. publishable-Key verwenden.', 7000); return; }
+  var old = getSyncCfg();
+  if (!old || old.url !== url || old.key !== key) { store.remove(LS.syncBase); }  // neues Projekt: Familien-Stand gewinnt beim ersten Abgleich
+  store.set(LS.sync, { url: url, key: key });
+  $('#syUrl').value = url;
+  $('#syOffWrap').style.display = '';
+  sync.status = 'connecting'; sync.toastOnConnect = true;
+  syncNow();
+}
+function disarmSyncOff() {
+  sync.offArmed = false; clearTimeout(sync.offTimer);
+  var b = $('#syOffBtn'); if (b) { b.className = 'btn danger'; b.innerHTML = bi('x', 'Sync entfernen'); }
+}
+function removeSync() {
+  if (!sync.offArmed) {
+    sync.offArmed = true;
+    var b = $('#syOffBtn'); b.className = 'btn danger confirm'; b.innerHTML = bi('x', 'Wirklich entfernen?');
+    clearTimeout(sync.offTimer); sync.offTimer = setTimeout(disarmSyncOff, 4000);
+    return;
+  }
+  store.remove(LS.sync); store.remove(LS.syncBase);
+  disarmSyncOff();
+  $('#syUrl').value = ''; $('#syKey').value = '';
+  $('#syOffWrap').style.display = 'none';
+  setSyncStatus('off');
+  toast('Sync entfernt – die Daten bleiben auf diesem Gerät erhalten.');
+}
+
+/* =========================================================
    Ambient-Ruhemodus (nach 2 Minuten ohne Berührung)
    ========================================================= */
 var IDLE_MS = 2 * 60 * 1000, lastActivity = Date.now(), ambientOn = false, ambientMinute = -1;
 function markActivity() { lastActivity = Date.now(); }
 function canEnterAmbient() {
   if (ambientOn || state.cookId || alarms.length) { return false; }
-  if (!$('#modal').hidden || !$('#evModal').hidden || !$('#shopModal').hidden) { return false; }
+  if (!$('#modal').hidden || !$('#evModal').hidden || !$('#shopModal').hidden || !$('#syncModal').hidden) { return false; }
   var a = document.activeElement;
   if (a && a !== document.body && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) { return false; }
   return true;
@@ -2825,7 +3183,12 @@ var actions = {
     var on = toggleEventDone(id);
     toast(on ? 'Als erledigt markiert ✓' : 'Wieder als offen markiert');
   },
-  'ambient-exit': function () { exitAmbient(); }
+  'ambient-exit': function () { exitAmbient(); },
+  'sync-open': function () { openSyncSettings(); },
+  'sync-close': function () { closeSyncSettings(); },
+  'sync-save': function () { saveSyncSettings(); },
+  'sync-now': function () { if (!getSyncCfg()) { toast('Bitte zuerst URL und API Key speichern.'); return; } syncNow(); },
+  'sync-off': function () { removeSync(); }
 };
 
 function onUserGesture() {
@@ -2852,8 +3215,10 @@ function bindEvents() {
     if (ambientOn) { exitAmbient(); e.preventDefault(); return; }
     if (isEnter && t && (t.id === 'evTitle' || t.id === 'evDate' || t.id === 'evTime')) { e.preventDefault(); saveEventFromEditor(); return; }
     if (isEnter && t && (t.id === 'seQty' || t.id === 'seName')) { e.preventDefault(); saveShopEdit(); return; }
+    if (isEnter && t && (t.id === 'syUrl' || t.id === 'syKey')) { e.preventDefault(); saveSyncSettings(); return; }
     if (isEsc) {
-      if (!$('#shopModal').hidden) { closeShopEdit(); }
+      if (!$('#syncModal').hidden) { closeSyncSettings(); }
+      else if (!$('#shopModal').hidden) { closeShopEdit(); }
       else if (!$('#evModal').hidden) { closeEventEditor(); }
       else if (!$('#modal').hidden) { closeModal(); }
       else if (alarms.length) { dismissAlarm(false); }
@@ -2888,11 +3253,13 @@ function bindEvents() {
     if (document.visibilityState !== 'visible') { return; }
     if (wakeWanted && !wakeLock) { acquireWake(); }
     tickTimers(); tickClock();
-    if (Date.now() - state.lastAttempt > 5 * 60000) { loadPlan(); }
+    if (Date.now() - state.lastAttempt > 5 * 60000) { loadPlan(); } else { syncNow(); }
   }, false);
   document.addEventListener('fullscreenchange', updateFsUI, false);
   document.addEventListener('webkitfullscreenchange', updateFsUI, false);
   window.addEventListener('online', function () { loadPlan(); }, false);
+  // Änderungen aus einem anderen Tab desselben Geräts übernehmen
+  window.addEventListener('storage', function (e) { if (e.key && SYNC_WATCH[e.key]) { renderAll(); } }, false);
 }
 
 /* =========================================================
@@ -2920,6 +3287,10 @@ function init() {
   setInterval(function () { loadPlan(); }, 30 * 60000);
   loadWeather();
   setInterval(loadWeather, 30 * 60000);
+  // Geräte-Sync: Status zeigen, alle 30 Sekunden im Hintergrund abgleichen (erster Abgleich nach dem Laden des Plans)
+  disarmSyncOff();
+  setSyncStatus(getSyncCfg() ? 'connecting' : 'off');
+  setInterval(function () { if (document.visibilityState !== 'hidden') { syncNow(); } }, 30000);
 }
 init();
 })();

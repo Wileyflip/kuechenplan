@@ -474,4 +474,49 @@
         "items": ["passierte Tomaten", "stückige Tomaten", "Tomatenmark", "Kokosmilch", "Gemüsebrühe (hefefrei, mild)", "Olivenöl", "Rapsöl"] }
     ]
   }
+,
+  "content": {
+    "weather": {"name": "Regensburg", "lat": 49.01, "lon": 12.1},
+    "ambientPhotos": [
+      {"src": "img/ruhemodus-winter.jpg", "months": [11, 12, 1, 2], "pos": "50% 60%"}
+    ],
+    "shopRules": {
+      "drogerie": "klopapier|toilettenpapier|kuchenrolle|taschentu|zahnpasta|zahnburste|shampoo|duschgel|seife|(^|[ -])deo|spulmittel|spultabs|tabs$|waschmittel|weichspul|reiniger|schwamm|mullbeutel|mulltut|alufolie|frischhaltefolie|backpapier|gefrierbeutel|batterie|windel|feuchttuch|feuchttucher|wundschutz|pflaster|watte|rasier|bodylotion|entkalker|spulmaschin|putz",
+      "vorratFirst": "passiert|dose|konserve|getrocknet|tiefkuhl|^tk[ -]|mark$|bruhe|milchreis|haferdrink|haferflocken|tortilla|zwieback|brot|pulver|gewurz",
+      "kuehl": "(^|[ -])ei(er)?$|butter|sahne|schmand|joghurt|quark|(^|[ -])milch$|kase|parmesan|feta|mozzarella|ricotta|lachs|fisch|forelle|hahnchen|huhn|pute|fleisch|hack|wurst|schinken|tofu|creme fraiche",
+      "obst": "karott|mohre|kartoffel|banane|apfel|zitron|limett|orange|mandarin|fenchel|kurbis|hokkaido|paprika|spinat|dill|petersil|schnittlauch|basilikum|koriander|minze|zwiebel|knoblauch|tomate|gurke|zucchini|brokkoli|blumenkohl|kohl|birne|beere|salat|lauch|porree|sellerie|ingwer|avocado|pilz|champignon|erbse|aubergine|traube|kiwi|mango|rucola|radieschen|pastinak|rote bete|obst"
+    },
+    "quotes": [
+      "Du musst heute nicht alles schaffen, um genug zu sein.",
+      "Manche Tage sind zum Funktionieren da, nicht zum Perfektsein.",
+      "Für deine Familie bist du genau richtig, so wie du bist.",
+      "Kleine Schritte sind auch Fortschritt – atme durch.",
+      "Ein einfaches Essen, mit Liebe gekocht, ist mehr als genug.",
+      "Du darfst Pause machen, bevor du erschöpft bist.",
+      "Nicht alles muss heute erledigt sein. Das Wichtigste sitzt mit dir am Tisch.",
+      "Sei so freundlich zu dir, wie du es zu deinen Liebsten bist.",
+      "Ein bisschen Chaos in der Küche heißt: Hier wird gelebt.",
+      "Du gibst jeden Tag so viel. Gönn dir auch selbst ein Stück davon.",
+      "Gut ist oft schon gut genug.",
+      "Hilfe anzunehmen ist keine Schwäche, sondern Fürsorge für dich.",
+      "Es zählt nicht, wie perfekt der Tag war, sondern wie liebevoll.",
+      "Atme ein. Atme aus. Der Rest darf kurz warten.",
+      "Dein Wert hängt nicht an einer leeren To-do-Liste.",
+      "Auch Nudeln mit Soße sind ein Abendessen voller Fürsorge.",
+      "Du machst das besser, als du gerade denkst.",
+      "Langsam ist auch ein Tempo.",
+      "Fehler machen dich nicht weniger liebenswert.",
+      "Eine Tasse Tee in Ruhe ist auch Selbstfürsorge.",
+      "Du darfst Nein sagen, um Ja zu dir zu sagen.",
+      "Die Wäsche kann warten. Deine Ruhe ist auch wichtig.",
+      "Was du heute geschafft hast, ist genug.",
+      "Du musst nicht alles allein tragen.",
+      "Ein warmes Essen und ein offenes Ohr – mehr braucht es oft nicht.",
+      "Sei geduldig mit dir. Auch du wächst jeden Tag.",
+      "Perfekte Eltern gibt es nicht. Liebevolle schon – und das bist du.",
+      "Gönn dir heute einen Moment, der nur dir gehört.",
+      "Auch an chaotischen Tagen bist du ein sicherer Hafen.",
+      "Du bist genug. Heute, morgen und an jedem Tag dazwischen."
+    ]
+  }
 }

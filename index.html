@@ -2,6 +2,20 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<script>
+/* Sicherer Start: scheitert der Start dieser Version, öffnet die zuletzt sauber gestartete (aus dem Service Worker) */
+(function () {
+  var safe = /[?&]safe=1/.test(location.search);
+  window.__kuecheBoot = { ok: false, safe: safe };
+  window.__kuecheBootFail = function () {
+    if (window.__kuecheBoot.ok || safe) { return; }
+    if (!navigator.serviceWorker || !navigator.serviceWorker.controller) { return; }
+    try { if (sessionStorage.getItem('kueche.safeTried')) { return; } sessionStorage.setItem('kueche.safeTried', '1'); } catch (e) { return; }
+    location.replace(location.pathname + '?safe=1');
+  };
+  window.addEventListener('error', function () { window.__kuecheBootFail(); });
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF8F5">
 <meta name="mobile-web-app-capable" content="yes">
@@ -410,12 +424,35 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
 .std-chip svg{width:15px;height:15px}
 .std-chip.del{border-color:#E8C9BE;background:#FCF2EE;color:#A8553A}
 .std-restore{margin-top:12px}
+.sug-card .std-head h3 svg{color:#4A7C59}
+.sug-last{margin:10px 0 2px}
 @media (max-width:899px){.shop-tabs{display:-webkit-flex;display:flex}.shop-split{display:block}.shop-extra{margin-left:0}.pane-meals .shop-extra,.pane-extra .shop-meals{display:none}.col-h{display:none}}
 /* Import & Export im eigenen Fenster */
 .io-card{max-width:1000px;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .io-cols{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;margin:0 -8px}
 .io-cols > .card{-webkit-flex:1 1 0%;flex:1 1 0%;min-width:0;margin:0 8px;box-shadow:none;border:1px solid #EFE8DF}
 @media (max-width:820px){.io-cols{display:block;margin:0}.io-cols > .card{margin:0 0 14px}}
+.io-backup,.io-arch{margin-top:18px;padding-top:16px;border-top:1px solid #EFE8DF}
+.io-backup h3,.io-arch h3{font-size:1rem;margin-bottom:4px}
+.io-backup p{font-size:.9rem;margin:0 0 10px}
+.io-arch ul{margin-top:6px}
+.io-arch li{font-size:.9rem;padding:4px 0;border-bottom:1px solid #F4EFE8}
+.hist-card{max-width:720px}
+.rec-card{max-width:760px}
+.rec-card textarea{display:block;width:100%;border:1.5px solid #ECE5DC;border-radius:12px;padding:10px 12px;font:inherit;font-size:.98rem;line-height:1.45;resize:vertical}
+.re-row > .field{-webkit-flex:1 1 0%;flex:1 1 0%;min-width:0}
+.re-row > .field + .field{margin-left:10px}
+.re-row input{width:100%}
+.book-new{-webkit-flex:none;flex:none}
+.hs-tabs{margin:2px 0 10px}
+.hs-tabs button{-webkit-flex:1 1 0%;flex:1 1 0%;min-height:46px}
+.hs-intro{font-size:.9rem;margin-bottom:10px}
+.hs-list li{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding:10px 4px;border-bottom:1px solid #F0EAE2}
+.hs-list li > div{min-width:0;margin-right:12px}
+.hs-list b{display:block;font-size:.98rem}
+.hs-list small{display:block;color:#8A8077;font-size:.82rem;margin-top:2px}
+.hs-list .btn{-webkit-flex:none;flex:none}
+.hs-empty{color:#8A8077;padding:16px 4px}
 .sh-toggle{display:block;width:100%;text-align:left;min-height:58px;padding:0 8px;border-radius:14px;font-weight:800;font-size:1.05rem}
 .sh-toggle .bi > * + *{margin-left:10px}
 .sh-toggle .chev{-webkit-transition:-webkit-transform .2s;transition:transform .2s;color:#6F665E}
@@ -579,6 +616,18 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
 .tool-quiet{background:transparent;border-color:transparent;color:#8F867D}
 .tool-quiet .ic{width:22px;height:22px}
 .sync-intro{font-size:.92rem;margin:2px 0 4px}
+.fam-box{margin-top:12px;padding:14px 16px;border-radius:16px;background:#F6F2EC;border:1px solid #ECE5DC}
+.fam-box b{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.fam-box b .ic{width:18px;height:18px;color:#4A7C59;margin-right:6px}
+.fam-box p{font-size:.88rem;margin:4px 0 10px}
+.fam-row{display:-webkit-flex;display:flex}
+.fam-row input{-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0;min-height:48px;border:1.5px solid #ECE5DC;border-radius:12px;padding:0 12px;margin-right:8px;font-size:.9rem}
+.fam-qr{margin-top:10px;text-align:center}
+.wx-results{margin-top:6px}
+.wx-results .chip{min-height:44px;margin:0 6px 6px 0}
+.link-btn{background:none;border:0;padding:0;color:#3E6A4C;font-weight:700;text-decoration:underline;min-height:0}
+#qInput{display:block;width:100%;border:1.5px solid #ECE5DC;border-radius:12px;padding:10px 12px;font:inherit;font-size:.95rem;resize:vertical}
+.fam-qr svg{width:220px;height:220px;background:#fff;border-radius:12px}
 .set-h{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#4A7C59;margin:6px 0 4px}
 .set-h2{margin-top:26px;padding-top:20px;border-top:1px solid #EFE8DF}
 .set-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:space-between;justify-content:space-between;margin-top:12px}
@@ -920,7 +969,7 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
     <div class="clock-time" id="clockTime">--:--</div>
     <div class="clock-date" id="clockDate"></div>
   </div>
-  <div class="weather" id="weather" hidden title="Wetter in Regensburg"><span id="weatherIcon"></span><span class="w-text"><span class="w-temp" id="weatherTemp"></span><span class="w-desc" id="weatherDesc"></span></span></div>
+  <div class="weather" id="weather" hidden title="Wetter"><span id="weatherIcon"></span><span class="w-text"><span class="w-temp" id="weatherTemp"></span><span class="w-desc" id="weatherDesc"></span></span></div>
   <nav class="tabs" role="tablist" aria-label="Ansichten">
     <button class="tab tab-home active" role="tab" aria-selected="true" data-action="view" data-view="today" aria-label="Start" title="Start"><span class="bi"><i data-icon="home"></i></span></button>
     <button class="tab" role="tab" aria-selected="false" data-action="view" data-view="week"><span class="bi"><i data-icon="calendar"></i><span class="lbl-long">Wochenplan</span><span class="lbl-short lbl-wp">Wochenplan</span><span class="lbl-tiny">Woche</span></span></button>
@@ -954,6 +1003,7 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
         <button class="chip" data-action="filter" data-filter="dinner"><span class="bi"><span>Abends</span></span></button>
         <button class="chip" data-action="filter" data-filter="fav"><span class="bi"><i data-icon="star"></i><span>Favoriten</span></span></button>
       </div>
+      <button class="btn terra book-new" data-action="rec-new"><span class="bi"><i data-icon="plus"></i><span>Neues Rezept</span></span></button>
       <div class="book-count" id="bookCount"></div>
     </div>
     <div class="recipe-grid" id="bookGrid"></div>
@@ -1036,6 +1086,31 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
   </div>
 </div>
 
+<div class="modal" id="recModal" hidden>
+  <div class="modal-card io-card rec-card" role="dialog" aria-modal="true" aria-labelledby="reHead">
+    <div class="modal-head">
+      <h2 id="reHead">Rezept</h2>
+      <button class="icon-btn" data-action="rec-close" aria-label="Schließen"><span class="bi"><i data-icon="x"></i></span></button>
+    </div>
+    <p class="muted modal-hint" id="reHint"></p>
+    <label class="field"><span>Titel</span><input id="reTitle" type="text" maxlength="90" autocomplete="off"></label>
+    <div class="field-row re-row">
+      <label class="field"><span>Mahlzeit</span><div class="select-wrap"><select id="reCat"><option value="mittag">Mittag</option><option value="abend">Abend</option><option value="sonstiges">Sonstiges</option></select><i data-icon="chevD"></i></div></label>
+      <label class="field"><span>Zeit (Min.)</span><input id="reTime" type="number" min="0" max="600" inputmode="numeric"></label>
+      <label class="field"><span>Portionen</span><input id="reServ" type="number" min="1" max="20" inputmode="numeric"></label>
+    </div>
+    <label class="field"><span>Zutaten – eine pro Zeile, z. B. „200 g Karotten (gerieben)“</span><textarea id="reIng" rows="7" spellcheck="false"></textarea></label>
+    <label class="field"><span>Zubereitung – ein Schritt pro Zeile; Zeiten wie „15 Minuten“ werden zu Timern</span><textarea id="reSteps" rows="7"></textarea></label>
+    <div class="ev-actions">
+      <div><button class="btn danger" id="reDelBtn" data-action="rec-del"></button></div>
+      <div>
+        <button class="btn soft" data-action="rec-close">Abbrechen</button>
+        <button class="btn primary" data-action="rec-save"><span class="bi"><i data-icon="check"></i><span>Speichern</span></span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="shopModal" hidden>
   <div class="modal-card ev-card" role="dialog" aria-modal="true" aria-labelledby="seHead">
     <div class="modal-head">
@@ -1055,6 +1130,16 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
         <button class="btn primary" data-action="shop-edit-save"><span class="bi"><i data-icon="check"></i><span>Speichern</span></span></button>
       </div>
     </div>
+  </div>
+</div>
+
+<div class="modal" id="histModal" hidden>
+  <div class="modal-card io-card hist-card" role="dialog" aria-modal="true" aria-labelledby="hsHead">
+    <div class="modal-head">
+      <h2 id="hsHead">Verlauf</h2>
+      <button class="icon-btn" data-action="hist-close" aria-label="Schließen"><span class="bi"><i data-icon="x"></i></span></button>
+    </div>
+    <div id="hsBody"></div>
   </div>
 </div>
 
@@ -1092,6 +1177,16 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
       </div>
     </div>
     <p class="muted set-note" id="wakeNote"></p>
+    <h3 class="set-h set-h2">Familie</h3>
+    <p class="muted sync-intro">Gilt für alle verbundenen Geräte.</p>
+    <div class="field"><span>Wetter-Ort</span><div class="fam-row"><input id="wxInput" type="text" placeholder="Ort suchen, z. B. Regensburg" autocomplete="off"><button class="btn soft" data-action="wx-search"><span class="bi"><i data-icon="search"></i><span>Suchen</span></span></button></div></div>
+    <div class="wx-results" id="wxResults"></div>
+    <p class="muted set-note" id="wxNote"></p>
+    <label class="field"><span>Eigene Gedanken der Woche – einer pro Zeile, kommen zu den vorhandenen dazu</span><textarea id="qInput" rows="4" placeholder="z. B. Heute reicht es, wenn alle satt und zufrieden sind."></textarea></label>
+    <button class="btn soft set-start" data-action="q-save"><span class="bi"><i data-icon="check"></i><span>Gedanken speichern</span></span></button>
+    <h3 class="set-h set-h2">Verlauf &amp; Papierkorb</h3>
+    <p class="muted sync-intro">Frühere Stände der letzten 90 Tage wiederherstellen (mit Geräte-Sync) und gelöschte Termine oder Rezepte 30 Tage lang zurückholen.</p>
+    <div class="btn-row set-start"><button class="btn soft" data-action="hist-open" data-m="hist"><span class="bi"><i data-icon="undo"></i><span>Verlauf öffnen</span></span></button><button class="btn soft" data-action="hist-open" data-m="trash"><span class="bi"><i data-icon="trash"></i><span>Papierkorb</span></span></button></div>
     <h3 class="set-h set-h2">Rezepte, Pläne &amp; Einkauf</h3>
     <p class="muted sync-intro">Rezepte, Wochenpläne und Einkaufsartikel als JSON importieren oder alles als Datei sichern.</p>
     <button class="btn soft set-start" data-action="io-open"><span class="bi"><i data-icon="download"></i><span>Import &amp; Export öffnen</span></span></button>
@@ -1100,6 +1195,7 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
     <label class="field"><span>Supabase URL</span><input id="syUrl" type="url" placeholder="https://xxxx.supabase.co" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
     <label class="field"><span>API Key (anon / publishable)</span><input id="syKey" class="mono" type="text" placeholder="sb_publishable_… oder eyJ…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
     <div class="sync-status s-off" id="syStatus"></div>
+    <div class="fam-box" id="famBox" hidden></div>
     <div class="ev-actions">
       <div id="syOffWrap"><button class="btn danger" id="syOffBtn" data-action="sync-off"></button></div>
       <div>
@@ -1322,44 +1418,17 @@ function dishIcon(title) {
 }
 
 /* ---------- Wochenzitat: „Du bist genug“ & Selbstmitgefühl ---------- */
-var QUOTES = [
-  'Du musst heute nicht alles schaffen, um genug zu sein.',
-  'Manche Tage sind zum Funktionieren da, nicht zum Perfektsein.',
-  'Für deine Familie bist du genau richtig, so wie du bist.',
-  'Kleine Schritte sind auch Fortschritt – atme durch.',
-  'Ein einfaches Essen, mit Liebe gekocht, ist mehr als genug.',
-  'Du darfst Pause machen, bevor du erschöpft bist.',
-  'Nicht alles muss heute erledigt sein. Das Wichtigste sitzt mit dir am Tisch.',
-  'Sei so freundlich zu dir, wie du es zu deinen Liebsten bist.',
-  'Ein bisschen Chaos in der Küche heißt: Hier wird gelebt.',
-  'Du gibst jeden Tag so viel. Gönn dir auch selbst ein Stück davon.',
-  'Gut ist oft schon gut genug.',
-  'Hilfe anzunehmen ist keine Schwäche, sondern Fürsorge für dich.',
-  'Es zählt nicht, wie perfekt der Tag war, sondern wie liebevoll.',
-  'Atme ein. Atme aus. Der Rest darf kurz warten.',
-  'Dein Wert hängt nicht an einer leeren To-do-Liste.',
-  'Auch Nudeln mit Soße sind ein Abendessen voller Fürsorge.',
-  'Du machst das besser, als du gerade denkst.',
-  'Langsam ist auch ein Tempo.',
-  'Fehler machen dich nicht weniger liebenswert.',
-  'Eine Tasse Tee in Ruhe ist auch Selbstfürsorge.',
-  'Du darfst Nein sagen, um Ja zu dir zu sagen.',
-  'Die Wäsche kann warten. Deine Ruhe ist auch wichtig.',
-  'Was du heute geschafft hast, ist genug.',
-  'Du musst nicht alles allein tragen.',
-  'Ein warmes Essen und ein offenes Ohr – mehr braucht es oft nicht.',
-  'Sei geduldig mit dir. Auch du wächst jeden Tag.',
-  'Perfekte Eltern gibt es nicht. Liebevolle schon – und das bist du.',
-  'Gönn dir heute einen Moment, der nur dir gehört.',
-  'Auch an chaotischen Tagen bist du ein sicherer Hafen.',
-  'Du bist genug. Heute, morgen und an jedem Tag dazwischen.'
-];
+// Zitate kommen aus plan.json (content.quotes) plus eigene Gedanken der Familie (Einstellungen)
+function quotesList() {
+  var q = ((state.plan && state.plan.content.quotes) || []).concat(getFamSet().quotes || []);
+  return q.length ? q : ['Du bist genug.'];
+}
 function quoteIndex(offset) {
-  var d = new Date(), n = QUOTES.length;
+  var d = new Date(), n = quotesList().length;
   var base = isoWeekYear(d) * 53 + isoWeek(d) + (offset || 0);
   return ((base % n) + n) % n;
 }
-function currentQuote() { return QUOTES[quoteIndex(state.quoteOffset)]; }
+function currentQuote() { return quotesList()[quoteIndex(state.quoteOffset)]; }
 /* Button-Inhalt: <button> selbst ist in Safari 9 kein Flex-Container, deshalb ein innerer <span class="bi"> */
 function bi(icon, html, cls) {
   return '<span class="bi' + (cls ? ' ' + cls : '') + '">' + (icon ? ico(icon) : '') + (html ? '<span>' + html + '</span>' : '') + '</span>';
@@ -1384,7 +1453,11 @@ var LS = {
   plans: 'kueche.plans.v1',       // eigene Wochenplanungen { "2026-W51": { monday: { lunch, dinner } } }
   myRecipes: 'kueche.myrecipes.v1', // importierte / eigene Rezepte
   ambient: 'kueche.ambient.v1',    // { auto: 0 | 2 | 5 | 10 } Minuten bis zum Ruhemodus – nur dieses Gerät
-  shopStd: 'kueche.shopstd.v1'     // Standard-Einkauf: { add: {id: Vorlage}, del: {id: true} } – Änderungen gegenüber plan.json
+  shopStd: 'kueche.shopstd.v1',    // Standard-Einkauf: { add: {id: Vorlage}, del: {id: true} } – Änderungen gegenüber plan.json
+  syncLast: 'kueche.synclast.v1',  // Zeitpunkt des letzten erfolgreichen Abgleichs
+  archiv: 'kueche.archiv.v1',      // Einkaufs-Archiv: { list: [Einträge], queue: [cid noch nicht hochgeladen] }
+  trash: 'kueche.trash.v1',        // Papierkorb: { 'event:id' | 'recipe:id': { kind, item, ts } } – 30 Tage
+  famSet: 'kueche.famset.v1'       // Familien-Einstellungen: { weather: {name, lat, lon}, quotes: [...] } – synchronisiert
 };
 var store = {
   get: function (k, def) {
@@ -1400,6 +1473,8 @@ var store = {
 var SYNC_WATCH = {}, syncApplying = false;
 SYNC_WATCH[LS.events] = true; SYNC_WATCH[LS.shop] = true; SYNC_WATCH[LS.overrides] = true;
 SYNC_WATCH[LS.plans] = true; SYNC_WATCH[LS.myRecipes] = true; SYNC_WATCH[LS.shopStd] = true;
+SYNC_WATCH[LS.favs] = true; SYNC_WATCH[LS.cooked] = true; SYNC_WATCH[LS.trash] = true; SYNC_WATCH[LS.famSet] = true;
+function getFamSet() { var f = store.get(LS.famSet, null); return (f && typeof f === 'object' && !isArray(f)) ? f : {}; }
 
 /* ---------- Toast ---------- */
 var toastTimer = null;
@@ -1485,7 +1560,16 @@ function normalizePlan(raw) {
     legacyKey = raw.updated ? weekKeyOf(parseISO(raw.updated)) : currentWeekKey();
     if (!weeks[legacyKey]) { weeks[legacyKey] = weekPlan; }
   }
-  return { updated: raw.updated || null, weeks: weeks, weekPlan: weekPlan, legacyKey: legacyKey, recipes: recipes, shopStandard: parseStdSections(raw.shopStandard) };
+  return { updated: raw.updated || null, weeks: weeks, weekPlan: weekPlan, legacyKey: legacyKey, recipes: recipes, shopStandard: parseStdSections(raw.shopStandard), content: normalizeContent(raw.content) };
+}
+function normalizeContent(c) {
+  c = (c && typeof c === 'object') ? c : {};
+  var out = {};
+  out.quotes = isArray(c.quotes) ? c.quotes.filter(function (q) { return typeof q === 'string' && q; }) : [];
+  if (c.weather && typeof c.weather.lat === 'number' && typeof c.weather.lon === 'number') { out.weather = { name: String(c.weather.name || ''), lat: c.weather.lat, lon: c.weather.lon }; }
+  out.ambientPhotos = isArray(c.ambientPhotos) ? c.ambientPhotos.filter(function (x) { return x && x.src; }) : [];
+  out.shopRules = (c.shopRules && typeof c.shopRules === 'object') ? c.shopRules : {};
+  return out;
 }
 
 function getMyRecipes() { var m = store.get(LS.myRecipes, {}); return (m && typeof m === 'object' && !isArray(m)) ? m : {}; }
@@ -1520,6 +1604,7 @@ function applyPlan(raw, source, fetchedAt) {
   migrateOverrides(plan);
 
   state.plan = plan; state.sig = sig; state.source = source; state.fetchedAt = fetchedAt;
+  var wl0 = weatherLoc(); if (wl0 && wl0.lat + ',' + wl0.lon !== weatherFor) { setTimeout(loadWeather, 0); }
   state.archive = archive; state.loadError = null;
   rebuildRecipes();
   renderAll();
@@ -1977,6 +2062,7 @@ function openCook(id) {
       '</div>' +
       '<div class="cook-actions">' +
         '<button class="fav' + (fav ? ' on' : '') + '" data-action="fav" data-id="' + esc(id) + '" aria-pressed="' + fav + '" aria-label="Favorit">' + bi('star') + '</button>' +
+        '<button class="btn soft" data-action="rec-edit" data-id="' + esc(id) + '"><span class="bi">' + ico('edit') + '<span class="hide-sm">Bearbeiten</span></span></button>' +
         '<button class="btn soft" data-action="cook-reset"><span class="bi">' + ico('undo') + '<span class="hide-sm">Zurücksetzen</span></span></button>' +
         '<button class="btn primary" id="cookDoneBtn" data-action="cook-done"></button>' +
       '</div>' +
@@ -2111,12 +2197,21 @@ var GROUPS = [
 ];
 // Für den zusätzlichen Einkauf gibt es außerdem Drogerie & Haushalt
 var ALL_GROUPS = GROUPS.concat([{ key: 'drogerie', label: 'Drogerie & Haushalt', emoji: '🧴' }]);
-var RX_DROGERIE = /klopapier|toilettenpapier|kuchenrolle|taschentu|zahnpasta|zahnburste|shampoo|duschgel|seife|(^|[ -])deo|spulmittel|spultabs|tabs$|waschmittel|weichspul|reiniger|schwamm|mullbeutel|mulltut|alufolie|frischhaltefolie|backpapier|gefrierbeutel|batterie|windel|feuchttuch|feuchttucher|wundschutz|pflaster|watte|rasier|bodylotion|entkalker|spulmaschin|putz/;
 function groupOf(key) { for (var i = 0; i < ALL_GROUPS.length; i++) { if (ALL_GROUPS[i].key === key) { return ALL_GROUPS[i]; } } return null; }
-function classifyExtra(name) { return RX_DROGERIE.test(norm(name)) ? 'drogerie' : classify(name, ''); }
-var RX_VORRAT_FIRST = /passiert|dose|konserve|getrocknet|tiefkuhl|^tk[ -]|mark$|bruhe|milchreis|haferdrink|haferflocken|tortilla|zwieback|brot|pulver|gewurz/;
-var RX_KUEHL = /(^|[ -])ei(er)?$|butter|sahne|schmand|joghurt|quark|(^|[ -])milch$|kase|parmesan|feta|mozzarella|ricotta|lachs|fisch|forelle|hahnchen|huhn|pute|fleisch|hack|wurst|schinken|tofu|creme fraiche/;
-var RX_OBST = /karott|mohre|kartoffel|banane|apfel|zitron|limett|orange|mandarin|fenchel|kurbis|hokkaido|paprika|spinat|dill|petersil|schnittlauch|basilikum|koriander|minze|zwiebel|knoblauch|tomate|gurke|zucchini|brokkoli|blumenkohl|kohl|birne|beere|salat|lauch|porree|sellerie|ingwer|avocado|pilz|champignon|erbse|aubergine|traube|kiwi|mango|rucola|radieschen|pastinak|rote bete|obst/;
+function classifyExtra(name) { var k = norm(name), l = learnedCat(k); if (l) { return l; } return shopRx('drogerie').test(k) ? 'drogerie' : classify(name, ''); }
+// Kategorie-Regeln stehen in plan.json (content.shopRules); gelernte Korrekturen der Familie gehen vor
+var shopRxCache = {}, NEVER_RX = /(?!)/;
+function shopRx(key) {
+  var src = state.plan && state.plan.content.shopRules && state.plan.content.shopRules[key];
+  if (!src) { return NEVER_RX; }
+  if (!shopRxCache[key] || shopRxCache[key].src !== src) {
+    var r = NEVER_RX;
+    try { r = new RegExp(src); } catch (e) { r = NEVER_RX; }
+    shopRxCache[key] = { src: src, rx: r };
+  }
+  return shopRxCache[key].rx;
+}
+function learnedCat(k) { var c = getStdState().cat[k]; return c && groupOf(c) ? c : ''; }
 var RX_LEFTOVER = /(^|[ (])reste?( |$)|aufgehoben|vom vortag|vom (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)/;
 var NOUNS = [
   ['Banane', 'Bananen'], ['Apfel', 'Äpfel'], ['Ei', 'Eier'], ['Zitrone', 'Zitronen'], ['Limette', 'Limetten'],
@@ -2133,10 +2228,11 @@ function classify(name, aisle) {
   if (/^(obst|gemuse)/.test(a)) { return 'obst'; }
   if (/^kuhl/.test(a)) { return 'kuehl'; }
   if (/^(vorrat|sonst)/.test(a)) { return 'vorrat'; }
-  var n = norm(name);
-  if (RX_VORRAT_FIRST.test(n)) { return 'vorrat'; }
-  if (RX_KUEHL.test(n)) { return 'kuehl'; }
-  if (RX_OBST.test(n)) { return 'obst'; }
+  var n = norm(name), l = learnedCat(n);
+  if (l && l !== 'drogerie') { return l; }
+  if (shopRx('vorratFirst').test(n)) { return 'vorrat'; }
+  if (shopRx('kuehl').test(n)) { return 'kuehl'; }
+  if (shopRx('obst').test(n)) { return 'obst'; }
   return 'vorrat';
 }
 function isShoppable(ing) {
@@ -2256,6 +2352,7 @@ function getShop() {
   if (s.dates.length && s.dates.every(function (x) { return x < t; })) {
     // gewählte Tage liegen alle in der Vergangenheit → neue Einkaufsrunde, offene eigene Artikel bleiben
     var keep = s.custom.filter(function (c) { var k = 'c:' + c.id; return !s.checked[k] && !s.hidden[k]; });
+    try { archiveShop(s, 'neue Runde'); } catch (e) { /* Archiv ist Zugabe – nie den Einkauf blockieren */ }
     s = defaultShop(); s.dates = restOfWeekDates(); s.custom = keep; changed = true;
   }
   if (changed) { store.set(LS.shop, s); }
@@ -2419,7 +2516,7 @@ function renderShop() {
     html += '<p class="x-empty">Noch nichts zusätzlich auf der Liste. Tippe unten auf einen Standard-Artikel oder gib oben etwas ein.</p>';
   }
   html += '</div>';
-  html += stdCardHTML(shop);
+  html += suggestCardHTML(shop) + stdCardHTML(shop);
   html += '</div></div>';
 
   // Bereits vorhanden / Ausgeblendet
@@ -2439,6 +2536,125 @@ function renderShop() {
   el.innerHTML = html;
   if (prevVal) { $('#shopInput').value = prevVal; }
   if (prevGroup) { $('#shopGroup').value = prevGroup; }
+}
+
+/* ---------- Einkaufs-Archiv: abgeschlossene Listen, nur anhängen ---------- */
+var archFreqCache = null, archPullAt = 0;
+function getArch() {
+  var a = store.get(LS.archiv, null);
+  if (!a || typeof a !== 'object') { a = {}; }
+  if (!isArray(a.list)) { a.list = []; }
+  if (!isArray(a.queue)) { a.queue = []; }
+  return a;
+}
+function saveArch(a) {
+  a.list.sort(function (x, y) { return x.datum < y.datum ? 1 : x.datum > y.datum ? -1 : 0; });
+  if (a.list.length > 500) { a.list = a.list.slice(0, 500); }
+  store.set(LS.archiv, a); archFreqCache = null;
+}
+function archAdd(entries, fromServer) {
+  var a = getArch(), have = {}, n = 0;
+  a.list.forEach(function (e) { have[e.cid] = 1; });
+  (entries || []).forEach(function (e) {
+    if (e && e.cid && /^\d{4}-\d{2}-\d{2}$/.test(e.datum || '') && !have[e.cid]) { have[e.cid] = 1; a.list.push(e); if (!fromServer) { a.queue.push(e.cid); } n++; }
+  });
+  if (n) { saveArch(a); }
+  return n;
+}
+function archiveShop(shop, why) {
+  var items = buildShopping(shop).filter(function (it) { return !it.hidden; });
+  if (!items.some(function (it) { return it.done || it.custom; })) { return; }
+  archAdd([{ cid: 'a' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36), datum: todayISO(), quelle: 'app', grund: why, tage: selectedDates(shop),
+    artikel: items.map(function (it) {
+      var o = { name: it.name, group: it.group };
+      if (it.pre) { o.qty = it.pre; }
+      if (it.done) { o.gekauft = true; }
+      if (it.custom) { o.extra = true; }
+      return o;
+    }) }]);
+}
+function archiveSync(cfg, force) {
+  var a = getArch();
+  if (a.queue.length) {
+    var by = {}; a.list.forEach(function (e) { by[e.cid] = e; });
+    var send = a.queue.map(function (c) { return by[c]; }).filter(Boolean).slice(0, 200);
+    if (send.length) {
+      syncRpc(cfg, 'kueche_archiv_add', { p_entries: send }, function (err, status) {
+        if (err || status !== 200) { return; }
+        var b = getArch(), sent = {};
+        send.forEach(function (e) { sent[e.cid] = 1; });
+        b.queue = b.queue.filter(function (c) { return !sent[c]; });
+        saveArch(b);
+      });
+    } else { a.queue = []; saveArch(a); }
+  }
+  if (!force && Date.now() - archPullAt < 10 * 60 * 1000) { return; }
+  archPullAt = Date.now();
+  syncRpc(cfg, 'kueche_archiv_list', { p_limit: 500 }, function (err, status, text, list) {
+    if (err || status !== 200 || !isArray(list)) { return; }
+    if (archAdd(list, true) && state.view === 'shop') { renderShop(); }
+  });
+}
+function archFreq() {
+  if (archFreqCache) { return archFreqCache; }
+  var m = {};
+  getArch().list.forEach(function (e) {
+    var seen = {};
+    (e.artikel || []).forEach(function (x) {
+      if (!x || !x.name) { return; }
+      var k = norm(x.name);
+      if (seen[k]) { return; }
+      seen[k] = 1;
+      var f = m[k] || (m[k] = { name: x.name, group: x.group, n: 0, last: '' });
+      f.n++; if (e.datum > f.last) { f.last = e.datum; }
+    });
+  });
+  archFreqCache = m;
+  return m;
+}
+function lastExtraList() {
+  var l = getArch().list;
+  for (var i = 0; i < l.length; i++) {
+    var ex = (l[i].artikel || []).filter(function (x) { return x && x.name && x.extra; });
+    if (ex.length) { return { entry: l[i], items: ex }; }
+  }
+  return null;
+}
+function suggestCardHTML(shop) {
+  var f = archFreq(), std = stdNameSet(), onList = shopCustomByName(shop), sug = [];
+  Object.keys(f).forEach(function (k) { if (f[k].n >= 2 && !std[k] && !onList[k]) { sug.push(f[k]); } });
+  sug.sort(function (a, b) { return b.n - a.n || (a.last < b.last ? 1 : -1); });
+  sug = sug.slice(0, 8);
+  var last = lastExtraList(), lastNew = last ? last.items.filter(function (x) { return !onList[norm(x.name)]; }) : [];
+  if (!sug.length && !lastNew.length) { return ''; }
+  var html = '<div class="card std-card sug-card"><div class="std-head"><div><h3>' + ico('refresh') + 'Aus früheren Einkäufen</h3>' +
+    '<p class="muted">Häufig gekauft, aber noch kein Standard.</p></div></div>';
+  if (lastNew.length) {
+    html += '<button class="btn soft sug-last" data-action="arch-repeat">' + bi('undo', 'Zusätzliches vom ' + fmtShort(parseISO(last.entry.datum)) + ' übernehmen (' + lastNew.length + ')') + '</button>';
+  }
+  if (sug.length) {
+    html += '<div class="std-chips">' + sug.map(function (x) {
+      return '<button class="std-tile" data-action="arch-add" data-k="' + esc(norm(x.name)) + '">' + stdTileInner({ name: x.name, qty: x.n + '× gekauft' }, false) + '</button>';
+    }).join('') + '</div>';
+  }
+  return html + '</div>';
+}
+function archAddToList(k) {
+  var f = archFreq()[k]; if (!f) { return; }
+  var s = getShop();
+  if (shopCustomByName(s)[k]) { return; }
+  s.custom.push({ id: uid(), qty: '', name: f.name, group: groupOf(f.group) ? f.group : classifyExtra(f.name) });
+  saveShop(s); renderShop(); toast('„' + f.name + '“ auf der Liste ✓');
+}
+function archRepeat() {
+  var last = lastExtraList(); if (!last) { return; }
+  var s = getShop(), on = shopCustomByName(s), n = 0;
+  last.items.forEach(function (x) {
+    if (on[norm(x.name)]) { return; }
+    var it = { id: uid(), qty: x.qty || '', name: x.name, group: groupOf(x.group) ? x.group : classifyExtra(x.name) };
+    s.custom.push(it); on[norm(x.name)] = it; n++;
+  });
+  saveShop(s); renderShop(); toast(n + ' Artikel von der letzten Liste übernommen ✓');
 }
 
 /* ---------- Standard-Einkauf: Vorlagen aus plan.json + eigene Änderungen (synchronisiert) ---------- */
@@ -2475,6 +2691,7 @@ function getStdState() {
   if (!v || typeof v !== 'object') { v = {}; }
   if (!v.add || typeof v.add !== 'object' || isArray(v.add)) { v.add = {}; }
   if (!v.del || typeof v.del !== 'object' || isArray(v.del)) { v.del = {}; }
+  if (!v.cat || typeof v.cat !== 'object' || isArray(v.cat)) { v.cat = {}; }
   return v;
 }
 function stdSections() {
@@ -2648,10 +2865,11 @@ function shopReset() {
     return;
   }
   clearTimeout(shopUi.resetTimer); shopUi.resetArmed = false;
+  try { archiveShop(getShop(), 'zurückgesetzt'); } catch (e) { /* egal */ }
   saveShop(defaultShop());
   shopUi.hiddenOpen = false;
   renderShop();
-  toast('Liste zurückgesetzt – bereit für die nächste Woche');
+  toast('Liste zurückgesetzt und im Archiv gespeichert – bereit für die nächste Woche');
 }
 function shopCopy() {
   var text = shopText();
@@ -2683,7 +2901,11 @@ function saveShopEdit() {
   var name = $('#seName').value.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
   var group = $('#seGroup').value;
   if (!name) { toast('Bitte einen Namen eingeben.'); try { $('#seName').focus(); } catch (e) { /* egal */ } return; }
-  var s = getShop();
+  var s = getShop(), before = findShopItem(key);
+  if (before && before.group !== group && groupOf(group)) {
+    // Kategorie korrigiert → für dieses Wort merken (alle Geräte)
+    var st = getStdState(); st.cat[norm(name)] = group; store.set(LS.shopStd, st);
+  }
   if (key.indexOf('c:') === 0) {
     var id = key.slice(2);
     s.custom.forEach(function (c) { if (c.id === id) { c.qty = qty; c.name = name; c.group = group; } });
@@ -2923,6 +3145,9 @@ function renderIO() {
             '<button class="btn soft" data-action="export-download">' + bi('download', 'Herunterladen') + '</button>' +
           '</div>' +
           '<details class="json-preview"><summary>JSON-Vorschau anzeigen</summary><textarea id="exportText" readonly spellcheck="false"></textarea></details>' +
+          '<div class="io-backup"><h3>Komplett-Sicherung</h3><p class="muted">Alles in einer Datei: Termine, Einkauf, Pläne, eigene Rezepte, Standards, Favoriten und das Einkaufs-Archiv. Zum Einspielen die Datei oben bei „Importieren“ wählen.</p>' +
+            '<button class="btn primary" data-action="backup-download">' + bi('download', 'Sicherung herunterladen') + '</button></div>' +
+          archiveInfoHTML() +
           '<div class="info-box">' +
             '<div><b>Quelle:</b> ' + esc(planStatusText() || 'kein Plan geladen') + '</div>' +
             '<div><b>Rezeptbuch:</b> ' + recipeCount() + ' Rezepte (' + mineIds.length + ' eigene, ' + arch + ' im Archiv)</div>' +
@@ -2934,6 +3159,13 @@ function renderIO() {
   if (impVal) { $('#impText').value = impVal; }
   updateExportPreview();
 }
+function archiveInfoHTML() {
+  var l = getArch().list;
+  if (!l.length) { return '<div class="io-arch"><h3>Einkaufs-Archiv</h3><p class="muted">Noch leer. Jede Liste landet hier, sobald ihr sie zurücksetzt; eure Gemini-Listen lassen sich mit <code>shopArchive</code> importieren.</p></div>'; }
+  return '<div class="io-arch"><h3>Einkaufs-Archiv · ' + l.length + ' Listen</h3><ul>' + l.slice(0, 12).map(function (e) {
+    return '<li><b>' + esc(fmtShort(parseISO(e.datum))) + ' ' + e.datum.slice(0, 4) + '</b> · ' + esc(e.quelle === 'app' ? 'App' : e.quelle === 'gemini' ? 'Gemini' : e.quelle) + ' · ' + (e.artikel || []).length + ' Artikel' + (e.titel ? ' · ' + esc(e.titel) : '') + '</li>';
+  }).join('') + '</ul>' + (l.length > 12 ? '<p class="muted">… und ' + (l.length - 12) + ' ältere.</p>' : '') + '</div>';
+}
 function openIO() {
   if (!$('#syncModal').hidden) { closeSyncSettings(); }
   closeTimerPanel();
@@ -2943,11 +3175,228 @@ function openIO() {
 }
 function closeIO() { $('#ioModal').hidden = true; try { if (document.activeElement && document.activeElement.blur) { document.activeElement.blur(); } } catch (e) { /* egal */ } }
 
+/* ---------- Rezept-Editor: neue Rezepte und Änderungen an bestehenden (als eigene Fassung, synchronisiert) ---------- */
+var recUi = { id: null, armed: false, timer: null };
+function ingLine(i) {
+  var amt = i.amount == null ? '' : String(Math.round(i.amount * 100) / 100).replace('.', ',');
+  return (amt ? amt + ' ' : '') + (i.unit ? i.unit + ' ' : '') + i.name + (i.note ? ' (' + i.note + ')' : '');
+}
+function parseIngLine(line) {
+  var t = line.replace(/^\s*[-•*]\s*/, '').replace(/^\s+|\s+$/g, ''), note = '', m = t.match(/^(.*?)\s*\(([^()]*)\)\s*$/);
+  if (m && m[1]) { t = m[1]; note = m[2]; }
+  var i = normIngredient(t);
+  return { amount: i.amount, unit: i.unit, name: i.name, note: note };
+}
+function isFileRecipe(id) { return !!((state.plan && state.plan.recipes || []).some(function (r) { return r.id === id; }) || (state.archive && state.archive[id])); }
+function openRecEditor(id) {
+  var r = id ? state.recipes[id] : null;
+  recUi.id = r ? r.id : null; recUi.armed = false;
+  $('#reHead').textContent = r ? 'Rezept bearbeiten' : 'Neues Rezept';
+  $('#reHint').textContent = r && isFileRecipe(r.id) && !state.myIds[r.id] ? 'Deine Änderungen werden als eigene Fassung gespeichert und auf allen Geräten verwendet; das Original bleibt erhalten.' : '';
+  $('#reTitle').value = r ? r.title : '';
+  $('#reCat').value = r ? (r.category === 'mittag' || r.category === 'abend' ? r.category : 'sonstiges') : 'abend';
+  $('#reTime').value = r && r.prepTime ? r.prepTime : '';
+  $('#reServ').value = r && r.servings ? r.servings : 2;
+  $('#reIng').value = r ? r.ingredients.map(ingLine).join('\n') : '';
+  $('#reSteps').value = r ? r.steps.join('\n') : '';
+  renderRecDel();
+  closeTimerPanel();
+  $('#recModal').hidden = false;
+  $('#recModal .modal-card').scrollTop = 0;
+}
+function renderRecDel() {
+  var b = $('#reDelBtn'), id = recUi.id, own = id && state.myIds[id];
+  b.parentNode.style.display = own ? '' : 'none';
+  if (!own) { return; }
+  var orig = isFileRecipe(id);
+  b.className = 'btn danger' + (recUi.armed ? ' confirm' : '');
+  b.innerHTML = bi(orig ? 'undo' : 'trash', recUi.armed ? 'Wirklich?' : orig ? 'Original wiederherstellen' : 'Löschen');
+}
+function closeRecEditor() { $('#recModal').hidden = true; clearTimeout(recUi.timer); recUi.armed = false; }
+function saveRecEditor() {
+  var title = $('#reTitle').value.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  if (!title) { toast('Bitte einen Titel eingeben.'); return; }
+  var ings = $('#reIng').value.split('\n').map(function (l) { return l.replace(/^\s+|\s+$/g, ''); }).filter(Boolean).map(parseIngLine).filter(function (i) { return i.name; });
+  var steps = $('#reSteps').value.split('\n').map(function (l) { return l.replace(/^\s*\d+[.)]\s*/, '').replace(/^\s+|\s+$/g, ''); }).filter(Boolean);
+  if (!ings.length) { toast('Bitte mindestens eine Zutat eintragen.'); return; }
+  var id = recUi.id;
+  if (!id) {
+    var base = slug(title) || 'rezept', n = 2; id = base;
+    while (state.recipes[id]) { id = base + '-' + n++; }
+  }
+  var r = normalizeRecipe({ id: id, title: title, category: $('#reCat').value, prepTime: +$('#reTime').value || 0, servings: +$('#reServ').value || 0, ingredients: ings, steps: steps });
+  var mine = getMyRecipes(); mine[id] = cleanRecipe(r); mine[id].edited = todayISO();
+  store.set(LS.myRecipes, mine); rebuildRecipes();
+  closeRecEditor(); renderAll();
+  if (state.cookId === id) { openCook(id); }
+  toast('„' + title + '“ gespeichert ✓');
+}
+function deleteRecEditor() {
+  var id = recUi.id; if (!id || !state.myIds[id]) { return; }
+  if (!recUi.armed) { recUi.armed = true; renderRecDel(); clearTimeout(recUi.timer); recUi.timer = setTimeout(function () { recUi.armed = false; renderRecDel(); }, 4000); return; }
+  var mine = getMyRecipes(), orig = isFileRecipe(id), title = mine[id] && mine[id].title;
+  trashPut('recipe', mine[id]); delete mine[id]; store.set(LS.myRecipes, mine); rebuildRecipes();
+  closeRecEditor(); renderAll();
+  if (state.cookId === id) { if (state.recipes[id]) { openCook(id); } else { closeCook(); } }
+  toast(orig ? 'Original von „' + title + '“ wiederhergestellt' : '„' + title + '“ gelöscht – 30 Tage im Papierkorb');
+}
+
+/* ---------- Papierkorb (30 Tage, synchronisiert) ---------- */
+var TRASH_DAYS = 30;
+function getTrash() {
+  var t = store.get(LS.trash, null), out = {}, cut = Date.now() - TRASH_DAYS * 864e5;
+  if (!t || typeof t !== 'object' || isArray(t)) { return out; }
+  Object.keys(t).forEach(function (k) { if (t[k] && t[k].ts > cut && t[k].item) { out[k] = t[k]; } });
+  return out;
+}
+function trashPut(kind, item) {
+  if (!item || !item.id) { return; }
+  var t = getTrash(); t[kind + ':' + item.id] = { kind: kind, item: item, ts: Date.now() };
+  store.set(LS.trash, t);
+}
+function trashRestore(k) {
+  var t = getTrash(), e = t[k];
+  if (!e) { return; }
+  if (e.kind === 'event') { saveEvents(getEvents().filter(function (x) { return x.id !== e.item.id; }).concat([e.item])); renderEventsEverywhere(); }
+  else if (e.kind === 'recipe') { var mine = getMyRecipes(); mine[e.item.id] = e.item; store.set(LS.myRecipes, mine); rebuildRecipes(); renderAll(); }
+  delete t[k]; store.set(LS.trash, t);
+  toast('„' + (e.item.title || 'Eintrag') + '“ wiederhergestellt ✓');
+  renderHist();
+}
+function trashLabel(e) {
+  if (e.kind === 'event') { return 'Termin · ' + (e.item.title || '') + (e.item.date ? ' (' + fmtShort(parseISO(e.item.date)) + ')' : ''); }
+  if (e.kind === 'recipe') { return 'Rezept · ' + (e.item.title || e.item.id); }
+  return e.kind;
+}
+
+/* ---------- Verlauf (Supabase, 90 Tage) & Papierkorb im eigenen Fenster ---------- */
+var histUi = { mode: 'hist', list: null, loading: false, err: '', armed: null, armTimer: null };
+function openHist(mode) {
+  if (!$('#syncModal').hidden) { closeSyncSettings(); }
+  histUi.mode = mode; histUi.armed = null; histUi.err = '';
+  $('#histModal').hidden = false;
+  if (mode === 'hist') { loadHist(); } else { renderHist(); }
+}
+function closeHist() { $('#histModal').hidden = true; }
+function loadHist() {
+  var cfg = getSyncCfg();
+  histUi.list = null; histUi.err = cfg ? '' : 'Der Verlauf liegt in Supabase – dafür muss der Geräte-Sync eingerichtet sein.';
+  renderHist();
+  if (!cfg) { return; }
+  histUi.loading = true;
+  syncRpc(cfg, 'kueche_verlauf_list', null, function (err, status, text, list) {
+    histUi.loading = false;
+    if (err || status !== 200 || !isArray(list)) { histUi.err = status ? syncErrorText(err, status, text) : 'Keine Verbindung – der Verlauf braucht Internet.'; }
+    else { histUi.list = list; }
+    renderHist();
+  });
+}
+function fmtStamp(ts) {
+  var d = new Date(ts);
+  if (isNaN(d.getTime())) { return String(ts); }
+  return DAYS[(d.getDay() + 6) % 7].short + ', ' + fmtShort(d) + ' · ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ' Uhr';
+}
+function renderHist() {
+  var el = $('#hsBody');
+  if (!el || $('#histModal').hidden) { return; }
+  $('#hsHead').textContent = histUi.mode === 'hist' ? 'Verlauf' : 'Papierkorb';
+  var tabs = '<div class="seg hs-tabs"><button class="' + (histUi.mode === 'hist' ? 'active' : '') + '" data-action="hist-mode" data-m="hist">Verlauf (90 Tage)</button>' +
+    '<button class="' + (histUi.mode === 'trash' ? 'active' : '') + '" data-action="hist-mode" data-m="trash">Papierkorb (30 Tage)</button></div>';
+  var html = tabs;
+  if (histUi.mode === 'hist') {
+    html += '<p class="muted hs-intro">Vor jeder Änderung sichert die Datenbank den alten Stand, höchstens einmal pro Stunde. Wiederherstellen setzt Termine, Einkaufsliste, Pläne, eigene Rezepte und Standards auf allen Geräten auf diesen Stand zurück; der aktuelle Stand wird vorher selbst gesichert.</p>';
+    if (histUi.err) { html += '<p class="hs-empty">' + esc(histUi.err) + '</p>'; }
+    else if (histUi.loading || !histUi.list) { html += '<p class="hs-empty">Lade Verlauf …</p>'; }
+    else if (!histUi.list.length) { html += '<p class="hs-empty">Noch keine früheren Stände – der erste entsteht bei der nächsten Änderung.</p>'; }
+    else {
+      html += '<ul class="hs-list">' + histUi.list.map(function (v) {
+        var armed = histUi.armed === v.id;
+        return '<li><div><b>' + esc(fmtStamp(v.ts)) + '</b><small>' + v.termine + ' Termine · ' + v.wochen + ' Wochenpläne · ' + v.rezepte + ' eigene Rezepte · ' + v.artikel + ' zusätzliche Artikel</small></div>' +
+          '<button class="btn small ' + (armed ? 'danger confirm' : 'soft') + '" data-action="hist-restore" data-id="' + v.id + '">' + bi('undo', armed ? 'Wirklich?' : 'Wiederherstellen') + '</button></li>';
+      }).join('') + '</ul>';
+    }
+  } else {
+    var t = getTrash(), keys = Object.keys(t).sort(function (a, b) { return t[b].ts - t[a].ts; });
+    html += '<p class="muted hs-intro">Gelöschte Termine und eigene Rezepte bleiben 30 Tage hier und lassen sich zurückholen – auf allen Geräten.</p>';
+    html += keys.length ? '<ul class="hs-list">' + keys.map(function (k) {
+      var e = t[k], left = Math.max(1, TRASH_DAYS - Math.floor((Date.now() - e.ts) / 864e5));
+      return '<li><div><b>' + esc(trashLabel(e)) + '</b><small>gelöscht ' + esc(fmtStamp(e.ts)) + ' · noch ' + left + ' Tage</small></div>' +
+        '<button class="btn small soft" data-action="trash-restore" data-k="' + esc(k) + '">' + bi('undo', 'Zurückholen') + '</button></li>';
+    }).join('') + '</ul>' : '<p class="hs-empty">Der Papierkorb ist leer.</p>';
+  }
+  el.innerHTML = html;
+}
+function restoreSnapshot(id) {
+  var cfg = getSyncCfg();
+  if (!cfg) { return; }
+  if (histUi.armed !== id) {
+    histUi.armed = id; renderHist();
+    clearTimeout(histUi.armTimer); histUi.armTimer = setTimeout(function () { histUi.armed = null; renderHist(); }, 4000);
+    return;
+  }
+  histUi.armed = null; clearTimeout(histUi.armTimer);
+  if (sync.busy) { toast('Gerade läuft ein Abgleich – bitte gleich nochmal tippen.'); return; }
+  sync.busy = true;
+  toast('Stelle wieder her …');
+  function stop(msg) { sync.busy = false; if (msg) { toast(msg, 6000); } renderHist(); }
+  syncRpc(cfg, 'kueche_snapshot', null, function (e0, s0) {
+    if (e0 || s0 !== 200) { stop('Keine Verbindung – bitte später nochmal.'); return; }
+    syncRpc(cfg, 'kueche_verlauf_get', { p_id: id }, function (e1, s1, t1, data) {
+      if (e1 || s1 !== 200 || !data || typeof data !== 'object') { stop('Dieser Stand konnte nicht geladen werden.'); return; }
+      var oldBase = store.get(LS.syncBase, null), flat = flattenSync(data);
+      applySync(flat); store.set(LS.syncBase, flat);
+      var payload = unflattenSync(flat); payload.v = 1; payload.updatedAt = new Date().toISOString(); payload.device = deviceName();
+      syncRpc(cfg, 'kueche_put', { p_data: payload }, function (e2, s2) {
+        if (e2 || s2 !== 200) {
+          if (oldBase) { store.set(LS.syncBase, oldBase); }   // lokal wiederhergestellt → wird beim nächsten Abgleich hochgeladen
+          stop('Auf diesem Gerät wiederhergestellt – die anderen Geräte folgen, sobald wieder Verbindung besteht.'); scheduleSync(); return;
+        }
+        stop('Stand vom ' + fmtStamp(findHistTs(id)) + ' wiederhergestellt ✓ – die anderen Geräte übernehmen ihn beim nächsten Abgleich.');
+        closeHist();
+      });
+    });
+  });
+}
+function findHistTs(id) { var l = histUi.list || []; for (var i = 0; i < l.length; i++) { if (l[i].id === id) { return l[i].ts; } } return ''; }
+
+/* ---------- Komplett-Sicherung als Datei ---------- */
+function backupData() {
+  return { kind: 'kueche-backup', v: 1, created: new Date().toISOString(), device: deviceName(), data: syncCollect(), archive: getArch().list };
+}
+function downloadText(name, text) {
+  var a = document.createElement('a');
+  if (!('download' in a) || !window.Blob || !window.URL || !URL.createObjectURL) {
+    showCopyModal(name, text, 'Herunterladen geht in diesem Browser nicht. Tippe auf „Alles markieren“ und kopiere den Text.');
+    return;
+  }
+  var blob = new Blob([text], { type: 'application/json' });
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); if (a.parentNode) { a.parentNode.removeChild(a); } }, 1500);
+}
+function downloadBackup() {
+  downloadText('kuechenplan-sicherung-' + todayISO() + '.json', JSON.stringify(backupData(), null, 1));
+  toast('Sicherung gespeichert – am besten an einem sicheren Ort ablegen (z. B. iCloud Drive).', 6000);
+}
+function restoreBackup(raw) {
+  if (!raw.data || typeof raw.data !== 'object') { toast('Die Sicherung ist unvollständig.', 5000); return false; }
+  var flat = flattenSync(raw.data);
+  applySync(flat);           // ersetzt den Stand auf diesem Gerät …
+  scheduleSync();            // … und der Abgleich bringt ihn auf alle Geräte
+  var n = isArray(raw.archive) ? archAdd(raw.archive) : 0;
+  if (n) { scheduleArchSync(); }
+  renderIO();
+  toast('Sicherung vom ' + fmtStamp(raw.created) + ' eingespielt ✓' + (n ? ' · ' + n + ' Listen ins Archiv' : ''), 6000);
+  return true;
+}
+function scheduleArchSync() { var c = getSyncCfg(); if (c) { setTimeout(function () { archiveSync(c, true); }, 500); } }
+
 /* ---------- Import ---------- */
 function importData(text) {
   var raw;
   try { raw = JSON.parse(String(text || '').replace(/^﻿/, '')); }
   catch (e) { toast('Das ist kein gültiges JSON – bitte prüfen.', 5000); return false; }
+  if (raw && raw.kind === 'kueche-backup') { return restoreBackup(raw); }
   if (isArray(raw)) { raw = { recipes: raw }; }
   else if (raw && raw.title && (raw.ingredients || raw.steps)) { raw = { recipes: [raw] }; }
   if (!raw || typeof raw !== 'object') { toast('Unbekanntes Format.'); return false; }
@@ -2966,6 +3415,23 @@ function importData(text) {
     if (custN) { saveShop(sh); }
   }
   if (raw.shopStandard) { stdN = stdAddMany(parseStdSections(raw.shopStandard)); }
+  var archN = 0;
+  if (isArray(raw.shopArchive)) {
+    archN = archAdd(raw.shopArchive.map(function (l) {
+      if (!l) { return null; }
+      var d = String(l.datum || l.date || '').slice(0, 10);
+      var arts = (isArray(l.artikel) ? l.artikel : isArray(l.items) ? l.items : []).map(function (x) {
+        var o = typeof x === 'string' ? parseQtyName(x) : x;
+        if (!o || !o.name) { return null; }
+        var r = { name: String(o.name), group: groupOf(o.group) ? o.group : classifyExtra(o.name), extra: true, gekauft: true };
+        if (o.qty) { r.qty = String(o.qty); }
+        return r;
+      }).filter(Boolean);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !arts.length) { return null; }
+      return { cid: 'imp-' + hash(d + '|' + arts.map(function (x) { return x.name; }).join('|')), datum: d, quelle: l.quelle || l.source || 'import', titel: l.titel || l.title || '', artikel: arts };
+    }));
+    if (archN) { scheduleArchSync(); }
+  }
   var mine = getMyRecipes();
   recs.forEach(function (r) { mine[r.id] = cleanRecipe(r); });
   if (recs.length) { store.set(LS.myRecipes, mine); rebuildRecipes(); }
@@ -2985,13 +3451,14 @@ function importData(text) {
       });
     });
   });
-  if (!recs.length && !wkCount && !custN && !stdN) { toast(isArray(raw.shopCustom) || raw.shopStandard ? 'Alles schon vorhanden – nichts Neues importiert.' : 'Keine Rezepte, Wochen oder Einkaufsartikel im JSON gefunden.', 5000); return false; }
+  if (!recs.length && !wkCount && !custN && !stdN && !archN) { toast(isArray(raw.shopCustom) || raw.shopStandard || isArray(raw.shopArchive) ? 'Alles schon vorhanden – nichts Neues importiert.' : 'Keine Rezepte, Wochen oder Einkaufsartikel im JSON gefunden.', 5000); return false; }
   renderAll();
   var miss = Object.keys(missing).length, parts = [];
   if (recs.length) { parts.push(recs.length + ' Rezept' + (recs.length > 1 ? 'e' : '')); }
   if (wkCount) { parts.push(wkCount + ' Woche' + (wkCount > 1 ? 'n' : '')); }
   if (custN) { parts.push(custN + ' Artikel auf die Einkaufsliste'); }
   if (stdN) { parts.push(stdN + ' Standard-Artikel'); }
+  if (archN) { parts.push(archN + ' Einkaufslisten ins Archiv'); }
   toast(parts.join(', ') + ' importiert ✓' + (miss ? ' – ' + miss + ' Rezept-ID(s) fehlen noch' : ''), 6000);
   return true;
 }
@@ -3003,8 +3470,9 @@ function deleteMyRecipe(id) {
   }
   planUi.delArmed = null;
   var mine = getMyRecipes(), title = mine[id] && mine[id].title;
+  if (mine[id]) { trashPut('recipe', mine[id]); }
   delete mine[id]; store.set(LS.myRecipes, mine); rebuildRecipes(); renderAll(); renderIO();
-  toast('„' + (title || id) + '“ gelöscht');
+  toast('„' + (title || id) + '“ gelöscht – 30 Tage im Papierkorb');
 }
 
 /* ---------- Rezeptauswahl (Tippen auf eine Mahlzeit) ---------- */
@@ -3335,6 +3803,22 @@ function swStatusText() {
   if (!swAllowed) { return 'nur über HTTPS (z. B. GitHub Pages) möglich'; }
   return navigator.serviceWorker.controller ? 'aktiv – die App startet auch ohne WLAN' : 'wird eingerichtet …';
 }
+// Start geglückt: dem Service Worker melden, damit er diese Fassung als „letzte gute“ aufhebt
+function bootOk() {
+  var b = window.__kuecheBoot || {};
+  b.ok = true;
+  if (b.safe) {
+    setTimeout(function () { toast('Sicherer Start: Die neueste Version startete nicht, daher läuft die zuletzt funktionierende. Bitte Claude Bescheid geben.', 9000); }, 800);
+    return;
+  }
+  try { sessionStorage.removeItem('kueche.safeTried'); } catch (e) { /* egal */ }
+  if (!swSupported || !swAllowed || !navigator.serviceWorker) { return; }
+  setTimeout(function () {
+    try {
+      navigator.serviceWorker.ready.then(function (reg) { if (reg.active) { reg.active.postMessage({ type: 'boot-ok' }); } });
+    } catch (e) { /* egal */ }
+  }, 4000);   // erst nach ein paar Sekunden ohne Fehler gilt die Fassung als gut
+}
 function registerSW() {
   if (!swSupported || !swAllowed) { return; }
   try {
@@ -3610,16 +4094,22 @@ function deleteEventFromEditor() {
     return;
   }
   var id = evEdit.id;
+  getEvents().forEach(function (e) { if (e.id === id) { trashPut('event', e); } });
   saveEvents(getEvents().filter(function (e) { return e.id !== id; }));
   closeEventEditor();
   renderEventsEverywhere();
-  toast('Termin gelöscht');
+  toast('Termin gelöscht – 30 Tage im Papierkorb (Einstellungen)');
 }
 
 /* =========================================================
-   Wetter (Open-Meteo, Regensburg) – offline einfach ausgeblendet
+   Wetter (Open-Meteo, Ort aus plan.json oder Einstellungen) – offline einfach ausgeblendet
    ========================================================= */
-var WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=49.01&longitude=12.10&current_weather=true';
+// Ort: Familien-Einstellung, sonst plan.json (content.weather)
+function weatherLoc() {
+  var w = getFamSet().weather || (state.plan && state.plan.content.weather) || null;
+  return w && typeof w.lat === 'number' && typeof w.lon === 'number' ? w : null;
+}
+var weatherFor = '';
 function weatherInfo(code, isDay) {
   if (code === 0) { return isDay ? ['sun', 'Klar', ''] : ['moon', 'Klar', 'cool']; }
   if (code === 1 || code === 2) { return isDay ? ['cloudSun', 'Leicht bewölkt', ''] : ['cloud', 'Leicht bewölkt', 'cool']; }
@@ -3634,9 +4124,11 @@ function weatherInfo(code, isDay) {
   return ['cloud', '', 'cool'];
 }
 function loadWeather() {
-  var xhr = new XMLHttpRequest(), done = false;
+  var xhr = new XMLHttpRequest(), done = false, loc = weatherLoc();
   function fail() { state.weather = null; renderWeather(); }
-  try { xhr.open('GET', WEATHER_URL, true); } catch (e) { fail(); return; }
+  if (!loc) { fail(); return; }
+  weatherFor = loc.lat + ',' + loc.lon;
+  try { xhr.open('GET', 'https://api.open-meteo.com/v1/forecast?latitude=' + loc.lat + '&longitude=' + loc.lon + '&current_weather=true', true); } catch (e) { fail(); return; }
   try { xhr.timeout = 15000; } catch (e2) { /* ältere Browser */ }
   xhr.onreadystatechange = function () {
     if (xhr.readyState !== 4 || done) { return; }
@@ -3659,8 +4151,9 @@ function renderWeather() {
     var info = weatherInfo(w.code, w.day);
     $('#weatherIcon').innerHTML = ico(info[0], info[2]);
     $('#weatherTemp').textContent = w.temp + '°';
-    $('#weatherDesc').textContent = info[1] || 'Regensburg';
-    box.title = 'Regensburg: ' + (info[1] ? info[1] + ', ' : '') + w.temp + ' °C';
+    var place = (weatherLoc() || {}).name || '';
+    $('#weatherDesc').textContent = info[1] || place;
+    box.title = (place ? place + ': ' : '') + (info[1] ? info[1] + ', ' : '') + w.temp + ' °C';
     box.hidden = false;
   }
   if (ambientOn) { renderAmbient(); }
@@ -3671,13 +4164,25 @@ function renderWeather() {
    ---------------------------------------------------------
    • URL & Key werden nur im localStorage dieses Geräts gespeichert.
    • Abgeglichen werden: Kalender-Termine, Einkaufsliste, lokale Plan-Änderungen.
-   • Tabelle kueche_sync, Zeile id=familie, Spalte data (JSON).
+   • Zugriff nur über Datenbank-Funktionen (rpc/kueche_get, rpc/kueche_put …)
+     mit dem geheimen Familien-Schlüssel; bis zum Umzug gilt die alte ID „familie“.
    • Dreiwege-Abgleich (Basis = letzter gemeinsamer Stand): Änderungen
      verschiedener Geräte an verschiedenen Einträgen gehen nicht verloren.
    • Ohne Netz bleibt alles lokal gespeichert und wird später nachgeholt.
    ========================================================= */
-var SYNC_TABLE_PATH = '/rest/v1/kueche_sync';
-var sync = { busy: false, again: false, timer: null, status: 'off', msg: '', lastOk: 0, offArmed: false, offTimer: null };
+var LEGACY_FAM = 'familie', FAM_RX = /^[A-Za-z0-9_-]{24,64}$/;
+var sync = { busy: false, again: false, timer: null, status: 'off', msg: '', lastOk: +(store.get(LS.syncLast, 0) || 0), offArmed: false, offTimer: null };
+function famOf(cfg) { return cfg && cfg.fam && FAM_RX.test(cfg.fam) ? cfg.fam : LEGACY_FAM; }
+function syncRpc(cfg, fn, args, cb) {
+  args = args || {};
+  if (!hasOwn(args, 'p_fam') && fn !== 'kueche_claim') { args.p_fam = famOf(cfg); }
+  syncRequest(cfg, 'POST', '/rest/v1/rpc/' + fn, JSON.stringify(args), function (err, status, text) {
+    var val = null;
+    if (!err && status === 200) { try { val = JSON.parse(text); } catch (e) { cb('Antwort unlesbar', 500, text, null); return; } }
+    cb(err, status, text, val);
+  });
+}
+function syncErrCode(text) { try { return JSON.parse(text).message || ''; } catch (e) { return ''; } }
 
 function getSyncCfg() {
   var c = store.get(LS.sync, null);
@@ -3709,7 +4214,7 @@ function deviceName() {
 
 /* ---------- Zustand ↔ flache Einträge (Basis für den Abgleich) ---------- */
 function syncCollect() {
-  return { events: store.get(LS.events, []), shop: store.get(LS.shop, null), overrides: store.get(LS.overrides, null), plans: getPlans(), myRecipes: getMyRecipes(), shopStd: getStdState() };
+  return { events: store.get(LS.events, []), shop: store.get(LS.shop, null), overrides: store.get(LS.overrides, null), plans: getPlans(), myRecipes: getMyRecipes(), shopStd: getStdState(), favs: getFavs(), cooked: store.get(LS.cooked, {}) || {}, trash: getTrash(), famSet: getFamSet() };
 }
 function flattenSync(d) {
   var f = {};
@@ -3746,14 +4251,21 @@ function flattenSync(d) {
   var mr = (d.myRecipes && typeof d.myRecipes === 'object') ? d.myRecipes : {};
   Object.keys(mr).forEach(function (id) { if (mr[id]) { f['rc:' + id] = JSON.stringify(mr[id]); } });
   var sd = (d.shopStd && typeof d.shopStd === 'object') ? d.shopStd : {};
-  ['add', 'del'].forEach(function (m) {
+  ['add', 'del', 'cat'].forEach(function (m) {
     var mm = (sd[m] && typeof sd[m] === 'object') ? sd[m] : {};
     Object.keys(mm).forEach(function (k) { if (mm[k]) { f['sd:' + m + ':' + k] = JSON.stringify(mm[k]); } });
   });
+  (isArray(d.favs) ? d.favs : []).forEach(function (id) { if (id) { f['fv:' + id] = 'true'; } });
+  var ck = (d.cooked && typeof d.cooked === 'object') ? d.cooked : {};
+  Object.keys(ck).forEach(function (id) { if (isArray(ck[id]) && ck[id].length) { f['ck:' + id] = JSON.stringify(ck[id]); } });
+  var tr = (d.trash && typeof d.trash === 'object') ? d.trash : {};
+  Object.keys(tr).forEach(function (k) { if (tr[k]) { f['tr:' + k] = JSON.stringify(tr[k]); } });
+  var fs = (d.famSet && typeof d.famSet === 'object') ? d.famSet : {};
+  Object.keys(fs).forEach(function (k) { if (fs[k] != null) { f['st:' + k] = JSON.stringify(fs[k]); } });
   return f;
 }
 function unflattenSync(f) {
-  var d = { events: [], overrides: { sig: null, days: {} }, shop: null, plans: {}, myRecipes: {}, shopStd: { add: {}, del: {} } }, shop = { checked: {}, hidden: {}, edits: {}, custom: [] }, hasShop = false;
+  var d = { events: [], overrides: { sig: null, days: {} }, shop: null, plans: {}, myRecipes: {}, shopStd: { add: {}, del: {}, cat: {} }, favs: [], cooked: {}, trash: {}, famSet: {} }, shop = { checked: {}, hidden: {}, edits: {}, custom: [] }, hasShop = false;
   Object.keys(f).sort().forEach(function (k) {
     var v, m;
     try { v = JSON.parse(f[k]); } catch (e) { return; }
@@ -3767,7 +4279,11 @@ function unflattenSync(f) {
     else if (k.indexOf('rc:') === 0) { d.myRecipes[k.slice(3)] = v; }
     else if ((m = k.match(/^sh:(checked|hidden|edits):(.*)$/))) { shop[m[1]][m[2]] = v; hasShop = true; }
     else if (k.indexOf('sh:custom:') === 0) { shop.custom.push(v); hasShop = true; }
-    else if ((m = k.match(/^sd:(add|del):(.*)$/))) { d.shopStd[m[1]][m[2]] = v; }
+    else if ((m = k.match(/^sd:(add|del|cat):(.*)$/))) { d.shopStd[m[1]][m[2]] = v; }
+    else if (k.indexOf('fv:') === 0) { d.favs.push(k.slice(3)); }
+    else if (k.indexOf('ck:') === 0) { d.cooked[k.slice(3)] = v; }
+    else if (k.indexOf('tr:') === 0) { d.trash[k.slice(3)] = v; }
+    else if (k.indexOf('st:') === 0) { d.famSet[k.slice(3)] = v; }
   });
   d.events.sort(evCompare);
   if (hasShop) { d.shop = shop; }
@@ -3802,7 +4318,13 @@ function applySync(flat) {
     store.set(LS.plans, d.plans);
     store.set(LS.myRecipes, d.myRecipes);
     store.set(LS.shopStd, d.shopStd);
+    store.set(LS.favs, d.favs);
+    store.set(LS.cooked, d.cooked);
+    store.set(LS.trash, d.trash);
+    store.set(LS.famSet, d.famSet);
   } finally { syncApplying = false; }
+  var wl = weatherLoc();
+  if (wl && wl.lat + ',' + wl.lon !== weatherFor) { loadWeather(); }
   rebuildRecipes();
   if (state.plan) { migrateOverrides(state.plan); }
   renderAll();
@@ -3819,7 +4341,7 @@ function syncRequest(cfg, method, path, body, cb) {
     if (/^eyJ/.test(cfg.key)) { xhr.setRequestHeader('Authorization', 'Bearer ' + cfg.key); }
     if (body != null) {
       xhr.setRequestHeader('Content-Type', 'application/json');
-      xhr.setRequestHeader('Prefer', 'return=minimal');
+      if (path.indexOf('/rpc/') < 0) { xhr.setRequestHeader('Prefer', 'return=minimal'); }
     }
     xhr.timeout = 15000;
   } catch (e) { finish('Ungültige Supabase-Adresse', 0, ''); return; }
@@ -3829,10 +4351,10 @@ function syncRequest(cfg, method, path, body, cb) {
 }
 function syncErrorText(err, status, text) {
   if (!status) { return ''; }
-  if (status === 401 || status === 403) { return 'Zugriff verweigert (' + status + ') – API Key bzw. Tabellen-Rechte prüfen.'; }
-  if (status === 404) { return 'Tabelle „kueche_sync“ nicht gefunden (404).'; }
-  var msg = '';
-  try { msg = JSON.parse(text).message || ''; } catch (e) { /* egal */ }
+  if (status === 401 || status === 403) { return 'Zugriff verweigert (' + status + ') – API Key prüfen.'; }
+  var msg = syncErrCode(text);
+  if (status === 404) { return 'Die Datenbank-Funktionen fehlen (404) – bitte Claude Bescheid geben.'; }
+  if (msg === 'ungueltiger_schluessel') { return 'Der Familien-Schlüssel ist ungültig.'; }
   return 'Fehler ' + status + (msg ? ': ' + msg : '');
 }
 
@@ -3849,24 +4371,25 @@ function syncNow() {
 
   function fail(err, status, text) {
     sync.busy = false;
-    if (!status) { setSyncStatus('offline'); } else { setSyncStatus('error', syncErrorText(err, status, text)); }
+    if (!status) { setSyncStatus('offline'); }
+    else if (syncErrCode(text) === 'familie_umgezogen') { setSyncStatus('needkey'); }
+    else { setSyncStatus('error', syncErrorText(err, status, text)); }
     if (sync.again) { sync.again = false; }   // lokale Änderungen bleiben gespeichert und gehen beim nächsten Abgleich mit
   }
   function done(base) {
     store.set(LS.syncBase, base);
-    sync.busy = false; sync.lastOk = Date.now();
+    sync.busy = false; sync.lastOk = Date.now(); store.set(LS.syncLast, sync.lastOk);
     var first = sync.status !== 'ok';
     setSyncStatus('ok');
     if (first && sync.toastOnConnect) { sync.toastOnConnect = false; toast('Geräte-Sync verbunden ✓'); }
     if (sync.again) { sync.again = false; setTimeout(syncNow, 300); }
+    archiveSync(cfg);
   }
 
-  syncRequest(cfg, 'GET', SYNC_TABLE_PATH + '?id=eq.familie&select=data', null, function (err, status, text) {
+  syncRpc(cfg, 'kueche_get', null, function (err, status, text, res) {
     if (err || status !== 200) { fail(err, status, text); return; }
-    var rows;
-    try { rows = JSON.parse(text); } catch (e) { fail('Antwort unlesbar', 500, ''); return; }
-    var rowMissing = !isArray(rows) || !rows.length;
-    var remote = rowMissing ? null : rows[0].data;
+    var rowMissing = !res || !res.data || typeof res.data !== 'object';
+    var remote = rowMissing ? null : res.data;
     var storedBase = store.get(LS.syncBase, null);
     var ours = flattenSync(syncCollect()), theirs = flattenSync(remote);
     var merged = mergeSync(storedBase || {}, ours, theirs, !!storedBase);
@@ -3876,11 +4399,8 @@ function syncNow() {
 
     var payload = unflattenSync(merged);
     payload.v = 1; payload.updatedAt = new Date().toISOString(); payload.device = deviceName();
-    var req = rowMissing
-      ? ['POST', SYNC_TABLE_PATH, JSON.stringify({ id: 'familie', data: payload })]
-      : ['PATCH', SYNC_TABLE_PATH + '?id=eq.familie', JSON.stringify({ data: payload })];
-    syncRequest(cfg, req[0], req[1], req[2], function (err2, status2, text2) {
-      if (err2 || status2 < 200 || status2 >= 300) { fail(err2, status2, text2); return; }
+    syncRpc(cfg, 'kueche_put', { p_data: payload }, function (err2, status2, text2) {
+      if (err2 || status2 !== 200) { fail(err2, status2, text2); return; }
       done(merged);
     });
   });
@@ -3892,7 +4412,7 @@ function setSyncStatus(st, msg) {
   var dot = $('#syncDot');
   if (dot) {
     var s = st === 'busy' ? sync.status : st;
-    dot.className = 'status-dot' + (s === 'ok' ? ' ok' : (s === 'offline' || s === 'error') ? ' off' : '');
+    dot.className = 'status-dot' + (s === 'ok' ? ' ok' : (s === 'offline' || s === 'error' || s === 'needkey') ? ' off' : '');
     dot.hidden = s === 'off';
   }
   var b = $('#syncBtn');
@@ -3903,8 +4423,11 @@ function syncStatusText(busy) {
   if (busy) { return 'Gleiche ab …'; }
   if (sync.status === 'off') { return 'Nicht eingerichtet – die App speichert alles nur auf diesem Gerät.'; }
   if (sync.status === 'ok') { return 'Verbunden ✓ · zuletzt abgeglichen um ' + fmtTime(sync.lastOk) + ':' + pad(new Date(sync.lastOk).getSeconds()) + ' Uhr'; }
-  if (sync.status === 'offline') { return 'Keine Verbindung – Änderungen bleiben auf diesem Gerät gespeichert und werden automatisch nachgeholt.'; }
-  if (sync.status === 'error') { return sync.msg || 'Fehler beim Abgleich.'; }
+  if (sync.status === 'needkey') { return 'Eure Familie nutzt jetzt einen geheimen Familien-Schlüssel. Öffne den Einrichtungs-Link von einem eingerichteten Gerät oder füge ihn unten ein – die Daten auf diesem Gerät bleiben erhalten.'; }
+  var stale = sync.lastOk && Date.now() - sync.lastOk > 2 * 864e5
+    ? ' Seit ' + Math.floor((Date.now() - sync.lastOk) / 864e5) + ' Tagen kein Abgleich. Kostenlose Supabase-Projekte werden nach einer Woche ohne Zugriffe pausiert – dann im Supabase-Dashboard „Resume project“ wählen.' : '';
+  if (sync.status === 'offline') { return 'Keine Verbindung – Änderungen bleiben auf diesem Gerät gespeichert und werden automatisch nachgeholt.' + stale; }
+  if (sync.status === 'error') { return (sync.msg || 'Fehler beim Abgleich.') + stale; }
   return 'Verbinde …';
 }
 function renderSyncStatus(busy) {
@@ -3912,6 +4435,170 @@ function renderSyncStatus(busy) {
   if (!el) { return; }
   el.className = 'sync-status s-' + (busy ? 'busy' : sync.status);
   el.textContent = syncStatusText(busy);
+  renderFamBox();
+}
+
+/* ---------- Familien-Einstellungen: Wetter-Ort, eigene Gedanken ---------- */
+var wxFound = [];
+function setFamSet(k, v) { var f = getFamSet(); if (v == null) { delete f[k]; } else { f[k] = v; } store.set(LS.famSet, f); }
+function renderFamSettings() {
+  var f = getFamSet(), loc = weatherLoc();
+  $('#wxNote').innerHTML = (loc ? 'Aktuell: <b>' + esc(loc.name || (loc.lat + ', ' + loc.lon)) + '</b>' : 'Kein Ort eingestellt – das Wetter bleibt ausgeblendet.') +
+    (f.weather ? ' · <button class="link-btn" data-action="wx-reset">Standard aus plan.json</button>' : '');
+  $('#wxResults').innerHTML = '';
+  var qi = $('#qInput'); if (document.activeElement !== qi) { qi.value = (f.quotes || []).join('\n'); }
+}
+function wxSearch() {
+  var q = $('#wxInput').value.replace(/^\s+|\s+$/g, '');
+  if (q.length < 2) { toast('Bitte einen Ort eingeben.'); return; }
+  $('#wxResults').innerHTML = '<p class="muted">Suche …</p>';
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', 'https://geocoding-api.open-meteo.com/v1/search?count=6&language=de&format=json&name=' + encodeURIComponent(q), true);
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState !== 4) { return; }
+    var r = [];
+    try { r = (JSON.parse(xhr.responseText).results || []); } catch (e) { r = []; }
+    wxFound = r.filter(function (x) { return typeof x.latitude === 'number'; });
+    $('#wxResults').innerHTML = xhr.status !== 200 ? '<p class="muted">Keine Verbindung.</p>' : wxFound.length
+      ? wxFound.map(function (x, i) { return '<button class="chip" data-action="wx-pick" data-i="' + i + '">' + bi('', esc(x.name + (x.admin1 ? ', ' + x.admin1 : '') + (x.country_code ? ' (' + x.country_code + ')' : ''))) + '</button>'; }).join('')
+      : '<p class="muted">Nichts gefunden.</p>';
+  };
+  xhr.send();
+}
+function wxPick(i) {
+  var x = wxFound[i]; if (!x) { return; }
+  setFamSet('weather', { name: x.name, lat: Math.round(x.latitude * 100) / 100, lon: Math.round(x.longitude * 100) / 100 });
+  $('#wxInput').value = '';
+  renderFamSettings(); loadWeather();
+  toast('Wetter für ' + x.name + ' ✓');
+}
+function saveQuotes() {
+  var lines = $('#qInput').value.split(/\n+/).map(function (l) { return l.replace(/^\s+|\s+$/g, ''); }).filter(Boolean).slice(0, 100);
+  setFamSet('quotes', lines.length ? lines : null);
+  state.quoteOffset = 0; renderToday();
+  toast(lines.length ? lines.length + ' eigene Gedanken gespeichert ✓' : 'Eigene Gedanken entfernt');
+}
+
+/* ---------- Familien-Schlüssel & Einrichtungs-Link ---------- */
+function newFamKey() {
+  var abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789', out = '', i, arr = null;
+  try { arr = new Uint8Array(32); (window.crypto || window.msCrypto).getRandomValues(arr); } catch (e) { arr = null; }
+  for (i = 0; i < 32; i++) { out += abc.charAt((arr ? arr[i] : Math.floor(Math.random() * 256)) % abc.length); }
+  return out;
+}
+function b64urlEncode(str) { return window.btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function b64urlDecode(str) { str = String(str).replace(/-/g, '+').replace(/_/g, '/'); while (str.length % 4) { str += '='; } return window.atob(str); }
+function setupLink() {
+  var c = getSyncCfg();
+  if (!c || !c.fam) { return ''; }
+  return location.href.split('#')[0].split('?')[0] + '#setup=' + b64urlEncode(JSON.stringify({ u: c.url, k: c.key, f: c.fam }));
+}
+function parseSetup(text) {
+  var t = String(text || '').replace(/^\s+|\s+$/g, ''), m = t.match(/#setup=([A-Za-z0-9_-]+)/), o = null;
+  if (m) {
+    try { o = JSON.parse(b64urlDecode(m[1])); } catch (e) { return null; }
+    var url = normSyncUrl(o.u), key = String(o.k || '').replace(/\s+/g, '');
+    if (!url || !key || keyIsSecret(key) || !FAM_RX.test(o.f || '')) { return null; }
+    return { url: url, key: key, fam: o.f };
+  }
+  if (FAM_RX.test(t)) { return { fam: t }; }
+  return null;
+}
+function applySetup(o, quiet) {
+  var old = getSyncCfg() || store.get(LS.sync, null) || {};
+  var cfg = { url: o.url || old.url, key: o.key || old.key, fam: o.fam };
+  if (!cfg.url || !cfg.key) { toast('Bitte den kompletten Einrichtungs-Link verwenden – auf diesem Gerät fehlen noch Supabase-Adresse und Schlüssel.', 6000); return false; }
+  // gleiches Projekt und vorher die alte Familien-ID: der gemeinsame Stand bleibt die Basis
+  if (old.url !== cfg.url || (old.fam && old.fam !== cfg.fam)) { store.remove(LS.syncBase); }
+  store.set(LS.sync, cfg);
+  sync.status = 'connecting'; sync.toastOnConnect = !quiet;
+  if (!quiet) { toast('Familien-Schlüssel übernommen – gleiche ab …'); }
+  syncNow();
+  return true;
+}
+function handleSetupHash() {
+  if (!/^#setup=/.test(location.hash || '')) { return; }
+  var o = parseSetup(location.hash);
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; }
+  if (!o) { toast('Der Einrichtungs-Link ist ungültig oder unvollständig.', 6000); return; }
+  applySetup(o, true);
+  toast('Dieses Gerät ist jetzt mit eurer Familie verbunden ✓', 5000);
+}
+function createFamKey() {
+  var cfg = getSyncCfg();
+  if (!cfg) { return; }
+  if (!sync.famArmed) {
+    sync.famArmed = true; renderFamBox();
+    clearTimeout(sync.famTimer); sync.famTimer = setTimeout(function () { sync.famArmed = false; renderFamBox(); }, 5000);
+    return;
+  }
+  sync.famArmed = false; clearTimeout(sync.famTimer);
+  var key = newFamKey();
+  toast('Lege Familien-Schlüssel an …');
+  syncRpc(cfg, 'kueche_claim', { p_new: key }, function (err, status, text, val) {
+    if (err || status !== 200 || val !== true) {
+      if (syncErrCode(text) === 'familie_umgezogen') { setSyncStatus('needkey'); toast('Ein anderes Gerät hat schon einen Familien-Schlüssel angelegt – bitte dessen Einrichtungs-Link öffnen.', 7000); }
+      else { toast(status ? syncErrorText(err, status, text) : 'Keine Verbindung – bitte später nochmal.', 6000); }
+      renderFamBox(); return;
+    }
+    cfg.fam = key; store.set(LS.sync, cfg);
+    toast('Familien-Schlüssel angelegt ✓ Jetzt den Einrichtungs-Link an die anderen Geräte schicken.', 7000);
+    renderFamBox(); syncNow();
+  });
+}
+function shareSetup() {
+  var link = setupLink();
+  if (!link) { return; }
+  if (navigator.share) {
+    try { navigator.share({ title: 'Küchenplan einrichten', text: 'Einrichtungs-Link für unseren Küchenplan (nur in der Familie teilen):', url: link }); return; } catch (e) { /* weiter mit Kopieren */ }
+  }
+  copyText(link, 'Einrichtungs-Link kopiert ✓', 'Einrichtungs-Link');
+}
+function showSetupQr() {
+  var link = setupLink(), box = $('#famQr');
+  if (!link || !box) { return; }
+  function draw() {
+    try {
+      var qr = window.qrcode(0, 'M'); qr.addData(link); qr.make();
+      box.innerHTML = qr.createSvgTag(4, 8) + '<p class="muted">Mit der Kamera des anderen Geräts scannen.</p>';
+    } catch (e) { box.innerHTML = '<p class="muted">QR-Code ging nicht – bitte den Link teilen.</p>'; }
+  }
+  if (window.qrcode) { draw(); return; }
+  box.innerHTML = '<p class="muted">QR-Code wird geladen …</p>';
+  var sc = document.createElement('script');
+  sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+  sc.onload = draw;
+  sc.onerror = function () { box.innerHTML = '<p class="muted">QR-Code braucht Internet – bitte den Link teilen.</p>'; };
+  document.head.appendChild(sc);
+}
+function applyFamInput() {
+  var o = parseSetup($('#famInput') ? $('#famInput').value : '');
+  if (!o) { toast('Bitte den Einrichtungs-Link oder den Familien-Schlüssel einfügen.', 5000); return; }
+  applySetup(o);
+}
+function renderFamBox() {
+  var el = $('#famBox');
+  if (!el) { return; }
+  var cfg = getSyncCfg();
+  if (!cfg) { el.innerHTML = ''; el.hidden = true; return; }
+  el.hidden = false;
+  var keep = $('#famInput') ? $('#famInput').value : '', qr = $('#famQr') ? $('#famQr').innerHTML : '';
+  var html;
+  if (sync.status === 'needkey') {
+    html = '<b>Familien-Schlüssel eintragen</b><p class="muted">Einrichtungs-Link (oder nur den Schlüssel) von einem eingerichteten Gerät hier einfügen.</p>' +
+      '<div class="fam-row"><input id="famInput" type="text" class="mono" placeholder="https://…#setup=… oder Schlüssel" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">' +
+      '<button class="btn primary" data-action="fam-apply">' + bi('check', 'Übernehmen') + '</button></div>';
+  } else if (cfg.fam) {
+    html = '<b>' + ico('check') + ' Familien-Schlüssel aktiv</b><p class="muted">Nur Geräte mit diesem Schlüssel sehen eure Daten. Neues Gerät verbinden: Link schicken oder QR-Code scannen. Der Link enthält alle Zugangsdaten – nur in der Familie teilen.</p>' +
+      '<div class="btn-row"><button class="btn soft" data-action="fam-share">' + bi('share', 'Einrichtungs-Link teilen') + '</button>' +
+      '<button class="btn soft" data-action="fam-qr">' + bi('expand', 'QR-Code zeigen') + '</button></div><div class="fam-qr" id="famQr"></div>';
+  } else {
+    html = '<b>Familien-Schlüssel</b><p class="muted">Noch nicht eingerichtet. Mit einem geheimen Schlüssel kann nur eure Familie auf die Daten zugreifen. Danach öffnet jedes andere Gerät einmal den Einrichtungs-Link.</p>' +
+      '<div class="btn-row"><button class="btn ' + (sync.famArmed ? 'primary confirm' : 'soft') + '" data-action="fam-create">' + bi('star', sync.famArmed ? 'Jetzt anlegen – sicher?' : 'Familien-Schlüssel anlegen') + '</button></div>';
+  }
+  el.innerHTML = html;
+  if (keep && $('#famInput')) { $('#famInput').value = keep; }
+  if (qr && $('#famQr')) { $('#famQr').innerHTML = qr; }
 }
 function openSyncSettings() {
   var c = store.get(LS.sync, null) || {};
@@ -3923,6 +4610,7 @@ function openSyncSettings() {
   renderSyncStatus(sync.busy);
   renderAmbientSettings();
   updateWakeUI();
+  renderFamSettings();
   $('#syncModal').hidden = false;
 }
 function closeSyncSettings() {
@@ -3937,8 +4625,8 @@ function saveSyncSettings() {
   if (!key) { toast('Bitte den API Key eingeben.'); return; }
   if (keyIsSecret(key)) { toast('Das ist ein geheimer Key! Bitte nur den öffentlichen anon- bzw. publishable-Key verwenden.', 7000); return; }
   var old = getSyncCfg();
-  if (!old || old.url !== url || old.key !== key) { store.remove(LS.syncBase); }  // neues Projekt: Familien-Stand gewinnt beim ersten Abgleich
-  store.set(LS.sync, { url: url, key: key });
+  if (!old || old.url !== url) { store.remove(LS.syncBase); }  // neues Projekt: Familien-Stand gewinnt beim ersten Abgleich
+  store.set(LS.sync, { url: url, key: key, fam: old && old.url === url ? old.fam : undefined });
   $('#syUrl').value = url;
   $('#syOffWrap').style.display = '';
   sync.status = 'connecting'; sync.toastOnConnect = true;
@@ -4025,7 +4713,7 @@ function renderAmbient() {
     '<div class="amb-date">' + fmtDayLong(now) + '</div>';
   if (w) {
     var info = weatherInfo(w.code, w.day);
-    html += '<div class="amb-weather">' + ico(info[0]) + w.temp + ' °C' + (info[1] ? ' · ' + info[1] : '') + ' · Regensburg</div>';
+    html += '<div class="amb-weather">' + ico(info[0]) + w.temp + ' °C' + (info[1] ? ' · ' + info[1] : '') + (weatherLoc() && weatherLoc().name ? ' · ' + esc(weatherLoc().name) : '') + '</div>';
   }
   var xm = xmasInfo();
   if (xm.on) { html += '<div class="amb-advent">' + wreathSVG(xm.lit) + '<div><b>' + esc(xm.label) + '</b><small>' + esc(xm.sub) + '</small></div></div>'; }
@@ -4106,12 +4794,11 @@ function snowHTML(n, big) {
   return h;
 }
 /* Hintergrundbilder für den Ruhemodus (Monate: 0 = Januar … 11 = Dezember) */
-var AMBIENT_PHOTOS = [
-  { src: 'img/ruhemodus-winter.jpg', months: [10, 11, 0, 1], pos: '50% 60%' }
-];
+// Bilder für den Ruhemodus stehen in plan.json (content.ambientPhotos, Monate 1–12)
+function ambientPhotoList() { return (state.plan && state.plan.content.ambientPhotos) || []; }
 function ambientPhoto() {
-  var m = new Date().getMonth();
-  for (var i = 0; i < AMBIENT_PHOTOS.length; i++) { if (AMBIENT_PHOTOS[i].months.indexOf(m) >= 0) { return AMBIENT_PHOTOS[i]; } }
+  var m = new Date().getMonth() + 1, list = ambientPhotoList();
+  for (var i = 0; i < list.length; i++) { if (isArray(list[i].months) && list[i].months.indexOf(m) >= 0 && list[i].src) { return list[i]; } }
   return null;
 }
 var ambPhotoSrc = null;
@@ -4263,6 +4950,19 @@ var actions = {
   'std-restore': function () { stdRestore(); },
   'std-remember': function (el) { stdRemember(el.getAttribute('data-key')); },
   'io-open': function () { openIO(); },
+  'rec-new': function () { openRecEditor(null); },
+  'rec-edit': function (el) { openRecEditor(el.getAttribute('data-id')); },
+  'rec-close': function () { closeRecEditor(); },
+  'rec-save': function () { saveRecEditor(); },
+  'rec-del': function () { deleteRecEditor(); },
+  'hist-open': function (el) { openHist(el.getAttribute('data-m')); },
+  'hist-close': function () { closeHist(); },
+  'hist-mode': function (el) { histUi.mode = el.getAttribute('data-m'); if (histUi.mode === 'hist' && !histUi.list) { loadHist(); } else { renderHist(); } },
+  'hist-restore': function (el) { restoreSnapshot(+el.getAttribute('data-id')); },
+  'trash-restore': function (el) { trashRestore(el.getAttribute('data-k')); },
+  'backup-download': function () { downloadBackup(); },
+  'arch-add': function (el) { archAddToList(el.getAttribute('data-k')); },
+  'arch-repeat': function () { archRepeat(); },
   'io-close': function () { closeIO(); },
   'modal-close': function () { closeModal(); },
   'modal-select': function () { modalSelect(); },
@@ -4293,6 +4993,14 @@ var actions = {
   'amb-auto': function (el) { setAmbientAuto(+el.getAttribute('data-min')); },
   'sync-open': function () { openSyncSettings(); },
   'sync-close': function () { closeSyncSettings(); },
+  'fam-create': function () { createFamKey(); },
+  'wx-search': function () { wxSearch(); },
+  'wx-pick': function (el) { wxPick(+el.getAttribute('data-i')); },
+  'wx-reset': function () { setFamSet('weather', null); renderFamSettings(); loadWeather(); toast('Wetter-Ort aus plan.json'); },
+  'q-save': function () { saveQuotes(); },
+  'fam-share': function () { shareSetup(); },
+  'fam-qr': function () { showSetupQr(); },
+  'fam-apply': function () { applyFamInput(); },
   'sync-save': function () { saveSyncSettings(); },
   'sync-now': function () { if (!getSyncCfg()) { toast('Bitte zuerst URL und API Key speichern.'); return; } syncNow(); },
   'sync-off': function () { removeSync(); }
@@ -4337,11 +5045,15 @@ function bindEvents() {
     if (isEnter && t && (t.id === 'evTitle' || t.id === 'evDate' || t.id === 'evTime' || t.id === 'evEnd')) { e.preventDefault(); saveEventFromEditor(); return; }
     if (isEnter && t && (t.id === 'seQty' || t.id === 'seName')) { e.preventDefault(); saveShopEdit(); return; }
     if (isEnter && t && (t.id === 'syUrl' || t.id === 'syKey')) { e.preventDefault(); saveSyncSettings(); return; }
+    if (isEnter && t && t.id === 'famInput') { e.preventDefault(); applyFamInput(); return; }
+    if (isEnter && t && t.id === 'wxInput') { e.preventDefault(); wxSearch(); return; }
     if (isEsc) {
       if (!$('#pickModal').hidden) { closePicker(); }
       else if (!$('#schedModal').hidden) { closeSched(); }
       else if (!$('#syncModal').hidden) { closeSyncSettings(); }
       else if (!$('#ioModal').hidden) { closeIO(); }
+      else if (!$('#histModal').hidden) { closeHist(); }
+      else if (!$('#recModal').hidden) { closeRecEditor(); }
       else if (!$('#shopModal').hidden) { closeShopEdit(); }
       else if (!$('#evModal').hidden) { closeEventEditor(); }
       else if (!$('#modal').hidden) { closeModal(); }
@@ -4425,9 +5137,11 @@ function init() {
   // Geräte-Sync: Status zeigen, alle 30 Sekunden im Hintergrund abgleichen (erster Abgleich nach dem Laden des Plans)
   disarmSyncOff();
   setSyncStatus(getSyncCfg() ? 'connecting' : 'off');
+  handleSetupHash();
+  window.addEventListener('hashchange', handleSetupHash, false);
   setInterval(function () { if (document.visibilityState !== 'hidden') { syncNow(); } }, 30000);
 }
-init();
+try { init(); bootOk(); } catch (e) { if (window.console) { console.error(e); } if (window.__kuecheBootFail) { window.__kuecheBootFail(); } }
 })();
 </script>
 </body>

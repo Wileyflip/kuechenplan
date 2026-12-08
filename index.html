@@ -444,6 +444,27 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
 .re-row > .field + .field{margin-left:10px}
 .re-row input{width:100%}
 .book-new{-webkit-flex:none;flex:none}
+.book-view{margin-right:10px;-webkit-flex:none;flex:none}
+.book-view button{min-height:48px;padding:0 14px}
+.recipe-grid.as-list{display:block;margin:0}
+.rl-group + .rl-group{margin-top:18px}
+.rl-head{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B65A3C;margin:6px 4px 8px}
+.rl-head.abend{color:#3A6447}.rl-head.other{color:#8A8077}
+.rl-head span{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#F2EDE6;color:#6F665E;font-size:.75rem;letter-spacing:0}
+.rl-list{background:#fff;border-radius:18px;box-shadow:0 1px 2px rgba(70,50,30,.05),0 6px 22px rgba(70,50,30,.07);overflow:hidden}
+.rl-row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:10px 12px 10px 14px;cursor:pointer;border-left:5px solid #D97757}
+.rl-row.abend{border-left-color:#4A7C59}.rl-row.other{border-left-color:#C9A66B}
+.rl-row + .rl-row{border-top:1px solid #F2EDE6}
+.rl-row:active{background:#FAF6F1}
+.rl-row .rc-dish{-webkit-flex:none;flex:none;margin-right:12px}
+.rl-main{-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0}
+.rl-main b{display:block;font-size:1.05rem;line-height:1.3}
+.rl-main small{display:block;color:#8A8077;font-size:.82rem;font-weight:600;margin-top:2px}
+.rl-main .where{color:#3E6A4C}
+.rl-main .badge{vertical-align:1px}
+.rl-row .rc-plan,.rl-row .fav{-webkit-flex:none;flex:none;margin-left:6px}
+.rl-row.abend .rc-dish{background:#E8F0EA;color:#3A6447}
+.rl-row.other .rc-dish{background:#F4ECDD;color:#8A6A2F}
 .hs-tabs{margin:2px 0 10px}
 .hs-tabs button{-webkit-flex:1 1 0%;flex:1 1 0%;min-height:46px}
 .hs-intro{font-size:.9rem;margin-bottom:10px}
@@ -831,6 +852,20 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
 @media (max-width:620px){.quote-card.xmas{display:block}.q-wreath{width:150px;margin:0 auto 6px}}
 @media (prefers-reduced-motion:reduce){.snow{display:none!important}}
 
+/* ---------- Anfassen fühlt sich an: leichtes Eindrücken, Glühen beim Halten ---------- */
+.meal-hero,.wd-meal,.rc,.rl-row,.std-tile,.sd-day,.shop-item,.chip,.tab,.tool,.btn,.dp-arrow,.dp-today{-webkit-transition:-webkit-transform .14s ease,box-shadow .2s ease,background-color .15s ease;transition:transform .14s ease,box-shadow .2s ease,background-color .15s ease;-webkit-tap-highlight-color:transparent}
+.meal-hero:active,.rc:active,.wd-meal:active{-webkit-transform:scale(.985);transform:scale(.985)}
+.std-tile:active,.sd-day:active,.chip:active,.btn:active,.tab:active,.tool:active,.dp-arrow:active,.dp-today:active{-webkit-transform:scale(.96);transform:scale(.96)}
+.rl-row:active,.shop-item:active{-webkit-transform:scale(.99);transform:scale(.99)}
+[data-long]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.holding{-webkit-animation:holdGlow .55s ease-out forwards;animation:holdGlow .55s ease-out forwards}
+@-webkit-keyframes holdGlow{from{box-shadow:0 0 0 0 rgba(74,124,89,0)}to{box-shadow:0 0 0 5px rgba(74,124,89,.35),0 10px 30px rgba(74,124,89,.25)}}
+@keyframes holdGlow{from{box-shadow:0 0 0 0 rgba(74,124,89,0);-webkit-transform:scale(1);transform:scale(1)}to{box-shadow:0 0 0 5px rgba(74,124,89,.35),0 10px 30px rgba(74,124,89,.25);-webkit-transform:scale(.97);transform:scale(.97)}}
+.long-pop{-webkit-animation:longPop .42s cubic-bezier(.3,1.6,.5,1);animation:longPop .42s cubic-bezier(.3,1.6,.5,1)}
+@-webkit-keyframes longPop{0%{-webkit-transform:scale(.97)}50%{-webkit-transform:scale(1.03)}100%{-webkit-transform:scale(1)}}
+@keyframes longPop{0%{transform:scale(.97);box-shadow:0 0 0 6px rgba(74,124,89,.4)}50%{transform:scale(1.03)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(74,124,89,0)}}
+@media (prefers-reduced-motion:reduce){.holding,.long-pop{-webkit-animation:none;animation:none}}
+
 /* ---------- Ruhemodus mit Foto ---------- */
 .amb-photo{position:absolute;top:0;right:0;bottom:0;left:0;background-size:cover;background-repeat:no-repeat;display:none;-webkit-animation:kenburns 90s ease-in-out infinite alternate;animation:kenburns 90s ease-in-out infinite alternate}
 .amb-photo:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(180deg,rgba(20,16,14,.30) 0%,rgba(20,16,14,0) 32%,rgba(20,16,14,0) 72%,rgba(20,16,14,.22) 100%)}
@@ -1003,6 +1038,7 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
         <button class="chip" data-action="filter" data-filter="dinner"><span class="bi"><span>Abends</span></span></button>
         <button class="chip" data-action="filter" data-filter="fav"><span class="bi"><i data-icon="star"></i><span>Favoriten</span></span></button>
       </div>
+      <div class="seg book-view" role="group" aria-label="Ansicht"><button data-action="book-view" data-v="grid" aria-label="Kacheln"><span class="bi"><i data-icon="grid"></i><span class="hide-sm">Kacheln</span></span></button><button data-action="book-view" data-v="list" aria-label="Liste"><span class="bi"><i data-icon="list"></i><span class="hide-sm">Liste</span></span></button></div>
       <button class="btn terra book-new" data-action="rec-new"><span class="bi"><i data-icon="plus"></i><span>Neues Rezept</span></span></button>
       <div class="book-count" id="bookCount"></div>
     </div>
@@ -1364,6 +1400,7 @@ var ICONS = {
   calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',
   home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/>',
+  grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
   cart: '<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/>',
   copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',
   download: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
@@ -1452,6 +1489,7 @@ var LS = {
   syncBase: 'kueche.syncbase.v1', // zuletzt abgeglichener Stand (Basis für den Dreiwege-Abgleich)
   plans: 'kueche.plans.v1',       // eigene Wochenplanungen { "2026-W51": { monday: { lunch, dinner } } }
   myRecipes: 'kueche.myrecipes.v1', // importierte / eigene Rezepte
+  bookView: 'kueche.bookview.v1',   // Rezeptbuch als Kacheln oder Liste – nur dieses Gerät
   ambient: 'kueche.ambient.v1',    // { auto: 0 | 2 | 5 | 10 } Minuten bis zum Ruhemodus – nur dieses Gerät
   shopStd: 'kueche.shopstd.v1',    // Standard-Einkauf: { add: {id: Vorlage}, del: {id: true} } – Änderungen gegenüber plan.json
   syncLast: 'kueche.synclast.v1',  // Zeitpunkt des letzten erfolgreichen Abgleichs
@@ -1825,7 +1863,7 @@ function mealHero(slot, id, changed, iso) {
   }
   var done = cookedOn(id, iso);
   var dish = dishIcon(r.title);
-  return '<div class="meal-hero ' + slot + '" data-action="cook" data-id="' + esc(id) + '">' +
+  return '<div class="meal-hero ' + slot + '" data-action="cook" data-id="' + esc(id) + '" data-long="pick"' + pick + '>' +
     '<div class="meal-top"><div class="meal-label">' + icon + label + chg + '</div>' +
       '<span class="mh-top-right"><button class="mh-edit" data-action="pick"' + pick + ' aria-label="Gericht ändern" title="Gericht ändern">' + ico('edit') + '</button>' +
       '<span class="mh-dish">' + ico(dish) + '</span></span></div>' +
@@ -1924,7 +1962,7 @@ function renderWeek() {
       wdMeal('dinner', w.dinner, w.changed.dinner, dIso) +
       '</div>';
   });
-  html += '</div><p class="plan-status">Tippen = Kochmodus · ✎ oder lange drücken = Gericht ändern · Tag antippen = auf der Startseite zeigen' + (planStatusText() ? ' · ' + esc(planStatusText()) : '') + '</p>';
+  html += '</div><p class="plan-status">Tippen = Kochmodus · gedrückt halten oder ✎ = Gericht ändern · Tag antippen = auf der Startseite zeigen' + (planStatusText() ? ' · ' + esc(planStatusText()) : '') + '</p>';
   el.innerHTML = '<div class="wk-page" id="wkPage">' + html + '</div>';
   fitDashboard();
 }
@@ -1932,9 +1970,12 @@ function renderWeek() {
 /* =========================================================
    Ansicht: Rezeptbuch
    ========================================================= */
+function bookView() { return store.get(LS.bookView, 'grid') === 'list' ? 'list' : 'grid'; }
 function renderBook() {
-  var grid = $('#bookGrid');
+  var grid = $('#bookGrid'), view = bookView();
   $$('#view-book .chip').forEach(function (c) { setClass(c, 'active', c.getAttribute('data-filter') === state.filter); });
+  $$('#view-book .book-view button').forEach(function (b) { setClass(b, 'active', b.getAttribute('data-v') === view); });
+  setClass(grid, 'as-list', view === 'list');
   $('#searchClear').hidden = !state.query;
   if (!recipeCount()) {
     grid.innerHTML = '<div class="empty-state">' + (state.plan ? 'Noch keine Rezepte vorhanden.' : emptyPlanHTML()) + '</div>';
@@ -1970,9 +2011,10 @@ function renderBook() {
     grid.innerHTML = '<div class="empty-state">' + (state.filter === 'fav' && !q ? 'Noch keine Favoriten – tippe auf den Stern bei einem Rezept.' : 'Keine passenden Rezepte gefunden.') + '</div>';
     return;
   }
+  if (view === 'list') { grid.innerHTML = bookListHTML(list, pos, favs); return; }
   grid.innerHTML = list.map(function (r) {
     var p = pos[r.id], lc = lastCooked(r.id), fav = favs.indexOf(r.id) >= 0;
-    return '<div class="rc ' + catClass(r.category) + '" data-action="cook" data-id="' + esc(r.id) + '">' +
+    return '<div class="rc ' + catClass(r.category) + '" data-action="cook" data-id="' + esc(r.id) + '" data-long="sched">' +
       '<div class="rc-top">' +
         '<span class="rc-dish">' + ico(dishIcon(r.title)) + '</span>' +
         '<span class="badge ' + catClass(r.category) + '">' + esc(catLabel(r.category)) + '</span>' +
@@ -1987,6 +2029,31 @@ function renderBook() {
         (lc ? '<span class="cooked">' + ico('check') + 'zuletzt gekocht ' + fmtShort(lc) + '</span>' : '') +
       '</div></div>';
   }).join('');
+}
+
+// Liste: nach Mahlzeit gruppiert, innerhalb alphabetisch – kompakt zum Durchsehen
+function bookListHTML(list, pos, favs) {
+  var groups = [['mittag', 'Mittag'], ['abend', 'Abend'], ['', 'Sonstiges']], html = '';
+  groups.forEach(function (g) {
+    var items = list.filter(function (r) { return g[0] ? r.category === g[0] : (r.category !== 'mittag' && r.category !== 'abend'); }).sort(byTitle);
+    if (!items.length) { return; }
+    html += '<section class="rl-group"><h3 class="rl-head ' + (g[0] || 'other') + '">' + esc(g[1]) + ' <span>' + items.length + '</span></h3><div class="rl-list">' + items.map(function (r) {
+      var p = pos[r.id], lc = lastCooked(r.id), fav = favs.indexOf(r.id) >= 0, meta = [];
+      if (r.prepTime) { meta.push(r.prepTime + ' Min.'); }
+      if (r.servings) { meta.push(servingsText(r)); }
+      meta.push(r.ingredients.length + ' Zutaten');
+      if (lc) { meta.push('zuletzt ' + fmtShort(lc)); }
+      return '<div class="rl-row ' + catClass(r.category) + '" data-action="cook" data-id="' + esc(r.id) + '" data-long="sched">' +
+        '<span class="rc-dish">' + ico(dishIcon(r.title)) + '</span>' +
+        '<div class="rl-main"><b>' + esc(r.title) + '</b><small>' + esc(meta.join(' · ')) +
+          (p ? ' · <span class="where">' + esc(p.map(function (x) { return x.text; }).join(', ')) + '</span>' : '') +
+          (state.myIds[r.id] ? ' · <span class="badge archive">eigenes</span>' : !state.currentIds[r.id] ? ' · <span class="badge archive">Archiv</span>' : '') + '</small></div>' +
+        '<button class="rc-plan" data-action="sched" data-id="' + esc(r.id) + '" aria-label="Einplanen" title="Einplanen">' + bi('calendarPlus') + '</button>' +
+        '<button class="fav' + (fav ? ' on' : '') + '" data-action="fav" data-id="' + esc(r.id) + '" aria-pressed="' + fav + '" aria-label="Favorit">' + bi('star') + '</button>' +
+        '</div>';
+    }).join('') + '</div></section>';
+  });
+  return html;
 }
 
 /* =========================================================
@@ -4687,9 +4754,11 @@ function checkIdle() {
   var m = ambientAutoMin();
   if (m && Date.now() - lastActivity >= m * 60 * 1000 && canEnterAmbient()) { enterAmbient(); }
 }
+function setThemeColor(c) { var m = document.querySelector('meta[name="theme-color"]'); if (m) { m.setAttribute('content', c); } }
 function enterAmbient() {
   closeTimerPanel();
   updateAmbientPhoto();
+  setThemeColor(ambientPhoto() ? '#9EA0AE' : '#2E2621');
   ambientOn = true;
   renderAmbient();
   $('#ambient').hidden = false;
@@ -4697,6 +4766,7 @@ function enterAmbient() {
 function exitAmbient() {
   if (!ambientOn) { return; }
   ambientOn = false;
+  setThemeColor('#FAF8F5');
   $('#ambient').hidden = true; $('#ambContent').innerHTML = '';
   markActivity();
   if (state.dayIndex !== todayIndex() || state.weekOffset) { state.dayIndex = todayIndex(); state.weekOffset = 0; renderToday(); }
@@ -4904,8 +4974,8 @@ var actions = {
   'fav': function (el) { toggleFav(el.getAttribute('data-id')); },
   'filter': function (el) { state.filter = el.getAttribute('data-filter'); renderBook(); },
   'search-clear': function () { $('#search').value = ''; state.query = ''; renderBook(); },
-  'ing': function (el) { toggleIng(+el.getAttribute('data-i')); },
-  'step': function (el) { toggleStep(+el.getAttribute('data-i')); },
+  'ing': function (el) { haptic(8); toggleIng(+el.getAttribute('data-i')); },
+  'step': function (el) { haptic(8); toggleStep(+el.getAttribute('data-i')); },
   'factor': function (el) { setFactor(+el.getAttribute('data-f')); },
   'step-timer': function (el) { addTimer(+el.getAttribute('data-min'), el.getAttribute('data-label')); },
   'timer-open': function () { openTimerPanel(); },
@@ -4930,7 +5000,7 @@ var actions = {
   'fullscreen': function () { toggleFullscreen(); },
   'export-copy': function () { copyText(exportText(), 'JSON in die Zwischenablage kopiert ✓', 'plan.json kopieren'); },
   'export-download': function () { downloadExport(); },
-  'shop-check': function (el) { shopCheck(el.getAttribute('data-key')); },
+  'shop-check': function (el) { haptic(10); shopCheck(el.getAttribute('data-key')); },
   'shop-hide': function (el) { shopHide(el.getAttribute('data-key')); },
   'shop-restore': function (el) { shopRestore(el.getAttribute('data-key')); },
   'shop-edit': function (el) { openShopEdit(el.getAttribute('data-key')); },
@@ -4944,13 +5014,14 @@ var actions = {
   'shop-reset': function () { shopReset(); },
   'shop-copy': function () { shopCopy(); },
   'shop-pane': function (el) { shopUi.pane = el.getAttribute('data-p') === 'extra' ? 'extra' : 'meals'; renderShop(); window.scrollTo(0, 0); },
-  'std-toggle': function (el) { stdToggle(el.getAttribute('data-id')); },
+  'std-toggle': function (el) { haptic(10); stdToggle(el.getAttribute('data-id')); },
   'std-edit': function () { shopUi.stdEdit = !shopUi.stdEdit; renderShop(); },
   'std-del': function (el) { stdDel(el.getAttribute('data-id')); },
   'std-restore': function () { stdRestore(); },
   'std-remember': function (el) { stdRemember(el.getAttribute('data-key')); },
   'io-open': function () { openIO(); },
   'rec-new': function () { openRecEditor(null); },
+  'book-view': function (el) { store.set(LS.bookView, el.getAttribute('data-v')); renderBook(); },
   'rec-edit': function (el) { openRecEditor(el.getAttribute('data-id')); },
   'rec-close': function () { closeRecEditor(); },
   'rec-save': function () { saveRecEditor(); },
@@ -5006,6 +5077,23 @@ var actions = {
   'sync-off': function () { removeSync(); }
 };
 
+/* ---------- Spürbares Feedback: Vibration (Android) bzw. Taptic-Klick (iPhone ab iOS 18) ---------- */
+var hapticLabel = null, isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && 'ontouchend' in document);
+function haptic(ms) {
+  try {
+    if (navigator.vibrate) { navigator.vibrate(ms || 12); return; }
+    if (!isIOS) { return; }
+    if (!hapticLabel) {
+      // iOS kennt keine Vibration für Webseiten; ein unsichtbarer System-Schalter löst den Taptic-Klick aus
+      hapticLabel = document.createElement('label');
+      hapticLabel.setAttribute('aria-hidden', 'true');
+      hapticLabel.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0';
+      hapticLabel.innerHTML = '<input type="checkbox" switch tabindex="-1">';
+      document.body.appendChild(hapticLabel);
+    }
+    hapticLabel.click();
+  } catch (e) { /* kein Feedback möglich – egal */ }
+}
 function onUserGesture() {
   markActivity();
   ensureAudio();
@@ -5013,18 +5101,46 @@ function onUserGesture() {
 }
 
 function bindEvents() {
-  var longPress = { timer: null, until: 0 };
-  function longTarget(e) { var t = e.target; if (t && t.nodeType !== 1) { t = t.parentNode; } return t && t.closest ? t.closest('[data-long]') : null; }
-  function fireLong(el) { longPress.until = Date.now() + 450; if (navigator.vibrate) { navigator.vibrate(15); } openPicker(el.getAttribute('data-date'), el.getAttribute('data-slot')); }
+  var longPress = { timer: null, until: 0, el: null, touchAt: 0, x: 0, y: 0 };
+  function longTarget(e) { var t = e.target; if (t && t.nodeType !== 1) { t = t.parentNode; } if (t && t.closest && t.closest('.mh-edit,.fav,.rc-plan')) { return null; } return t && t.closest ? t.closest('[data-long]') : null; }
+  function endHold() { clearTimeout(longPress.timer); if (longPress.el) { setClass(longPress.el, 'holding', false); longPress.el = null; } }
+  function fireLong(el) {
+    longPress.until = Date.now() + 450;
+    setClass(el, 'holding', false); setClass(el, 'long-pop', true);
+    setTimeout(function () { setClass(el, 'long-pop', false); }, 420);
+    haptic(18);
+    if (el.getAttribute('data-long') === 'sched') { openSched(el.getAttribute('data-id')); }
+    else { openPicker(el.getAttribute('data-date'), el.getAttribute('data-slot')); }
+  }
+  function startHold(el, x, y) {
+    endHold();
+    longPress.el = el; longPress.x = x; longPress.y = y;
+    setClass(el, 'holding', true);
+    longPress.timer = setTimeout(function () { longPress.el = null; fireLong(el); }, 550);
+  }
   document.addEventListener('touchstart', function (e) {
-    clearTimeout(longPress.timer);
-    var el = longTarget(e);
-    if (el) { longPress.timer = setTimeout(function () { fireLong(el); }, 550); }
+    longPress.touchAt = Date.now();
+    var el = longTarget(e), t = e.touches && e.touches[0];
+    if (el && t) { startHold(el, t.clientX, t.clientY); } else { endHold(); }
   }, false);
-  ['touchend', 'touchmove', 'touchcancel'].forEach(function (n) { document.addEventListener(n, function () { clearTimeout(longPress.timer); }, false); });
+  document.addEventListener('touchmove', function (e) {
+    var t = e.touches && e.touches[0];
+    if (longPress.el && t && (Math.abs(t.clientX - longPress.x) > 10 || Math.abs(t.clientY - longPress.y) > 10)) { endHold(); }
+  }, false);
+  ['touchend', 'touchcancel'].forEach(function (n) { document.addEventListener(n, endHold, false); });
+  // Maus (Desktop): gedrückt halten wie auf dem Tablet
+  document.addEventListener('mousedown', function (e) {
+    if (Date.now() - longPress.touchAt < 800 || e.button !== 0) { return; }
+    var el = longTarget(e);
+    if (el) { startHold(el, e.clientX, e.clientY); }
+  }, false);
+  document.addEventListener('mouseup', function () { if (Date.now() - longPress.touchAt > 800) { endHold(); } }, false);
+  document.addEventListener('mousemove', function (e) {
+    if (longPress.el && Date.now() - longPress.touchAt > 800 && (Math.abs(e.clientX - longPress.x) > 10 || Math.abs(e.clientY - longPress.y) > 10)) { endHold(); }
+  }, false);
   document.addEventListener('contextmenu', function (e) {
     var el = longTarget(e);
-    if (el) { e.preventDefault(); if (Date.now() > longPress.until) { fireLong(el); } }
+    if (el) { e.preventDefault(); endHold(); if (Date.now() > longPress.until) { fireLong(el); } }
   }, false);
   document.addEventListener('click', function (e) {
     if (Date.now() < longPress.until) { e.preventDefault(); return; }

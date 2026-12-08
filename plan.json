@@ -451,4 +451,27 @@
       ]
     }
   ]
+,
+  "shopStandard": {
+    "sections": [
+      { "title": "Obst & Gemüse", "group": "obst", "note": "Keine Zucchini!",
+        "items": ["Karotten", "Kartoffeln (vorwiegend festkochend)", "Kartoffeln (mehligkochend)", "Süßkartoffeln", "Hokkaido-Kürbis", "Fenchelknollen", "rote Paprika", "Zwiebeln", "Knoblauch", "Bananen", "Äpfel", "Beeren", "Birnen", "Avocados", "Zitronen", "Dill", "Petersilie"] },
+      { "title": "Kühlregal", "group": "kuehl",
+        "items": ["Lachsfilet (ohne Haut/Gräten)", "Eier", "Sojajoghurt (natur, ungesüßt)", "Hüttenkäse", "Schmand", "Kochsahne", "Feta", "Parmesan", "geriebener Käse (Gouda/Emmentaler)", "Butter", "Veggie-Hack"] },
+      { "title": "Nüsse & Kerne", "group": "vorrat", "note": "wichtiger Standard",
+        "items": ["Walnüsse", "Cashews", "Mandeln"] },
+      { "title": "Nussmuse", "group": "vorrat",
+        "items": ["Mandelmus (100 %)", "Erdnussmus"] },
+      { "title": "Pflanzendrinks & Frühstück", "group": "vorrat",
+        "items": ["Haferdrink", "zarte Haferflocken", "Weichweizengrieß", "Apfelmark (ungezuckert)", "Zimt"] },
+      { "title": "Kleinkind-Snacks & Brot", "group": "vorrat",
+        "items": ["Zwieback (ohne Zuckerzusatz)", "Vollkornbrot", "Toast", "Weizentortillas"] },
+      { "title": "Kochen & Hülsenfrüchte", "group": "vorrat",
+        "items": ["rote Linsen", "weiße Bohnen (Dose)", "Kichererbsen"] },
+      { "title": "Nudeln & Reis", "group": "vorrat",
+        "items": ["Risottoreis", "Milchreis", "Kritharaki", "Vollkornnudeln", "helle Nudeln (Fusilli/Hörnchen)"] },
+      { "title": "Konserven & Basics", "group": "vorrat",
+        "items": ["passierte Tomaten", "stückige Tomaten", "Tomatenmark", "Kokosmilch", "Gemüsebrühe (hefefrei, mild)", "Olivenöl", "Rapsöl"] }
+    ]
+  }
 }

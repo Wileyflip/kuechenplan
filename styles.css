@@ -1433,3 +1433,11 @@ body{overflow-x:hidden;overflow-x:clip}
 }
 @keyframes wxUp{from{transform:translate3d(0,40%,0);opacity:.6}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){#wxModal .wx-card{animation:none}}
+/* Timer: Ton auswählen (antippen spielt ihn ab) */
+.tp-tone{border-top:1px solid var(--c-line);padding-top:12px}
+.tp-tone-h{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:700;color:var(--c-muted);margin-bottom:8px}
+.tp-tone-h .ic{width:18px;height:18px}
+.tone-chips{display:flex;flex-wrap:wrap}
+.tone-chips .chip{min-height:38px;padding:0 13px;font-size:.88rem;margin:0 6px 6px 0}
+.tone-chips .chip.active{background:var(--c-green);border-color:var(--c-green);color:#fff}
+.tp-tone .chips{flex-wrap:wrap;overflow:visible;margin:0;padding:0}

@@ -7,7 +7,7 @@ import { fitDashboard, planStatusText, renderBook, renderToday, renderWeek } fro
 import { closeCook, hideCook, openCook, resetCook, setFactor, toggleCooked, toggleIng, toggleStep } from './cook.js';
 import { archAddToList, archRepeat, closeModal, closeShopEdit, copyText, modalSelect, openShopEdit, renderShop, restoreShopEdit, saveShopEdit, shopAdd, shopCheck, shopCopy, shopDay, shopHide, shopQuick, shopReset, shopRestore, shopUi, shopViewWeek, stdDel, stdRemember, stdRestore, stdToggle } from './shopping.js';
 import { closeHist, closeIO, closePicker, closeRecEditor, closeSched, deleteMyRecipe, deleteRecEditor, downloadBackup, downloadExport, exportText, histUi, importData, loadHist, openHist, openIO, openPicker, openRecEditor, openSched, pickRevert, pickSet, pickUi, planClear, planCopyPrev, planRevert, planSuggest, planUi, renderEdit, renderHist, renderIO, renderPicker, renderSched, restoreSnapshot, saveRecEditor, schedSet, schedUi, trashRestore, updateExportPreview } from './planner.js';
-import { acquireWake, addTimer, alarms, beep, bootOk, closeTimerPanel, dismissAlarm, ensureAudio, fsRequest, nativeBridge, nativePost, openTimerPanel, postTimersNative, registerSW, renderTimerList, tickTimers, timerAction, toggleFullscreen, toggleWake, updateFsUI, updateWakeUI, wakeLock, wakeWanted } from './timers.js';
+import { acquireWake, addTimer, alarms, beep, pickTone, bootOk, closeTimerPanel, dismissAlarm, ensureAudio, fsRequest, nativeBridge, nativePost, openTimerPanel, postTimersNative, registerSW, renderTimerList, tickTimers, timerAction, toggleFullscreen, toggleWake, updateFsUI, updateWakeUI, wakeLock, wakeWanted } from './timers.js';
 import { calMode, calSelect, calShift, calToday, closeEventEditor, deleteEventFromEditor, evEdit, openEventEditor, renderCal, renderSwatches, saveEventFromEditor, toggleEventDone } from './calendar.js';
 import { closeWeather, loadWeather, openWeather } from './weather.js';
 import { applyFamInput, pasteFamInput, closeSyncSettings, createFamKey, disarmSyncOff, getSyncCfg, handleSetupHash, openSyncSettings, removeSync, renderFamSettings, saveHousehold, savePeople, saveQuotes, snoozeSyncBanner, saveSyncSettings, setFamSet, setSyncStatus, shareSetup, showSetupQr, syncNow, wxPick, wxSearch } from './sync.js';
@@ -133,6 +133,7 @@ const actions = {
   't-toggle': function (el) { timerAction(el.getAttribute('data-tid'), 'toggle'); },
   't-cancel': function (el) { timerAction(el.getAttribute('data-tid'), 'cancel'); },
   'sound-test': function () { ensureAudio(); setTimeout(beep, 50); },
+  'tone-pick': function (el) { pickTone(el.getAttribute('data-tone')); },
   'alarm-dismiss': function () { dismissAlarm(false); },
   'alarm-snooze': function () { dismissAlarm(true); },
   'wake': function () { toggleWake(); },

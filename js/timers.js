@@ -41,8 +41,12 @@ export function fmtDur(ms) {
 }
 function findTimer(id) { for (let i = 0; i < timers.length; i++) { if (timers[i].id === id) { return timers[i]; } } return null; }
 
-/* iOS/Safari: Web Audio muss in einem Tipp-Ereignis entsperrt werden */
+/* iOS/Safari: Web Audio muss in einem Tipp-Ereignis entsperrt werden.
+   audioSession „playback“ (iOS 17+): Ton auch bei eingeschaltetem Lautlos-Schalter. */
 export function ensureAudio() {
+  try {
+    if (navigator.audioSession && navigator.audioSession.type !== 'playback') { navigator.audioSession.type = 'playback'; }
+  } catch (e) { /* ältere Geräte */ }
   try {
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -59,20 +63,44 @@ export function ensureAudio() {
     }
   } catch (e) { /* kein Audio */ }
 }
-export function beep() {
+
+/* ---------- Timer-Töne (alle unter 1,2 s, weil der Alarm alle 1,3 s wiederholt) ---------- */
+function tone(t0, freq, start, dur, type, vol, freqEnd) {
+  const o = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  o.type = type || 'sine';
+  o.frequency.setValueAtTime(freq, t0 + start);
+  if (freqEnd) { o.frequency.exponentialRampToValueAtTime(freqEnd, t0 + start + dur); }
+  g.gain.setValueAtTime(0.0001, t0 + start);
+  g.gain.exponentialRampToValueAtTime(vol || 0.8, t0 + start + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + start + dur);
+  o.connect(g); g.connect(audioCtx.destination);
+  o.start(t0 + start); o.stop(t0 + start + dur + 0.02);
+}
+export const TONES = {
+  klassisch: { name: 'Klassisch', play(t0) { [[0, 880], [0.22, 880], [0.44, 1320]].forEach(b => tone(t0, b[1], b[0], 0.19, 'triangle', 0.9)); } },
+  glocke: { name: 'Glocke', play(t0) { [0, 0.55].forEach(s => { tone(t0, 1046, s, 0.55, 'sine', 0.8); tone(t0, 2093, s, 0.35, 'sine', 0.25); tone(t0, 3136, s, 0.2, 'sine', 0.12); }); } },
+  sanft: { name: 'Sanft', play(t0) { [[0, 523], [0.18, 659], [0.36, 784], [0.6, 1046]].forEach(b => tone(t0, b[1], b[0], 0.45, 'sine', 0.7)); } },
+  wecker: { name: 'Küchenwecker', play(t0) { for (let i = 0; i < 14; i++) { tone(t0, 1400, i * 0.07, 0.045, 'square', 0.35); } } },
+  vogel: { name: 'Vogel', play(t0) { [0, 0.2, 0.4].forEach(s => tone(t0, 2000, s, 0.13, 'sine', 0.6, 3300)); } }
+};
+export function currentTone() { const k = store.get(LS.tone, 'klassisch'); return TONES[k] ? k : 'klassisch'; }
+export function beep(kind) {
   if (!audioCtx) { return; }
-  const t0 = audioCtx.currentTime;
-  [[0, 880], [0.22, 880], [0.44, 1320]].forEach(b => {
-    const o = audioCtx.createOscillator();
-    const g = audioCtx.createGain();
-    const d = b[0];
-    o.type = 'triangle';o.frequency.value = b[1];
-    g.gain.setValueAtTime(0.0001, t0 + d);
-    g.gain.exponentialRampToValueAtTime(0.9, t0 + d + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.19);
-    o.connect(g);g.connect(audioCtx.destination);
-    if (o.start) { o.start(t0 + d); o.stop(t0 + d + 0.21); } else { o.noteOn(t0 + d); o.noteOff(t0 + d + 0.21); }
-  });
+  const play = () => { try { TONES[kind && TONES[kind] ? kind : currentTone()].play(audioCtx.currentTime + 0.02); } catch (e) { /* kein Audio */ } };
+  if (audioCtx.state === 'suspended' && audioCtx.resume) { audioCtx.resume().then(play, play); } else { play(); }
+}
+export function pickTone(kind) {
+  if (!TONES[kind]) { return; }
+  store.set(LS.tone, kind);
+  ensureAudio(); beep(kind);
+  renderTonePicker();
+}
+export function renderTonePicker() {
+  const el = $('#tonePick');
+  if (!el) { return; }
+  const cur = currentTone();
+  el.innerHTML = Object.keys(TONES).map(k => `<button class="chip${k === cur ? ' active' : ''}" data-action="tone-pick" data-tone="${k}">${TONES[k].name}</button>`).join('');
 }
 
 export function addTimer(min, label, silent) {
@@ -132,7 +160,7 @@ export function tickTimers() {
   }
   updateTimerDisplays();
 }
-export function openTimerPanel() { $('#timerPanel').hidden = false; $('#timerScrim').hidden = false; renderTimerList(); ensureAudio(); }
+export function openTimerPanel() { $('#timerPanel').hidden = false; $('#timerScrim').hidden = false; renderTimerList(); renderTonePicker(); ensureAudio(); }
 export function closeTimerPanel() { $('#timerPanel').hidden = true; $('#timerScrim').hidden = true; }
 
 /* ---------- Alarm ---------- */

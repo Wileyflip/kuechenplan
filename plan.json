@@ -479,7 +479,10 @@
     "household": {"portions": 3, "label": "2 Erwachsene + Kleinkind"},
     "weather": {"name": "Regensburg", "lat": 49.01, "lon": 12.1},
     "ambientPhotos": [
-      {"src": "img/ruhemodus-winter.jpg", "months": [11, 12, 1, 2], "pos": "50% 60%"}
+      {"src": "img/ruhemodus-winter.jpg", "months": [11, 12, 1, 2], "pos": "50% 60%", "posPhone": "47% 0"},
+      {"src": "img/ruhemodus-fruehling.jpg", "months": [3, 4, 5], "pos": "50% 70%", "posPhone": "44% 100%", "sizePhone": "auto 100%"},
+      {"src": "img/ruhemodus-sommer.jpg", "months": [6, 7, 8], "pos": "50% 70%", "posPhone": "54% 100%", "sizePhone": "auto 100%"},
+      {"src": "img/ruhemodus-herbst.jpg", "months": [9, 10], "pos": "50% 70%", "posPhone": "51% 100%", "sizePhone": "auto 100%"}
     ],
     "shopRules": {
       "drogerie": "klopapier|toilettenpapier|kuchenrolle|taschentu|zahnpasta|zahnburste|shampoo|duschgel|seife|(^|[ -])deo|spulmittel|spultabs|tabs$|waschmittel|weichspul|reiniger|schwamm|mullbeutel|mulltut|alufolie|frischhaltefolie|backpapier|gefrierbeutel|batterie|windel|feuchttuch|feuchttucher|wundschutz|pflaster|watte|rasier|bodylotion|entkalker|spulmaschin|putz",

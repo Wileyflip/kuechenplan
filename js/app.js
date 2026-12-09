@@ -41,8 +41,20 @@ function setView(v) {
   window.scrollTo(0, 0);
   if (v === 'today' || v === 'week') { fitDashboard(); }
 }
+/* Dunkles Design: abends automatisch, per Einstellung aus oder immer */
+function darkMode() { const m = store.get(LS.dark, 'auto'); return ['off', 'auto', 'on'].includes(m) ? m : 'auto'; }
+function applyTheme(now = new Date()) {
+  const m = darkMode(), h = now.getHours();
+  const dark = m === 'on' || (m === 'auto' && (h >= 21 || h < 6));
+  if (document.documentElement.classList.contains('theme-dark') !== dark) {
+    document.documentElement.classList.toggle('theme-dark', dark);
+    if (!ambientOn) { const meta = document.querySelector('meta[name="theme-color"]'); if (meta) { meta.setAttribute('content', dark ? '#1B1714' : '#FAF8F5'); } }
+  }
+  for (const b of $$('#darkSeg button')) { setClass(b, 'active', b.getAttribute('data-m') === m); }
+}
 function tickClock() {
   const now = new Date();
+  applyTheme(now);
   const hm = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
   $('#clockTime').textContent = hm;
   $('#clockDate').textContent = fmtTop(now);
@@ -196,6 +208,7 @@ const actions = {
   'wx-reset': function () { setFamSet('weather', null); renderFamSettings(); loadWeather(); toast('Wetter-Ort aus plan.json'); },
   'q-save': function () { saveQuotes(); },
   'hh-save': function () { saveHousehold(); },
+  'dark-set': function (el) { store.set(LS.dark, el.getAttribute('data-m')); applyTheme(); },
   'people-save': function () { savePeople(); },
   'fam-share': function () { shareSetup(); },
   'fam-qr': function () { showSetupQr(); },

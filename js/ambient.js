@@ -59,7 +59,7 @@ function enterAmbient() {
 export function exitAmbient() {
   if (!ambientOn) { return; }
   ambientOn = false;
-  setThemeColor('#FAF8F5');
+  setThemeColor(document.documentElement.classList.contains('theme-dark') ? '#1B1714' : '#FAF8F5');
   $('#ambient').hidden = true; $('#ambContent').innerHTML = '';
   markActivity();
   if (state.dayIndex !== todayIndex() || state.weekOffset) { state.dayIndex = todayIndex(); state.weekOffset = 0; renderToday(); }
@@ -181,6 +181,8 @@ export function updateAmbientPhoto() {
     ambPhotoSrc = p.src;
     el.style.backgroundImage = `url(${p.src})`;
     el.style.backgroundPosition = p.pos || '50% 50%';
+    el.style.setProperty('--pos-phone', p.posPhone || '50% 0');
+    el.style.setProperty('--size-phone', p.sizePhone || 'auto 112%');
     const img = new Image(); img.src = p.src;   // vorladen, damit der Ruhemodus sofort fertig aussieht
   }
 }

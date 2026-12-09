@@ -16,6 +16,11 @@
         '<p>Die Küchen-App braucht mindestens iOS/iPadOS 16.4 oder ein aktuelles Chrome. Bitte das Gerät aktualisieren oder ein anderes Gerät verwenden.</p></div>';
     });
   }
+  /* Dunkles Design schon vor dem ersten Zeichnen setzen (kein heller Blitz am Abend) */
+  try {
+    var dm = JSON.parse(localStorage.getItem('kueche.dark.v1') || '"auto"'), hr = new Date().getHours();
+    if (dm === 'on' || (dm !== 'off' && (hr >= 21 || hr < 6))) { document.documentElement.className += ' theme-dark'; }
+  } catch (e) { /* egal */ }
   var safe = /[?&]safe=1/.test(location.search);
   window.__kuecheBoot = { ok: false, safe: safe };
   window.__kuecheBootFail = function () {
@@ -270,6 +275,13 @@
       </div>
     </div>
     <p class="muted set-note" id="wakeNote"></p>
+    <div class="set-row">
+      <span class="set-lbl">Dunkles Design</span>
+      <div class="seg" id="darkSeg" role="group" aria-label="Dunkles Design">
+        <button data-action="dark-set" data-m="off">Aus</button><button data-action="dark-set" data-m="auto">Abends</button><button data-action="dark-set" data-m="on">Immer</button>
+      </div>
+    </div>
+    <p class="muted set-note">„Abends“: von 21 bis 6 Uhr dunkel – blendet in der Küche nicht. Gilt nur für dieses Gerät.</p>
     <h3 class="set-h set-h2">Familie</h3>
     <p class="muted sync-intro">Gilt für alle verbundenen Geräte.</p>
     <div class="field"><span>Wetter-Ort</span><div class="fam-row"><input id="wxInput" type="text" placeholder="Ort suchen, z. B. Regensburg" autocomplete="off"><button class="btn soft" data-action="wx-search"><span class="bi"><i data-icon="search"></i><span>Suchen</span></span></button></div></div>

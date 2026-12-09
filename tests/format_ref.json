@@ -1,0 +1,497 @@
+{
+ "localStorage": {
+  "kueche.archive.v1": {
+   "apfel-bananen-pfanne": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"null|num|num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   },
+   "bananen-hafer-pancakes": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"null|num|num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   },
+   "karotten-fenchel-ofenrisotto": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|num|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   },
+   "karotten-fenchel-ofenrisotto-mealprep": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|num|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   },
+   "karotten-linsen-bolognese": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"null|num|num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   },
+   "kartoffel-karotten-cremesuppe": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|num|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   },
+   "kartoffel-karotten-gratin": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|num|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   },
+   "kartoffel-karotten-gratin-mealprep": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"null|num|num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   },
+   "kartoffel-karotten-quiche": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|num|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   },
+   "kartoffel-karotten-suppe-vortag": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"null|num|num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   },
+   "kritharaki-kuerbis-karotten": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|num|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   },
+   "milchreis-zimt-apfelmark": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"null|num|num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   },
+   "ofen-lachs-kartoffelbett": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"null|num|num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   },
+   "ofen-lachs-suesskartoffel-stampf": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"null|num|num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   },
+   "pasta-paprika-karotten-feta": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|num|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   },
+   "pfannen-quesadillas": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|num|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   },
+   "rote-linsen-bolognese": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"null|num|num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   },
+   "ruehrei-kartoffelstampf": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|num|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   },
+   "suesskartoffel-roesti-taler": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"null|num|num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   },
+   "veggie-bauerneintopf": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"null|num|num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   },
+   "warmer-griessbrei": {
+    "firstSeen": "str",
+    "lastSeen": "str",
+    "recipe": {
+     "*": "[{\"aisle\": \"str\", \"amount\": \"null|num|num\", \"name\": \"str\", \"note\": \"str\", \"shop\": \"bool\", \"unit\": \"str\"}]|str",
+     "id": "str",
+     "prepTime": "num",
+     "steps": [
+      "str"
+     ],
+     "title": "str"
+    }
+   }
+  },
+  "kueche.events.v1": [
+   {
+    "color": "str",
+    "created": "num",
+    "date": "str",
+    "done": "bool",
+    "endTime": "str",
+    "id": "str",
+    "time": "str",
+    "title": "str"
+   }
+  ],
+  "kueche.favs.v1": [
+   "str"
+  ],
+  "kueche.myrecipes.v1": {
+   "ofen-gnocchi-mit-kurbis": {
+    "*": "[{\"amount\": \"null|num|num\", \"name\": \"str\", \"note\": \"str\", \"unit\": \"str\"}]|str",
+    "edited": "str",
+    "id": "str",
+    "prepTime": "num",
+    "steps": [
+     "str"
+    ],
+    "title": "str"
+   }
+  },
+  "kueche.plans.v1": {
+   "*": {
+    "monday": {
+     "dinner": "str"
+    }
+   }
+  },
+  "kueche.progress.v1": {
+   "ofen-gnocchi-mit-kurbis": {
+    "date": "str",
+    "factor": "num",
+    "ing": [
+     "num"
+    ],
+    "steps": []
+   }
+  },
+  "kueche.shop.v2": {
+   "checked": {
+    "g:apfel": "bool"
+   },
+   "custom": [
+    {
+     "group": "str",
+     "id": "str",
+     "name": "str",
+     "qty": "str"
+    }
+   ],
+   "dates": [
+    "str"
+   ],
+   "edits": {
+    "g:karotte": {
+     "group": "str",
+     "name": "str",
+     "qty": "str"
+    }
+   },
+   "hidden": {
+    "g:butter": "bool"
+   }
+  },
+  "kueche.sync.v1": {
+   "key": "str",
+   "url": "str"
+  },
+  "kueche.syncbase.v1": {
+   "*": "str",
+   "fv:bananen-hafer-pancakes": "str",
+   "rc:ofen-gnocchi-mit-kurbis": "str",
+   "sh:checked:g:apfel": "str",
+   "sh:dates": "str",
+   "sh:edits:g:karotte": "str",
+   "sh:hidden:g:butter": "str"
+  },
+  "kueche.synclast.v1": "num"
+ },
+ "payload": {
+  "*": {
+   "days": {},
+   "sig": "null"
+  },
+  "cooked": {},
+  "device": "str",
+  "events": [
+   {
+    "color": "str",
+    "created": "num",
+    "date": "str",
+    "done": "bool",
+    "endTime": "str",
+    "id": "str",
+    "time": "str",
+    "title": "str"
+   }
+  ],
+  "famSet": {},
+  "favs": [
+   "str"
+  ],
+  "myRecipes": {
+   "ofen-gnocchi-mit-kurbis": {
+    "*": "[{\"amount\": \"null|num|num\", \"name\": \"str\", \"note\": \"str\", \"unit\": \"str\"}]|str",
+    "edited": "str",
+    "id": "str",
+    "prepTime": "num",
+    "steps": [
+     "str"
+    ],
+    "title": "str"
+   }
+  },
+  "plans": {
+   "*": {
+    "monday": {
+     "dinner": "str"
+    }
+   }
+  },
+  "shop": {
+   "checked": {
+    "g:apfel": "bool"
+   },
+   "custom": [
+    {
+     "group": "str",
+     "id": "str",
+     "name": "str",
+     "qty": "str"
+    }
+   ],
+   "dates": [
+    "str"
+   ],
+   "edits": {
+    "g:karotte": {
+     "group": "str",
+     "name": "str",
+     "qty": "str"
+    }
+   },
+   "hidden": {
+    "g:butter": "bool"
+   }
+  },
+  "shopStd": {
+   "add": {},
+   "cat": {},
+   "del": {}
+  },
+  "trash": {},
+  "updatedAt": "str",
+  "v": "num"
+ },
+ "values": {
+  "events": [
+   {
+    "color": "",
+    "created": "*",
+    "date": "2026-12-08",
+    "done": false,
+    "endTime": "",
+    "id": "*",
+    "time": "10:00",
+    "title": "Zahnarzt"
+   }
+  ],
+  "myrecipe": {
+   "category": "abend",
+   "edited": "2026-12-08",
+   "id": "ofen-gnocchi-mit-kurbis",
+   "ingredients": [
+    {
+     "amount": 500,
+     "name": "Gnocchi",
+     "unit": "g"
+    },
+    {
+     "amount": 300,
+     "name": "Hokkaido-Kürbis",
+     "note": "gewürfelt",
+     "unit": "g"
+    },
+    {
+     "amount": 2,
+     "name": "Olivenöl",
+     "unit": "EL"
+    },
+    {
+     "amount": null,
+     "name": "Salz",
+     "unit": ""
+    }
+   ],
+   "prepTime": 30,
+   "servings": 3,
+   "steps": [
+    "Ofen auf 200 °C vorheizen.",
+    "Alles mischen und 25 Minuten backen."
+   ],
+   "title": "Ofen-Gnocchi mit Kürbis"
+  },
+  "shop_custom": [
+   {
+    "group": "vorrat",
+    "id": "*",
+    "name": "Hafer-Kekse",
+    "qty": ""
+   }
+  ]
+ }
+}

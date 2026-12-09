@@ -1279,3 +1279,13 @@ html.theme-dark .sync-banner{border-color:#5A372B}
 .wx-src{font-size:.75rem;margin-top:10px}
 html.theme-dark .wx-p.wet{color:#8FB6DE}
 @media (max-width:420px){.wx-today{grid-template-columns:1fr 1fr}.wx-today > div:first-child{grid-column:1 / -1}.wx-day{grid-template-columns:60px 26px 1fr auto auto;gap:6px}.wx-t{min-width:66px}}
+/* iPhone (iOS 26+): Kopfzeile deckend und ohne Milchglas. iOS übernimmt dann ihre Farbe für die Statusleiste,
+   statt einen verschwommenen Streifen über den oberen Rand zu legen. Gilt für schmale Bildschirme. */
+@media (max-width:700px){
+  .topbar{background:var(--c-bg)}
+  .topbar::after{display:none}
+  html.theme-dark .topbar{background:var(--c-bg)}
+}
+/* Ruhemodus: feste Grundfarbe, damit iOS die Statusleiste dunkel füllt */
+.ambient{background-color:#1E1916}
+.ambient.night{background-color:#0C0A08}

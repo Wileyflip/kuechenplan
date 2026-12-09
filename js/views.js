@@ -4,6 +4,7 @@ import { archivedCount, catClass, catLabel, cookedOn, currentWeekKey, dateOf, ef
 import { fmtNum, servingsText } from './cook.js';
 import { byTitle } from './planner.js';
 import { quoteCardHTML, todayEventsHTML, weekRangeShort, weekRangeText } from './calendar.js';
+import { weatherCardInner } from './weather.js';
 
 /* ---------- Gedanke des Tages: „Du bist genug“ & Selbstmitgefühl ---------- */
 // Zitate kommen aus plan.json (content.quotes) plus eigene Gedanken der Familie (Einstellungen)
@@ -81,6 +82,7 @@ export function planStatusText() {
   return '';
 }
 
+function wxCardHTML() { const inner = weatherCardInner(); return `<div class="wx-card" id="wxCard" data-action="wx-open" role="button" tabindex="0"${inner ? '' : ' hidden'}>${inner}</div>`; }
 export function renderToday() {
   const el = $('#view-today');
   if (!state.plan && !recipeCount()) { el.innerHTML = emptyPlanHTML(); return; }
@@ -92,7 +94,7 @@ export function renderToday() {
   const date = dateOf(key, i);
   const iso = isoDate(date);
   const rel = iso === today ? 'Heute' : iso === addDaysISO(today, 1) ? 'Morgen' : iso === addDaysISO(today, -1) ? 'Gestern' : '';
-  const html = `<div class="today-top"><div class="day-panel"><div><div class="dp-eyebrow">${rel ? `<span class="dp-rel">${rel}</span>` : ''}KW ${isoWeek(date)}</div><h1 class="dp-day">${d.long}</h1><div class="dp-date">${fmtLong(date)}</div></div><div class="dp-nav"><button class="dp-arrow" data-action="day-prev" aria-label="Vorheriger Tag">${bi('chevL')}</button><button class="dp-today" data-action="day-today"${iso === today ? ' disabled' : ''}>${bi('', 'Heute')}</button><button class="dp-arrow" data-action="day-next" aria-label="Nächster Tag">${bi('chevR')}</button></div></div>${mealHero('lunch', week[i].lunch, week[i].changed.lunch, iso)}${mealHero('dinner', week[i].dinner, week[i].changed.dinner, iso)}</div><div class="today-row2">${todayEventsHTML()}${quoteCardHTML()}</div>`;
+  const html = `<div class="today-top"><div class="day-panel"><div><div class="dp-eyebrow">${rel ? `<span class="dp-rel">${rel}</span>` : ''}KW ${isoWeek(date)}<button class="dp-timer" data-action="timer-open" aria-label="Küchen-Timer">${bi('timer')}</button></div><h1 class="dp-day">${d.long}</h1><div class="dp-date">${fmtLong(date)}</div></div><div class="dp-nav"><button class="dp-arrow" data-action="day-prev" aria-label="Vorheriger Tag">${bi('chevL')}</button><button class="dp-today" data-action="day-today"${iso === today ? ' disabled' : ''}>${bi('', 'Heute')}</button><button class="dp-arrow" data-action="day-next" aria-label="Nächster Tag">${bi('chevR')}</button></div></div>${mealHero('lunch', week[i].lunch, week[i].changed.lunch, iso)}${mealHero('dinner', week[i].dinner, week[i].changed.dinner, iso)}</div><div class="today-row2">${todayEventsHTML()}${quoteCardHTML()}</div>${wxCardHTML()}`;
   el.innerHTML = `<div class="dash" id="dash">${html}</div>`;
   fitDashboard();
 }

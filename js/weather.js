@@ -38,7 +38,17 @@ export async function loadWeather() {
   } catch (e) { state.weather = null; }
   renderWeather();
 }
+// iPhone: Wetter als Karte unten auf der Startseite (statt oben in der Leiste)
+export function weatherCardInner() {
+  const w = state.weather;
+  if (!w) { return ''; }
+  const info = weatherInfo(w.code, w.day);
+  const place = (weatherLoc() || {}).name || '';
+  return `<span class="wxc-ic">${ico(info[0], info[2])}</span><span class="wxc-main"><b>${w.temp}°</b> ${esc(info[1] || '')}<small>${esc(place)}</small></span><span class="wxc-more">Vorhersage ›</span>`;
+}
 function renderWeather() {
+  const card = $('#wxCard');
+  if (card) { const inner = weatherCardInner(); card.innerHTML = inner; card.hidden = !inner; }
   const w = state.weather;
   const box = $('#weather');
   if (!w) { box.hidden = true; }

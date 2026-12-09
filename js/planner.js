@@ -65,7 +65,7 @@ export function exportText() { return JSON.stringify(buildExport(), null, 2); }
 export function updateExportPreview() { const ta = $('#exportText'); if (ta) { ta.value = exportText(); } }
 
 /* =========================================================
-   Wochen planen: Planen-Tab, Rezeptauswahl, Einplanen, Import/Export
+   Wochen planen (Unterseite des Wochenplans), Rezeptauswahl, Einplanen, Import/Export
    ========================================================= */
 export const planUi = { armed: null, armTimer: null, delArmed: null, delTimer: null };
 function planWeekKey() { return shiftWeekKey(currentWeekKey(), state.planWeekOffset || 0); }

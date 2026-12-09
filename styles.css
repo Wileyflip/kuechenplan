@@ -1326,7 +1326,7 @@ html:has(#ambient:not([hidden])),html:has(#ambient:not([hidden])) body{backgroun
 @media (max-width:700px){
   .tabs{overflow:visible}
   .tab[data-view="week"]{order:1}.tab[data-view="book"]{order:2}.tab-home{order:3}
-  .tab[data-view="shop"]{order:4}.tab[data-view="cal"]{order:5}.tab[data-view="edit"]{order:6}
+  .tab[data-view="shop"]{order:4}.tab[data-view="cal"]{order:5}
   .tab{font-size:.68rem;padding:0 1px}
   .tab + .tab{margin-left:0}
   .tab-home{flex:0 0 62px;min-height:56px;background:transparent!important;box-shadow:none!important;position:relative;margin:0 4px!important}
@@ -1342,8 +1342,7 @@ html:has(#ambient:not([hidden])),html:has(#ambient:not([hidden])) body{backgroun
 main{touch-action:pan-y pinch-zoom}
 main .week-grid,main .cal-week,main .chips{touch-action:pan-x pan-y pinch-zoom}
 body{overflow-x:hidden;overflow-x:clip}
-/* „Planen“ ist kein eigener Tab mehr – man öffnet es über den Knopf „Planen“ im Wochenplan */
-.tab[data-view="edit"]{display:none!important}
+/* „Planen“ ist kein Tab: man öffnet es über den Knopf „Planen“ im Wochenplan (iPhone und iPad), „‹ Wochenplan“ führt zurück */
 .ph-back{margin:0 0 10px}
 /* ---------- iPhone: schlanker Kopf ----------
    Uhrzeit, Wetter, Plan-neu-laden und Einstellungen sind aus der Leiste raus:
@@ -1434,3 +1433,11 @@ body{overflow-x:hidden;overflow-x:clip}
 }
 @keyframes wxUp{from{transform:translate3d(0,40%,0);opacity:.6}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){#wxModal .wx-card{animation:none}}
+/* Timer: Ton auswählen (antippen spielt ihn ab) */
+.tp-tone{border-top:1px solid var(--c-line);padding-top:12px}
+.tp-tone-h{display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:700;color:var(--c-muted);margin-bottom:8px}
+.tp-tone-h .ic{width:18px;height:18px}
+.tone-chips{display:flex;flex-wrap:wrap}
+.tone-chips .chip{min-height:38px;padding:0 13px;font-size:.88rem;margin:0 6px 6px 0}
+.tone-chips .chip.active{background:var(--c-green);border-color:var(--c-green);color:#fff}
+.tp-tone .chips{flex-wrap:wrap;overflow:visible;margin:0;padding:0}

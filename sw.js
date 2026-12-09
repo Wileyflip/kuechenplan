@@ -14,7 +14,7 @@
    (der Test check_files prüft das).
    ========================================================= */
 
-const VERSION = 'v9';
+const VERSION = 'v10';
 const CACHE = `kueche-${VERSION}`;
 const GOOD_CACHE = 'kueche-good';   // zuletzt sauber gestartete App – überlebt Versionswechsel
 const SCOPE = self.registration.scope;

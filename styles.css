@@ -1289,3 +1289,14 @@ html.theme-dark .wx-p.wet{color:#8FB6DE}
 /* Ruhemodus: feste Grundfarbe, damit iOS die Statusleiste dunkel füllt */
 .ambient{background-color:#1E1916}
 .ambient.night{background-color:#0C0A08}
+/* iPad-Home-Bildschirm-App mit durchsichtiger Statusleiste: Der Ruhemodus reichte unten nicht ganz
+   bis an den Rand (heller Streifen). Er ragt jetzt um die Höhe der Statusleiste nach unten hinaus,
+   der Inhalt bleibt an derselben Stelle. Im Browser und am iPhone ist der Abstand 0. */
+@media (min-width:761px){
+  .ambient,.ambient.has-photo{bottom:calc(0px - 3 * env(safe-area-inset-top));padding-bottom:calc(8vh + 3 * env(safe-area-inset-top))}
+}
+/* Falls doch ein Spalt bleibt: dunkler Grund statt Weiß, solange der Ruhemodus läuft */
+html:has(#ambient:not([hidden])),html:has(#ambient:not([hidden])) body{background:#1E1916}
+/* Streifen hinter Uhrzeit/Akku in der Farbe der App: hell im hellen Modus, dunkel im Dark Mode
+   (iOS 26 färbt Uhrzeit und Akku passend zum Hintergrund) */
+.topbar:before{background:var(--c-bg)}

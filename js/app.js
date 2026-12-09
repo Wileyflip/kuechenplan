@@ -440,6 +440,8 @@ function bindEvents() {
     if (go) { longPress.until = Date.now() + 400; actions['sync-open'](); }
   }, false);
   document.addEventListener('touchcancel', () => { if (pull.on) { pullReset(); } }, false);
+  // Wetter-Blatt: Tipp auf den abgedunkelten Hintergrund schließt es
+  $('#wxModal').addEventListener('click', e => { if (e.target === e.currentTarget && actions['wx-close']) { actions['wx-close'](); } }, false);
   // Maus (Desktop): gedrückt halten wie auf dem Tablet
   document.addEventListener('mousedown', e => {
     if (Date.now() - longPress.touchAt < 800 || e.button !== 0) { return; }

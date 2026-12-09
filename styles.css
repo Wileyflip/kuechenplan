@@ -1350,7 +1350,7 @@ body{overflow-x:hidden;overflow-x:clip}
    Wetter als Karte unten auf der Startseite, Timer im Tages-Feld, „Plan neu laden“ in den
    Einstellungen, Einstellungen per Herunterziehen ganz oben. Ein schmaler Streifen bleibt,
    damit iOS die Statusleiste sauber füllt (sonst kommt der Milchglas-Rand zurück). */
-.dp-timer,.wx-card,.pull-gear{display:none}
+.dp-timer,.wx-home,.pull-gear{display:none}
 @media (max-width:700px){
   .topbar{height:12px!important;min-height:0!important;padding:0!important;border-bottom:0!important;background:var(--c-bg)!important}
   .topbar .clock,.topbar .weather,#reloadBtn,#fsBtn,#syncBtn{display:none!important}
@@ -1362,8 +1362,8 @@ body{overflow-x:hidden;overflow-x:clip}
   .dp-eyebrow{display:flex;align-items:center}
   .dp-timer{display:flex;align-items:center;justify-content:center;margin-left:auto;width:40px;height:40px;min-height:40px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;border:0}
   .dp-timer .ic{width:22px;height:22px}
-  .wx-card{display:flex;align-items:center;margin-top:14px;padding:14px 16px;border-radius:18px;background:var(--c-card);box-shadow:0 1px 3px rgba(70,50,30,.08);cursor:pointer}
-  .wx-card[hidden]{display:none}
+  .wx-home{display:flex;align-items:center;margin-top:14px;padding:14px 16px;border-radius:18px;background:var(--c-card);box-shadow:0 1px 3px rgba(70,50,30,.08);cursor:pointer}
+  .wx-home[hidden]{display:none}
   .wxc-ic .ic{width:34px;height:34px}
   .wxc-main{flex:1 1 auto;min-width:0;margin-left:12px;font-size:1rem}
   .wxc-main b{font-size:1.4rem;margin-right:6px}
@@ -1421,3 +1421,16 @@ body{overflow-x:hidden;overflow-x:clip}
   .cal-head .btn.cal-new .bi > span{display:none}
   .cal-head .cal-nav,.cal-head .seg{order:3}
 }
+/* iPhone: Wetter als Blatt von unten (Bottom Sheet) – volle Breite, runde Ecken oben, Griff, scrollbar.
+   (Vorher kollidierte die Klasse der Startseiten-Karte mit dem Fenster – dadurch war es seitlich verschoben.) */
+@media (max-width:700px){
+  #wxModal{align-items:flex-end;justify-content:center;padding:0}
+  #wxModal .wx-card{width:100%;max-width:none;margin:0;border-radius:24px 24px 0 0;max-height:86vh;max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;
+    padding:10px 16px calc(18px + env(safe-area-inset-bottom));animation:wxUp .26s cubic-bezier(.2,.8,.2,1)}
+  #wxModal .wx-card:before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--c-line);margin:0 auto 10px}
+  #wxModal .modal-head{position:sticky;top:-10px;z-index:1;background:var(--c-card);margin:-10px -16px 8px;padding:12px 16px 8px}
+  #wxModal .wx-hours{margin:0 -16px 12px;padding:0 16px 6px}
+  #wxModal .wx-h{flex-basis:62px}
+}
+@keyframes wxUp{from{transform:translate3d(0,40%,0);opacity:.6}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#wxModal .wx-card{animation:none}}

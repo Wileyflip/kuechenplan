@@ -25,6 +25,7 @@
 <meta name="format-detection" content="telephone=no">
 <title>Küche · Wochenplan</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B2%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <style>
 /* =========================================================
    Farben (bewusst ohne CSS-Variablen, damit iOS 9 alles kann)
@@ -722,6 +723,7 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
 .wk-nav .icon-btn{width:46px;height:46px;min-height:46px}
 .wk-label{font-size:.95rem;color:#6F665E;white-space:nowrap;font-weight:600}
 .wk-label b{color:#2A2622;margin-right:6px;font-size:1.05rem}
+.wk-range-s{display:none}
 .wp-head{-webkit-align-items:center;align-items:center}
 .wk-empty{margin:0 0 12px;padding:16px 18px}
 .wk-empty p{margin-bottom:4px}
@@ -1010,7 +1012,7 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
 .ambient.has-photo .amb-time{line-height:1.02}
 /* Handy: Ruhemodus kompakt, damit die Katze im Bild frei bleibt */
 @media (max-width:760px){
-  .ambient,.ambient.has-photo{padding-top:-webkit-calc(1.5vh + env(safe-area-inset-top));padding-top:calc(1.5vh + env(safe-area-inset-top))}
+  .ambient,.ambient.has-photo{padding-top:-webkit-calc(6vh + env(safe-area-inset-top));padding-top:calc(6vh + env(safe-area-inset-top))}
   .ambient.has-photo .amb-time{font-size:3.3rem}
   .ambient.has-photo .amb-date{font-size:1.1rem;margin-top:4px}
   .ambient.has-photo .amb-weather{font-size:1rem;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1021,6 +1023,108 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
   .ambient.has-photo .amb-meal small{font-size:.68rem}
   .ambient.has-photo .amb-meal div > span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:1.02rem}
   .ambient.has-photo .amb-photo{background-size:auto 112%!important;background-position:47% 0!important}
+}
+/* ---------- Handy kompakt: kleinere Schrift, weniger Umbrüche ---------- */
+@media (max-width:700px){
+  html{font-size:15.5px}
+  main{padding:10px 10px 104px}
+  .topbar{height:-webkit-calc(56px + env(safe-area-inset-top));height:calc(56px + env(safe-area-inset-top))}
+  .book-toolbar,.cook{top:-webkit-calc(56px + env(safe-area-inset-top));top:calc(56px + env(safe-area-inset-top))}
+  .timer-panel{top:-webkit-calc(62px + env(safe-area-inset-top));top:calc(62px + env(safe-area-inset-top))}
+  .tool{min-height:42px;min-width:40px;padding:0 8px;border-radius:12px}
+  .tool + .tool{margin-left:4px}
+  .clock-time{font-size:1.35rem}
+  .weather{padding:3px 7px 3px 5px}
+  .btn{min-height:44px;padding:0 14px;border-radius:12px}
+  .btn.xl{min-height:50px;font-size:1.02rem;padding:0 18px;border-radius:14px}
+  .btn.small{min-height:38px;padding:0 11px;font-size:.86rem;border-radius:10px}
+  .icon-btn{width:42px;height:42px;min-height:42px;border-radius:12px}
+  .card{padding:14px 14px;border-radius:18px}
+  .section-head h2,.cal-title h2{font-size:1.25rem}
+  .seg{padding:3px;border-radius:12px}
+  .seg button{min-height:38px;min-width:54px;padding:0 10px;font-size:.92rem}
+  .tab{min-height:52px}
+  .tabs{padding-top:4px}
+
+  /* Wochen-Navigation: eine Zeile, KW oben, Datum kurz darunter */
+  .wk-nav{-webkit-flex-wrap:nowrap;flex-wrap:nowrap;width:100%}
+  .wk-nav > *{margin:2px 0 2px 6px}
+  .wk-nav > :first-child{margin-left:0}
+  .wk-nav .icon-btn{width:36px;height:36px;min-height:36px;border-radius:10px}
+  .wk-nav .btn{-webkit-flex:none;flex:none}
+  .wk-label{-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;font-size:.82rem;line-height:1.2;text-align:center}
+  .wk-label b{display:block;margin:0;font-size:.98rem}
+  .wk-range{display:none}
+  .wk-range-s{display:inline}
+  .wp-head{margin-bottom:6px}
+  .wp-head h2{width:auto;-webkit-flex:none;flex:none;margin:0 10px 0 0}
+  .wp-head .wk-rel{display:none}
+  .wp-head .wk-nav{width:auto;-webkit-flex:1 1 0%;flex:1 1 0%;min-width:0}
+  .section-head{-webkit-flex-wrap:nowrap;flex-wrap:nowrap;-webkit-align-items:center;align-items:center}
+
+  /* Wochenplan: Tage untereinander, Mittag | Abend nebeneinander */
+  .week-grid,.wk-page .week-grid{display:block;overflow:visible;padding:0}
+  .wd,.wk-page .wd{display:-webkit-flex;display:flex;-webkit-flex-direction:row;flex-direction:row;-webkit-flex-wrap:wrap;flex-wrap:wrap;min-width:0;padding:6px;border-radius:16px}
+  .wd + .wd{margin:8px 0 0}
+  .wd-head{width:100%;min-height:0;padding:3px 6px 5px}
+  .wd-name{font-size:1.02rem}
+  .wd-meal,.wk-page .wd-meal{-webkit-flex:1 1 0%;flex:1 1 0%;min-width:0;min-height:0;margin-top:0;padding:7px 8px;border-radius:11px}
+  .wd-meal + .wd-meal{margin-left:6px}
+  .wd-title,.wk-page .wd-title{height:auto;font-size:.88rem;line-height:1.22;-webkit-line-clamp:3;-webkit-hyphens:manual;hyphens:manual;overflow-wrap:break-word;word-wrap:break-word}
+  .wd-time,.wk-page .wd-time{font-size:.72rem;margin-top:3px;padding-top:3px}
+  .wd-slot{font-size:.62rem}
+
+  /* Rezepte: Filter in einer wischbaren Zeile */
+  .search{min-height:46px;border-radius:14px;-webkit-flex-basis:100%;flex-basis:100%}
+  .chips{-webkit-flex-wrap:nowrap;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -10px 6px;padding:0 10px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{min-height:40px;padding:0 14px;margin-right:6px;-webkit-flex:none;flex:none;white-space:nowrap;font-size:.92rem}
+  .rc{padding:12px 14px;border-radius:16px;margin:5px 7px}
+  .rc h3{font-size:1.12rem}
+  .rc-dish{width:36px;height:36px;line-height:36px;border-radius:11px}
+  .rc-meta{font-size:.84rem}
+
+  /* Einkauf: alle 7 Tage in einer Reihe */
+  .sd-row{-webkit-flex-wrap:nowrap;flex-wrap:nowrap;width:100%}
+  .sd-day,.shop-split .sd-day{-webkit-flex:1 1 0%;flex:1 1 0%;width:auto;min-width:0;min-height:52px;margin:0 4px 6px 0;padding:4px 1px;border-radius:12px}
+  .sd-day:last-child{margin-right:0}
+  .sd-day b{font-size:.98rem}
+  .sd-day span{font-size:.64rem;margin-top:1px}
+  .sd-day span + span{display:none}
+  .shop-item{min-height:50px;padding:6px 4px}
+  .shop-item .txt{font-size:1rem;margin-left:10px}
+  .shop-tabs button{min-height:42px}
+  .col-head h3{font-size:1.15rem}
+  .std-tile{min-height:42px}
+
+  /* Kalender: Tage als Zeilen */
+  .cal-head{padding:10px 12px 6px}
+  .cal-head > *{margin:0 8px 6px 0}
+  .cal-nav .icon-btn{width:42px;height:42px;min-height:42px}
+  .cal-week{display:block;overflow:visible}
+  .cal-day{-webkit-flex-direction:row;flex-direction:row;-webkit-align-items:flex-start;align-items:flex-start;min-width:0;min-height:0;padding:6px;border-radius:14px}
+  .cal-week{margin-top:10px}
+  .cal-day + .cal-day{margin:6px 0 0}
+  .cd-head{width:58px;-webkit-flex-shrink:0;flex-shrink:0;border:0;margin:0;padding:6px 4px}
+  .cd-name{display:block;font-size:1rem}
+  .cd-date{font-size:.76rem}
+  .cd-list{-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0;padding-top:2px}
+  .cd-none{padding:8px 4px}
+  .cd-add{width:40px;min-height:40px;margin:0 0 0 6px;-webkit-flex-shrink:0;flex-shrink:0;padding:0}
+
+  /* Planen */
+  .ph-title{margin:0 0 6px}
+  .ph-title h2{font-size:1.25rem}
+  .plan-head .wk-nav{margin-bottom:4px}
+  .plan-tools{margin:4px -3px 0;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+  .plan-tools .btn{margin:0 3px 6px;min-height:38px;padding:0 10px;font-size:.86rem}
+  .plan-cell{min-height:52px;padding:6px 8px}
+  .pc-dish{width:32px;height:32px;line-height:32px}
+  .pc-text b{font-size:.92rem}
+  .pg-day b{font-size:.98rem}
+
+  /* Startseite */
+  .meal-title{font-size:1.3rem}
 }
 @media (min-width:701px) and (max-width:1023px){.topbar{height:auto;padding-top:-webkit-calc(10px + env(safe-area-inset-top))!important;padding-top:calc(10px + env(safe-area-inset-top))!important}}
 </style>
@@ -1864,7 +1968,7 @@ function weekNavHTML(prefix, key, extra) {
   var isNow = key === currentWeekKey(), rel = weekRelText(key);
   return '<div class="wk-nav">' +
     '<button class="icon-btn" data-action="' + prefix + '-prev" aria-label="Vorherige Woche">' + bi('chevL') + '</button>' +
-    '<span class="wk-label"><b>KW ' + weekNum(key) + '</b> ' + weekRangeText(mondayOfKey(key)) + (rel ? ' · ' + rel : '') + '</span>' +
+    '<span class="wk-label"><b>KW ' + weekNum(key) + '</b> <span class="wk-range">' + weekRangeText(mondayOfKey(key)) + '</span><span class="wk-range-s">' + weekRangeShort(mondayOfKey(key)) + '</span>' + (rel ? '<span class="wk-rel"> · ' + rel + '</span>' : '') + '</span>' +
     '<button class="icon-btn" data-action="' + prefix + '-next" aria-label="Nächste Woche">' + bi('chevR') + '</button>' +
     (!isNow ? '<button class="btn soft small" data-action="' + prefix + '-now">' + bi('', 'Diese Woche') + '</button>' : '') +
     (extra || '') +
@@ -4027,6 +4131,11 @@ function chipEvHTML(e) {
   return '<button class="chip-ev' + colorCls(e.color) + (e.done ? ' done' : '') + '" data-action="ev-edit" data-id="' + esc(e.id) + '">' +
     (e.time ? '<b>' + esc(evTimeText(e)) + '</b>' : '') + esc(e.title) + '</button>';
 }
+function weekRangeShort(mon) {
+  var sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+  return mon.getDate() + '.' + (mon.getMonth() === sun.getMonth() ? '' : (mon.getMonth() + 1) + '.') + '–' + sun.getDate() + '.' + (sun.getMonth() + 1) + '.';
+}
+
 function weekRangeText(mon) {
   var sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
   if (mon.getMonth() === sun.getMonth()) { return mon.getDate() + '.–' + sun.getDate() + '. ' + MONTHS[sun.getMonth()] + ' ' + sun.getFullYear(); }

@@ -1308,14 +1308,16 @@ html:has(#ambient:not([hidden])),html:has(#ambient:not([hidden])) body{backgroun
   .book-count{order:21;flex:1 1 auto;width:auto;margin:0 4px}
   .book-new{order:22;margin-left:auto}
 }
-/* Wischen zwischen den Ansichten: neue Ansicht gleitet kurz von der Seite herein */
-@keyframes swipeInL{from{opacity:.4;transform:translate3d(28px,0,0)}to{opacity:1;transform:none}}
-@keyframes swipeInR{from{opacity:.4;transform:translate3d(-28px,0,0)}to{opacity:1;transform:none}}
-.view.swipe-in-l{animation:swipeInL .22s ease-out}
-.view.swipe-in-r{animation:swipeInR .22s ease-out}
-@media (prefers-reduced-motion:reduce){.view.swipe-in-l,.view.swipe-in-r{animation:none}}
 /* iPhone: Tab-Leiste unten näher an den Rand (weniger leerer Platz unter den Symbolen),
    Abstand zum Home-Balken bleibt */
 @media (max-width:700px){
   .tabs{padding-bottom:max(6px, calc(env(safe-area-inset-bottom) - 16px))}
+}
+/* iPhone: Tab-Leiste als schwebende Kapsel, die der Rundung des Bildschirms folgt
+   (Abstand zu Seiten und Home-Balken, runde Enden wie bei iOS) */
+@media (max-width:700px){
+  .tabs{left:12px;right:12px;bottom:max(10px, calc(env(safe-area-inset-bottom) - 12px));padding:6px;border-radius:34px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.84);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);box-shadow:0 10px 30px rgba(60,40,20,.16),0 1px 3px rgba(60,40,20,.08)}
+  .tab{border-radius:28px;min-height:56px}
+  main,body.v-today main,body.v-week main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  html.theme-dark .tabs{background:rgba(37,32,28,.86);border-color:rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.45)}
 }

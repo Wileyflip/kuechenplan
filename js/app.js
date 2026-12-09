@@ -277,7 +277,9 @@ function bindEvents() {
   }, false);
   ['touchend', 'touchcancel'].forEach(n => { document.addEventListener(n, endHold, false); });
   // Wischen zwischen den Ansichten (Start → Wochenplan → Rezepte → Einkauf → Kalender → Planen)
-  const swipe = { x: 0, y: 0, t: 0, ok: false };
+  // Die neue Ansicht folgt dem Finger und schaut schon beim Wischen von der Seite herein.
+  const swipe = { x: 0, y: 0, ok: false, drag: false, busy: false, dir: 0, w: 0, cur: null, nb: null, next: '', lastX: 0, lastT: 0, v: 0 };
+  const GAP = 16;
   function scrollsSideways(el) {
     for (; el && el !== document.body; el = el.parentNode) {
       if (el.nodeType !== 1) { continue; }
@@ -288,10 +290,60 @@ function bindEvents() {
     }
     return false;
   }
+  function viewOrder() { return $$('.tabs .tab').map(b => b.getAttribute('data-view')); }
+  function swipeBegin(dir) {
+    const order = viewOrder();
+    const i = order.indexOf(state.view);
+    swipe.dir = dir;
+    swipe.cur = document.querySelector(`.view[data-view="${state.view}"]`);
+    swipe.next = i < 0 ? '' : (order[i + dir] || '');
+    swipe.nb = swipe.next ? document.querySelector(`.view[data-view="${swipe.next}"]`) : null;
+    if (!swipe.cur) { return; }
+    const r = swipe.cur.getBoundingClientRect();
+    swipe.w = r.width;
+    swipe.cur.style.willChange = 'transform';
+    swipe.cur.style.transition = 'none';
+    if (swipe.nb) {
+      if (swipe.next === 'shop') { renderShop(); }
+      if (swipe.next === 'cal') { renderCal(); }
+      if (swipe.next === 'week') { renderWeek(); }
+      const bar = document.querySelector('.topbar');
+      const top = Math.max(bar ? bar.getBoundingClientRect().bottom : 0, r.top);
+      const st = swipe.nb.style;
+      st.position = 'fixed'; st.top = `${top}px`; st.left = `${r.left}px`; st.width = `${r.width}px`;
+      st.height = `${window.innerHeight - top}px`; st.overflow = 'hidden'; st.zIndex = '1'; st.pointerEvents = 'none';
+      st.willChange = 'transform'; st.transition = 'none'; st.margin = '0';
+      swipe.nb.hidden = false;
+    }
+  }
+  function swipeMove(dx) {
+    let d = dx;
+    if (!swipe.nb || (swipe.dir === 1 && d > 0) || (swipe.dir === -1 && d < 0)) { d = d * 0.25; }   // Gummiband
+    if (swipe.cur) { swipe.cur.style.transform = `translate3d(${d}px,0,0)`; }
+    if (swipe.nb) { swipe.nb.style.transform = `translate3d(${d + swipe.dir * (swipe.w + GAP)}px,0,0)`; }
+  }
+  function swipeClear(el) {
+    if (!el) { return; }
+    ['transform', 'transition', 'willChange', 'position', 'top', 'left', 'width', 'height', 'overflow', 'zIndex', 'pointerEvents', 'margin'].forEach(k => { el.style[k] = ''; });
+  }
+  function swipeEnd(dx) {
+    const cur = swipe.cur, nb = swipe.nb, dir = swipe.dir, next = swipe.next;
+    const go = !!nb && dx * dir < 0 && (Math.abs(dx) > swipe.w * 0.33 || (Math.abs(dx) > 40 && Math.abs(swipe.v) > 0.45));
+    const ease = 'transform .26s cubic-bezier(.2,.8,.2,1)';
+    swipe.busy = true;
+    if (cur) { cur.style.transition = ease; cur.style.transform = go ? `translate3d(${-dir * (swipe.w + GAP)}px,0,0)` : 'translate3d(0,0,0)'; }
+    if (nb) { nb.style.transition = ease; nb.style.transform = go ? 'translate3d(0,0,0)' : `translate3d(${dir * (swipe.w + GAP)}px,0,0)`; }
+    longPress.until = Date.now() + 400;                                  // kein versehentlicher Tipp danach
+    setTimeout(() => {
+      swipeClear(cur); swipeClear(nb);
+      if (go) { setView(next); } else if (nb) { nb.hidden = true; }
+      swipe.busy = false;
+    }, 270);
+  }
   document.addEventListener('touchstart', e => {
     const t = e.touches && e.touches[0];
-    swipe.ok = false;
-    if (!t || e.touches.length !== 1) { return; }
+    swipe.ok = false; swipe.drag = false;
+    if (!t || e.touches.length !== 1 || swipe.busy) { return; }
     const w = window.innerWidth;
     if (t.clientX < 24 || t.clientX > w - 24) { return; }            // Ränder: System-Gesten
     const tg = e.target && e.target.nodeType === 1 ? e.target : e.target && e.target.parentNode;
@@ -299,23 +351,34 @@ function bindEvents() {
     if (tg.closest('input,textarea,select,[contenteditable]')) { return; }
     if (state.cookId || !$('#ambient').hidden || document.querySelector('.modal:not([hidden]),.alarm:not([hidden]),#timerPanel:not([hidden])')) { return; }
     if (scrollsSideways(tg)) { return; }
-    swipe.x = t.clientX; swipe.y = t.clientY; swipe.t = Date.now(); swipe.ok = true;
+    swipe.x = t.clientX; swipe.y = t.clientY; swipe.lastX = t.clientX; swipe.lastT = Date.now(); swipe.v = 0; swipe.ok = true;
   }, { passive: true });
-  document.addEventListener('touchend', e => {
+  document.addEventListener('touchmove', e => {
     if (!swipe.ok) { return; }
-    swipe.ok = false;
-    const t = e.changedTouches && e.changedTouches[0];
-    if (!t || longPress.el) { return; }
+    const t = e.touches && e.touches[0];
+    if (!t || e.touches.length !== 1) { return; }
     const dx = t.clientX - swipe.x, dy = t.clientY - swipe.y;
-    if (Date.now() - swipe.t > 700 || Math.abs(dx) < Math.max(70, window.innerWidth * 0.12) || Math.abs(dy) > Math.abs(dx) * 0.5) { return; }
-    const order = $$('.tabs .tab').map(b => b.getAttribute('data-view'));
-    const i = order.indexOf(state.view);
-    const next = order[i + (dx < 0 ? 1 : -1)];
-    if (i < 0 || !next) { return; }
-    longPress.until = Date.now() + 400;                                // kein versehentlicher Tipp danach
-    setView(next);
-    const sec = document.querySelector(`.view[data-view="${next}"]`);
-    if (sec) { sec.classList.remove('swipe-in-l', 'swipe-in-r'); void sec.offsetWidth; sec.classList.add(dx < 0 ? 'swipe-in-l' : 'swipe-in-r'); }
+    if (!swipe.drag) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { swipe.ok = false; return; }   // senkrecht: normal scrollen
+      if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.2) { return; }
+      swipe.drag = true; endHold();
+      swipeBegin(dx < 0 ? 1 : -1);
+    }
+    if (e.cancelable) { e.preventDefault(); }
+    const now = Date.now();
+    if (now > swipe.lastT) { swipe.v = (t.clientX - swipe.lastX) / (now - swipe.lastT); }
+    swipe.lastX = t.clientX; swipe.lastT = now;
+    swipeMove(dx);
+  }, { passive: false });
+  document.addEventListener('touchend', e => {
+    if (!swipe.ok || !swipe.drag) { swipe.ok = false; return; }
+    swipe.ok = false; swipe.drag = false;
+    const t = e.changedTouches && e.changedTouches[0];
+    swipeEnd(t ? t.clientX - swipe.x : 0);
+  }, false);
+  document.addEventListener('touchcancel', () => {
+    if (!swipe.drag) { swipe.ok = false; return; }
+    swipe.ok = false; swipe.drag = false; swipeEnd(0);
   }, false);
   // Maus (Desktop): gedrückt halten wie auf dem Tablet
   document.addEventListener('mousedown', e => {

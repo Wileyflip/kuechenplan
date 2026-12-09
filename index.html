@@ -36,17 +36,8 @@
 <meta name="theme-color" content="#FAF8F5">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>
-/* iPhone ab iOS 26: Bei durchsichtiger Statusleiste legt iOS einen Milchglas-Streifen über den oberen Rand.
-   Mit „default“ füllt iOS die Leiste stattdessen in der Farbe der Kopfzeile. Das iPad behält das Bild hinter der Leiste. */
-(function () {
-  if (/iPhone|iPod/.test(navigator.userAgent)) {
-    var m = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
-    if (m) { m.setAttribute('content', 'default'); }
-  }
-})();
-</script>
+<!-- „default“: iOS 26 legt bei durchsichtiger Leiste einen Milchglas-Streifen über den Rand; so füllt es die Leiste in Kopfzeilenfarbe -->
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Küche">
 <meta name="format-detection" content="telephone=no">
 <title>Küche · Wochenplan</title>

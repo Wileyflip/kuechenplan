@@ -295,7 +295,8 @@ function bindEvents() {
     }
     return false;
   }
-  function viewOrder() { return $$('.tabs .tab').map(b => b.getAttribute('data-view')); }
+  // Reihenfolge wie auf dem Bildschirm (am iPhone steht das Haus in der Mitte)
+  function viewOrder() { return $$('.tabs .tab').map(b => [b.getBoundingClientRect().left, b.getAttribute('data-view')]).sort((a, b) => a[0] - b[0]).map(x => x[1]); }
   function swipeBegin(dir) {
     const order = viewOrder();
     const i = order.indexOf(state.view);

@@ -1293,7 +1293,7 @@ html.theme-dark .wx-p.wet{color:#8FB6DE}
    bis an den Rand (heller Streifen). Er ragt jetzt um die Höhe der Statusleiste nach unten hinaus,
    der Inhalt bleibt an derselben Stelle. Im Browser und am iPhone ist der Abstand 0. */
 @media (min-width:761px){
-  .ambient,.ambient.has-photo{bottom:calc(0px - env(safe-area-inset-top));padding-bottom:calc(8vh + env(safe-area-inset-top))}
+  .ambient,.ambient.has-photo{bottom:calc(0px - 3 * env(safe-area-inset-top));padding-bottom:calc(8vh + 3 * env(safe-area-inset-top))}
 }
 /* Falls doch ein Spalt bleibt: dunkler Grund statt Weiß, solange der Ruhemodus läuft */
 html:has(#ambient:not([hidden])),html:has(#ambient:not([hidden])) body{background:#1E1916}

@@ -14,7 +14,7 @@
    (der Test check_files prüft das).
    ========================================================= */
 
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE = `kueche-${VERSION}`;
 const GOOD_CACHE = 'kueche-good';   // zuletzt sauber gestartete App – überlebt Versionswechsel
 const SCOPE = self.registration.scope;
@@ -24,7 +24,18 @@ const abs = (p) => new URL(p, SCOPE).href;
 const APP_FILES = [
   './index.html',
   './styles.css',
-  './js/app.js'
+  './js/ambient.js',
+  './js/app.js',
+  './js/calendar.js',
+  './js/cook.js',
+  './js/planner.js',
+  './js/shopping.js',
+  './js/state.js',
+  './js/sync.js',
+  './js/timers.js',
+  './js/util.js',
+  './js/views.js',
+  './js/weather.js'
 ].map(abs);
 const SHELL_URL = abs('./index.html');
 const PLAN_URL = abs('./plan.json');      // Cache-Schlüssel ohne ?t=…

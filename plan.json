@@ -476,6 +476,7 @@
   }
 ,
   "content": {
+    "household": {"portions": 3, "label": "2 Erwachsene + Kleinkind"},
     "weather": {"name": "Regensburg", "lat": 49.01, "lon": 12.1},
     "ambientPhotos": [
       {"src": "img/ruhemodus-winter.jpg", "months": [11, 12, 1, 2], "pos": "50% 60%"}

@@ -1127,6 +1127,13 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
   .meal-title{font-size:1.3rem}
 }
 @media (min-width:701px) and (max-width:1023px){.topbar{height:auto;padding-top:-webkit-calc(10px + env(safe-area-inset-top))!important;padding-top:calc(10px + env(safe-area-inset-top))!important}}
+/* iOS: Datum/Uhrzeit standen oben im Feld – Höhe über Innenabstand statt min-height, dann sitzt der Wert mittig */
+.field input[type=date],.field input[type=time]{min-height:0;height:auto;padding-top:15px;padding-bottom:15px;line-height:1.35}
+.field input[type=date]::-webkit-date-and-time-value,.field input[type=time]::-webkit-date-and-time-value{margin:0;min-height:1.35em;line-height:1.35}
+.field input[type=date]::-webkit-date-and-time-value{text-align:left}
+.field input[type=time]::-webkit-date-and-time-value{text-align:center}
+.field input[type=time]{text-align:center}
+@media (max-width:700px){.swatch{width:48px;height:48px;min-height:48px;margin:0 9px 6px 0}.swatch .ic{width:22px;height:22px}}
 </style>
 </head>
 <body>
@@ -1739,6 +1746,8 @@ function normalizeContent(c) {
   if (c.weather && typeof c.weather.lat === 'number' && typeof c.weather.lon === 'number') { out.weather = { name: String(c.weather.name || ''), lat: c.weather.lat, lon: c.weather.lon }; }
   out.ambientPhotos = isArray(c.ambientPhotos) ? c.ambientPhotos.filter(function (x) { return x && x.src; }) : [];
   out.shopRules = (c.shopRules && typeof c.shopRules === 'object') ? c.shopRules : {};
+  var hh = c.household;
+  if (hh && Number(hh.portions) > 0) { out.household = { portions: Number(hh.portions), label: String(hh.label || '') }; }
   return out;
 }
 
@@ -1753,7 +1762,34 @@ function rebuildRecipes() {
   ((state.plan && state.plan.recipes) || []).forEach(function (r) { m[r.id] = r; state.currentIds[r.id] = true; });
   state.myIds = {};
   Object.keys(mine).forEach(function (k) { var r = normalizeRecipe(mine[k]); if (r) { m[r.id] = r; state.myIds[r.id] = true; } });
+  Object.keys(m).forEach(function (k) { m[k] = householdScale(m[k]); });
   state.recipes = m;
+}
+
+/* Haushalt (plan.json content.household): Rezepte für weniger Portionen werden hochgerechnet.
+   Es wird immer aufgerundet – Reste fürs Abendessen oder den nächsten Tag sind gewollt. */
+function household() { return (state.plan && state.plan.content && state.plan.content.household) || null; }
+function roundUpAmount(a, unit) {
+  var u = String(unit || '').toLowerCase(), e = 1e-9;
+  if (u === 'g' || u === 'ml') { return a >= 100 ? Math.ceil(a / 10 - e) * 10 : Math.ceil(a / 5 - e) * 5; }
+  if (u === 'kg' || u === 'l') { return Math.ceil(a * 10 - e) / 10; }
+  if (!u || /st(ü|ue)ck|scheibe|dose|zehe|bund|packung|becher|glas|knolle|kopf/.test(u)) { return Math.max(1, Math.ceil(a - e)); }
+  return Math.ceil(a * 2 - e) / 2;   // EL, TL, Schuss …: auf halbe aufrunden
+}
+function householdScale(r) {
+  var hh = household();
+  if (!hh || !r || !r.servings || r.servings >= hh.portions) { return r; }
+  var f = hh.portions / r.servings, out = {}, k;
+  for (k in r) { if (hasOwn(r, k)) { out[k] = r[k]; } }
+  out.ingredients = r.ingredients.map(function (ing) {
+    var c = {}, j;
+    for (j in ing) { if (hasOwn(ing, j)) { c[j] = ing[j]; } }
+    if (ing.amount != null) { c.amount = roundUpAmount(ing.amount * f, ing.unit); }
+    return c;
+  });
+  out.servings = hh.portions;
+  out.scaledFrom = r.servings;
+  return out;
 }
 
 function applyPlan(raw, source, fetchedAt) {
@@ -2309,8 +2345,9 @@ function renderCookIngredients() {
   }).join('') || '<li class="muted">Keine Zutaten hinterlegt.</li>';
   $$('#cook .seg button').forEach(function (b) { setClass(b, 'active', +b.getAttribute('data-f') === p.factor); });
   var sv = servingsText(r, p.factor);
+  var hhl = r.scaledFrom && household() && household().label;
   $('#factorNote').textContent = sv
-    ? 'Mengen für ' + sv + (p.factor !== 1 ? ' (' + fmtFactor(p.factor) + ')' : '')
+    ? 'Mengen für ' + sv + (p.factor !== 1 ? ' (' + fmtFactor(p.factor) + ')' : (hhl ? ' · ' + hhl : ''))
     : (p.factor !== 1 ? 'Mengen auf ' + fmtFactor(p.factor) + ' umgerechnet' : '');
   $('#ingCount').textContent = r.ingredients.length ? p.ing.length + ' von ' + r.ingredients.length + ' bereitgelegt' : '';
 }
@@ -4398,8 +4435,10 @@ function renderWeather() {
    • Ohne Netz bleibt alles lokal gespeichert und wird später nachgeholt.
    ========================================================= */
 var LEGACY_FAM = 'familie', FAM_RX = /^[A-Za-z0-9_-]{24,64}$/;
+// Supabase-Schlüssel (sb_…, eyJ…) sind keine Familien-Schlüssel – sonst landet ein Gerät allein in einer eigenen Zeile
+function famOk(f) { return FAM_RX.test(f || '') && !/^(sb_|eyJ)/.test(f); }
 var sync = { busy: false, again: false, timer: null, status: 'off', msg: '', lastOk: +(store.get(LS.syncLast, 0) || 0), offArmed: false, offTimer: null };
-function famOf(cfg) { return cfg && cfg.fam && FAM_RX.test(cfg.fam) ? cfg.fam : LEGACY_FAM; }
+function famOf(cfg) { return cfg && cfg.fam && famOk(cfg.fam) ? cfg.fam : LEGACY_FAM; }
 function syncRpc(cfg, fn, args, cb) {
   args = args || {};
   if (!hasOwn(args, 'p_fam') && fn !== 'kueche_claim') { args.p_fam = famOf(cfg); }
@@ -4725,10 +4764,10 @@ function parseSetup(text) {
   if (m) {
     try { o = JSON.parse(b64urlDecode(m[1])); } catch (e) { return null; }
     var url = normSyncUrl(o.u), key = String(o.k || '').replace(/\s+/g, '');
-    if (!url || !key || keyIsSecret(key) || !FAM_RX.test(o.f || '')) { return null; }
+    if (!url || !key || keyIsSecret(key) || !famOk(o.f)) { return null; }
     return { url: url, key: key, fam: o.f };
   }
-  if (FAM_RX.test(t)) { return { fam: t }; }
+  if (famOk(t)) { return { fam: t }; }
   return null;
 }
 function applySetup(o, quiet) {
@@ -4801,7 +4840,11 @@ function showSetupQr() {
 }
 function applyFamInput() {
   var o = parseSetup($('#famInput') ? $('#famInput').value : '');
-  if (!o) { toast('Bitte den Einrichtungs-Link oder den Familien-Schlüssel einfügen.', 5000); return; }
+  if (!o) {
+    var v = $('#famInput') ? $('#famInput').value.replace(/^\s+|\s+$/g, '') : '';
+    toast(/^(sb_|eyJ)/.test(v) ? 'Das ist der Supabase-Schlüssel, nicht der Familien-Schlüssel. Bitte den Einrichtungs-Link von einem verbundenen Gerät einfügen.' : 'Bitte den Einrichtungs-Link oder den Familien-Schlüssel einfügen.', 7000);
+    return;
+  }
   applySetup(o);
 }
 function renderFamBox() {

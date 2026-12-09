@@ -131,7 +131,7 @@ export function planSuggest(key) {
 function planCellHTML(key, i, slot, id, changed) {
   const iso = isoDate(dateOf(key, i));
   const r = id && state.recipes[id];
-  return `<button class="plan-cell ${slot}${id ? '' : ' empty'}" data-action="pick" data-date="${iso}" data-slot="${slot}" data-label="${slot === 'lunch' ? 'Mittag' : 'Abend'}"><span class="bi start"><span class="pc-dish">${ico(r ? dishIcon(r.title) : 'plus')}</span><span class="pc-text"><b>${r ? esc(r.title) : (id ? 'Rezept fehlt' : 'Gericht wählen')}</b>${r ? `<small>${[r.prepTime ? `${r.prepTime} Min.` : '', servingsText(r)].filter(Boolean).join(' · ')}</small>` : ''}</span></span>${changed ? '<span class="chg" title="angepasst"></span>' : ''}</button>`;
+  return `<button class="plan-cell ${slot}${id ? '' : ' empty'}" data-action="pick" data-date="${iso}" data-slot="${slot}" data-label="${slot === 'lunch' ? 'Mittag' : 'Abend'}"><span class="bi start"><span class="pc-dish">${ico(r ? dishIcon(r.title) : 'plus')}</span><span class="pc-text"><b>${r ? esc(r.title) : (id ? 'Rezept fehlt' : 'Gericht wählen')}</b>${r ? `<small>${[r.prepTime ? `${r.prepTime} Min.` : '', servingsText(r)].filter(Boolean).join(' · ')}</small>` : ''}</span></span></button>`;
 }
 
 export function renderEdit() {

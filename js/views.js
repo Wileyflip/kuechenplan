@@ -45,7 +45,7 @@ function mealHero(slot, id, changed, iso) {
   const label = slot === 'lunch' ? 'Mittagessen' : 'Abendessen';
   const icon = slot === 'lunch' ? ico('sun') : ico('moon');
   const btnClass = slot === 'lunch' ? 'terra' : 'primary';
-  const chg = changed ? '<span class="tag">geändert</span>' : '';
+  const chg = '';   // keine „geändert“-Markierung – war im Alltag nur verwirrend
   const pick = ` data-date="${iso}" data-slot="${slot}"`;
   if (!id) {
     return `<div class="meal-hero ${slot} empty" data-action="pick"${pick}><div class="meal-label">${icon}${label}${chg}</div><div class="meal-title">Nichts geplant</div><span class="btn soft xl">${bi('plus', 'Gericht auswählen')}</span></div>`;
@@ -66,7 +66,7 @@ function wdMeal(slot, id, changed, iso) {
     return `<button class="wd-meal none" data-action="pick"${pick}><span class="wd-slot">${label}</span><span class="wd-title">${ico('plus')} Gericht wählen</span></button>`;
   }
   const r = state.recipes[id];
-  return `<button class="wd-meal ${slot}" data-action="${r ? 'cook' : 'pick'}" data-id="${esc(id)}" data-long="1"${pick}>${changed ? '<span class="chg" title="Gegenüber dem Grundplan geändert">geändert</span>' : ''}<span class="wd-slot">${r ? ico(dishIcon(r.title)) : ''}${label}</span><span class="wd-title">${r ? esc(r.title) : 'Rezept fehlt'}</span>${r && r.prepTime ? `<span class="wd-time">${ico('clock')}${r.prepTime} Min.${r.servings ? ` · ${fmtNum(r.servings, '')} Port.` : ''}</span>` : ''}</button>`;
+  return `<button class="wd-meal ${slot}" data-action="${r ? 'cook' : 'pick'}" data-id="${esc(id)}" data-long="1"${pick}><span class="wd-slot">${r ? ico(dishIcon(r.title)) : ''}${label}</span><span class="wd-title">${r ? esc(r.title) : 'Rezept fehlt'}</span>${r && r.prepTime ? `<span class="wd-time">${ico('clock')}${r.prepTime} Min.${r.servings ? ` · ${fmtNum(r.servings, '')} Port.` : ''}</span>` : ''}</button>`;
 }
 
 export function planStatusText() {

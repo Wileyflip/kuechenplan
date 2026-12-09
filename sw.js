@@ -1,179 +1,186 @@
 /* =========================================================
-   Service Worker – Küchen-App  (ES5-Syntax, nur Promise-Ketten)
+   Service Worker – Küchen-App
    ---------------------------------------------------------
-   plan.json   → Network-First, immer am Browser-Cache vorbei.
-                 Der gespeicherte Stand wird NUR genutzt, wenn das
-                 Netzwerk nicht erreichbar ist.
-   index.html  → Network-First (mit Revalidierung), damit
-                 App-Updates auf GitHub ebenfalls sofort ankommen.
-                 Offline wird die zuletzt geladene Fassung gestartet.
-   Sicherer Start: meldet die App „boot-ok“, wird diese Fassung als
-                 „letzte gute“ (kueche-good) aufgehoben; ?safe=1 startet sie.
-   Alles andere geht unverändert ans Netzwerk.
-   Hinweis: Ältere Geräte wie das iPad 2 (iOS 9) kennen keine
-   Service Worker – dort wird diese Datei einfach nie geladen.
+   App-Dateien (index.html, styles.css, js/*.js)
+               → Network-First (am Browser-Cache vorbei), damit Updates
+                 sofort ankommen. Offline startet die zuletzt geladene Fassung.
+   plan.json   → Network-First; der gespeicherte Stand nur ohne Netz.
+   Bilder      → aus dem Cache, im Hintergrund aktualisiert.
+   Sicherer Start: meldet die App „boot-ok“, wird der komplette Satz
+                 App-Dateien als „letzte gute“ Fassung (kueche-good)
+                 aufgehoben. Eine Seite mit ?safe=1 bekommt alle Dateien
+                 aus diesem Satz – nie eine Mischung aus alt und neu.
+   WICHTIG: neue Dateien der App hier in APP_FILES eintragen
+   (der Test check_files prüft das).
    ========================================================= */
 
-var VERSION = 'v4';
-var GOOD_CACHE = 'kueche-good';   // zuletzt sauber gestartete App – überlebt Versionswechsel
-var CACHE = 'kueche-' + VERSION;
-var SCOPE = self.registration.scope;
-var SHELL_URL = new URL('./index.html', SCOPE).href;
-var PLAN_URL = new URL('./plan.json', SCOPE).href;   // Cache-Schlüssel ohne ?t=…
-var PHOTO_URLS = [new URL('./img/ruhemodus-winter.jpg', SCOPE).href];  // Ruhemodus-Bilder
-var SCOPE_PATH = new URL(SCOPE).pathname;
-var NET_TIMEOUT = 10000; // ms – danach gilt das Netz als „hängend“ (z. B. WLAN ohne Internet)
+const VERSION = 'v5';
+const CACHE = `kueche-${VERSION}`;
+const GOOD_CACHE = 'kueche-good';   // zuletzt sauber gestartete App – überlebt Versionswechsel
+const SCOPE = self.registration.scope;
+const SCOPE_PATH = new URL(SCOPE).pathname;
+const abs = (p) => new URL(p, SCOPE).href;
+
+const APP_FILES = [
+  './index.html',
+  './styles.css',
+  './js/app.js'
+].map(abs);
+const SHELL_URL = abs('./index.html');
+const PLAN_URL = abs('./plan.json');      // Cache-Schlüssel ohne ?t=…
+const PHOTO_URLS = ['./img/ruhemodus-winter.jpg', './img/icon-180.png'].map(abs);
+const NET_TIMEOUT = 10000; // ms – danach gilt das Netz als „hängend“ (z. B. WLAN ohne Internet)
 
 /* ---------- Installation: App & Plan einmal vorab speichern ---------- */
-self.addEventListener('install', function (event) {
-  event.waitUntil(
-    caches.open(CACHE).then(function (cache) {
-      return Promise.all([SHELL_URL, PLAN_URL].concat(PHOTO_URLS).map(function (url) {
-        return fetch(url, { cache: 'no-store' }).then(function (res) {
-          if (res.ok) { return cache.put(url, res); }
-        }).catch(function () { /* offline bei der Installation – wird später nachgeholt */ });
-      }));
-    }).then(function () { return self.skipWaiting(); })
-  );
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await Promise.all([...APP_FILES, PLAN_URL, ...PHOTO_URLS].map(async (url) => {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (res.ok) await cache.put(url, res);
+      } catch { /* offline bei der Installation – wird später nachgeholt */ }
+    }));
+    await self.skipWaiting();
+  })());
 });
 
 /* ---------- Aktivierung: alte Versionen aufräumen ---------- */
-self.addEventListener('activate', function (event) {
-  event.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) {
-        return k.indexOf('kueche-') === 0 && k !== CACHE && k !== GOOD_CACHE;
-      }).map(function (k) { return caches.delete(k); }));
-    }).then(function () { return self.clients.claim(); })
-  );
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k.startsWith('kueche-') && k !== CACHE && k !== GOOD_CACHE).map((k) => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
 
 /* ---------- Routing ---------- */
-self.addEventListener('fetch', function (event) {
-  var req = event.request;
-  if (req.method !== 'GET') { return; }
-  var url = new URL(req.url);
-  if (url.origin !== self.location.origin || url.pathname.indexOf(SCOPE_PATH) !== 0) { return; }
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin || !url.pathname.startsWith(SCOPE_PATH)) return;
 
-  if (url.pathname === SCOPE_PATH + 'plan.json') {
+  if (url.pathname === `${SCOPE_PATH}plan.json`) {
     event.respondWith(planNetworkFirst(req));
     return;
   }
   if (req.mode === 'navigate') {
-    if (/[?&]safe=1/.test(url.search)) { event.respondWith(goodShell(req, url)); return; }
-    event.respondWith(shellNetworkFirst(req, url));
+    const isShell = url.pathname === SCOPE_PATH || url.pathname === `${SCOPE_PATH}index.html`;
+    if (/[?&]safe=1/.test(url.search)) { event.respondWith(fromGood(SHELL_URL, () => appNetworkFirst(req, isShell ? SHELL_URL : null))); return; }
+    event.respondWith(appNetworkFirst(req, isShell ? SHELL_URL : null, true));
     return;
   }
-  if (url.pathname.indexOf(SCOPE_PATH + 'img/') === 0) {
+  const key = abs('.' + url.pathname.slice(SCOPE_PATH.length - 1));
+  if (APP_FILES.includes(key)) {
+    event.respondWith((async () => {
+      if (await isSafeClient(event.clientId)) return fromGood(key, () => appNetworkFirst(req, key));
+      return appNetworkFirst(req, key);
+    })());
+    return;
+  }
+  if (url.pathname.startsWith(`${SCOPE_PATH}img/`)) {
     event.respondWith(imageCacheFirst(req));
   }
 });
 
 /* ---------- Hilfsfunktionen ---------- */
-function fetchWithTimeout(request, cacheMode) {
-  var ctl = typeof AbortController === 'function' ? new AbortController() : null;
-  var init = { cache: cacheMode };
-  if (ctl) { init.signal = ctl.signal; }
-  return new Promise(function (resolve, reject) {
-    var timer = setTimeout(function () {
-      if (ctl) { ctl.abort(); }
-      reject(new Error('Zeitüberschreitung'));
-    }, NET_TIMEOUT);
-    fetch(request, init).then(function (res) {
-      clearTimeout(timer); resolve(res);
-    }, function (err) {
-      clearTimeout(timer); reject(err);
-    });
-  });
+async function fetchWithTimeout(request, cacheMode) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), NET_TIMEOUT);
+  try {
+    return await fetch(request, { cache: cacheMode, signal: ctl.signal });
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 // Kopie aus dem Cache; markOffline setzt X-Kueche-Offline, damit die App
 // ehrlich „Offline – gespeicherter Plan“ anzeigt.
-function cachedCopy(key, markOffline) {
-  return caches.open(CACHE).then(function (cache) {
-    return cache.match(key);
-  }).then(function (hit) {
-    if (!hit) { return null; }
-    if (!markOffline) { return hit; }
-    var headers = new Headers(hit.headers);
-    headers.set('X-Kueche-Offline', '1');
-    return hit.blob().then(function (body) {
-      return new Response(body, { status: hit.status, statusText: hit.statusText, headers: headers });
-    });
-  });
+async function cachedCopy(key, markOffline) {
+  const hit = await (await caches.open(CACHE)).match(key);
+  if (!hit || !markOffline) return hit || null;
+  const headers = new Headers(hit.headers);
+  headers.set('X-Kueche-Offline', '1');
+  return new Response(await hit.blob(), { status: hit.status, statusText: hit.statusText, headers });
+}
+
+async function isSafeClient(clientId) {
+  if (!clientId) return false;
+  const client = await self.clients.get(clientId);
+  return !!client && /[?&]safe=1/.test(new URL(client.url).search);
 }
 
 /* ---------- plan.json: immer zuerst Netzwerk ---------- */
-function planNetworkFirst(req) {
-  return fetchWithTimeout(req, 'no-store').then(function (res) {
-    if (!res.ok) { return res; } // 404/500 unverändert durchreichen – die App entscheidet
-    // Nur gültiges JSON als Offline-Fallback speichern
-    var copy = res.clone();
-    return res.clone().json().then(function () {
-      return caches.open(CACHE).then(function (cache) { return cache.put(PLAN_URL, copy); });
-    }).catch(function () { /* fehlerhafte plan.json nicht speichern */ }).then(function () { return res; });
-  }).catch(function () {
-    return cachedCopy(PLAN_URL, true).then(function (cached) {
-      if (cached) { return cached; }
-      return new Response(JSON.stringify({ error: 'offline' }), {
-        status: 503,
-        headers: { 'Content-Type': 'application/json', 'X-Kueche-Offline': '1' }
-      });
+async function planNetworkFirst(req) {
+  try {
+    const res = await fetchWithTimeout(req, 'no-store');
+    if (!res.ok) return res; // 404/500 unverändert durchreichen – die App entscheidet
+    try {
+      await res.clone().json();   // nur gültiges JSON als Offline-Fallback speichern
+      await (await caches.open(CACHE)).put(PLAN_URL, res.clone());
+    } catch { /* fehlerhafte plan.json nicht speichern */ }
+    return res;
+  } catch {
+    const cached = await cachedCopy(PLAN_URL, true);
+    if (cached) return cached;
+    return new Response(JSON.stringify({ error: 'offline' }), {
+      status: 503,
+      headers: { 'Content-Type': 'application/json', 'X-Kueche-Offline': '1' }
     });
-  });
+  }
 }
 
-/* ---------- index.html: zuerst Netzwerk, offline aus dem Cache ---------- */
-function shellNetworkFirst(req, url) {
-  var isShell = url.pathname === SCOPE_PATH || url.pathname === SCOPE_PATH + 'index.html';
-  return fetchWithTimeout(req, 'no-cache').then(function (res) {
-    if (isShell && res.ok && res.type === 'basic') {
-      var copy = res.clone();
-      return caches.open(CACHE).then(function (cache) { return cache.put(SHELL_URL, copy); })
-        .catch(function () { /* Speicher voll – egal */ })
-        .then(function () { return res; });
+/* ---------- App-Dateien: zuerst Netzwerk, offline aus dem Cache ---------- */
+async function appNetworkFirst(req, key, isNavigation) {
+  try {
+    const res = await fetchWithTimeout(req, 'no-cache');
+    if (key && res.ok && res.type === 'basic') {
+      try { await (await caches.open(CACHE)).put(key, res.clone()); } catch { /* Speicher voll – egal */ }
     }
     return res;
-  }).catch(function () {
-    var lookup = isShell ? cachedCopy(SHELL_URL, false) : Promise.resolve(null);
-    return lookup.then(function (cached) {
-      if (cached) { return cached; }
-      return new Response(
-        '<!DOCTYPE html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-        '<title>Offline</title><body style="font-family:-apple-system,system-ui,sans-serif;background:#FAF8F5;color:#2A2622;text-align:center;padding-top:30vh;margin:0">' +
-        '<h1>Keine Verbindung</h1><p>Die Küchen-App wurde auf diesem Gerät noch nicht gespeichert.<br>Bitte einmal mit WLAN öffnen.</p></body></html>',
-        { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
-      );
-    });
-  });
+  } catch (err) {
+    const cached = key ? await cachedCopy(key, false) : null;
+    if (cached) return cached;
+    if (!isNavigation) throw err;
+    return new Response(
+      '<!DOCTYPE html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<title>Offline</title><body style="font-family:-apple-system,system-ui,sans-serif;background:#FAF8F5;color:#2A2622;text-align:center;padding-top:30vh;margin:0">' +
+      '<h1>Keine Verbindung</h1><p>Die Küchen-App wurde auf diesem Gerät noch nicht gespeichert.<br>Bitte einmal mit WLAN öffnen.</p></body></html>',
+      { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+    );
+  }
 }
 
 /* ---------- Bilder (Ruhemodus): aus dem Cache, im Hintergrund nachladen ---------- */
-function imageCacheFirst(req) {
-  return caches.open(CACHE).then(function (cache) {
-    return cache.match(req).then(function (hit) {
-      var net = fetch(req).then(function (res) {
-        if (res.ok) { cache.put(req, res.clone()); }
-        return res;
-      });
-      if (hit) { net.catch(function () { /* offline – Cache reicht */ }); return hit; }
-      return net;
-    });
+async function imageCacheFirst(req) {
+  const cache = await caches.open(CACHE);
+  const hit = await cache.match(req);
+  const net = fetch(req).then((res) => {
+    if (res.ok) cache.put(req, res.clone());
+    return res;
   });
+  if (hit) { net.catch(() => { /* offline – Cache reicht */ }); return hit; }
+  return net;
 }
 
 /* ---------- Sicherer Start ---------- */
-self.addEventListener('message', function (event) {
-  if (!event.data || event.data.type !== 'boot-ok') { return; }
-  event.waitUntil(caches.open(CACHE).then(function (cache) {
-    return cache.match(SHELL_URL);
-  }).then(function (hit) {
-    if (!hit) { return null; }
-    return caches.open(GOOD_CACHE).then(function (good) { return good.put(SHELL_URL, hit); });
-  }).catch(function () { /* egal */ }));
+self.addEventListener('message', (event) => {
+  if (!event.data || event.data.type !== 'boot-ok') return;
+  event.waitUntil((async () => {
+    try {
+      const cache = await caches.open(CACHE);
+      const hits = await Promise.all(APP_FILES.map((u) => cache.match(u)));
+      if (hits.some((h) => !h)) return;   // nur einen vollständigen Satz als „gut“ merken
+      const good = await caches.open(GOOD_CACHE);
+      await Promise.all(APP_FILES.map((u, i) => good.put(u, hits[i])));
+    } catch { /* egal */ }
+  })());
 });
-function goodShell(req, url) {
-  return caches.open(GOOD_CACHE).then(function (good) { return good.match(SHELL_URL); }).then(function (hit) {
-    return hit || shellNetworkFirst(req, url);
-  }, function () { return shellNetworkFirst(req, url); });
+async function fromGood(key, fallback) {
+  try {
+    const hit = await (await caches.open(GOOD_CACHE)).match(key);
+    if (hit) return hit;
+  } catch { /* weiter mit Netz */ }
+  return fallback();
 }

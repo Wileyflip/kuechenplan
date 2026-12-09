@@ -1232,3 +1232,21 @@ html.theme-dark .std-chip.del{border-color:#5A372B;background:#3A2620}
 html.theme-dark .mh-edit,html.theme-dark .pc-dish{background:rgba(255,255,255,.08);border-color:var(--c-line)}
 html.theme-dark .xg-h,html.theme-dark .io-arch li,html.theme-dark .hs-list li,html.theme-dark .set-h2,html.theme-dark .io-backup,html.theme-dark .io-arch{border-color:var(--c-line)}
 html.theme-dark .io-cols > .card{border-color:var(--c-line)}
+/* „geändert“ statt eines unerklärten Punkts: Mahlzeit weicht vom Grundplan ab */
+.wd-meal .chg{position:static;float:right;align-self:flex-end;margin:-2px -3px 2px 4px;width:auto;height:auto;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.75);color:var(--c-orange-dark);font-size:.6rem;font-weight:800;letter-spacing:.02em;line-height:1.5}
+.wd-meal.dinner .chg{color:var(--c-green-dark)}
+html.theme-dark .wd-meal .chg{background:rgba(255,255,255,.1)}
+/* Handy: Kochmodus-Kopf zweizeilig, damit der Rezepttitel lesbar bleibt */
+@media (max-width:700px){
+  .cook-head{height:112px;flex-wrap:wrap;align-content:center;padding:8px 12px}
+  .cook-head > * + *{margin-left:0}
+  .cook-head .back{min-height:42px;padding:0 12px 0 6px}
+  .cook-actions{margin-left:auto}
+  .cook-actions > * + *{margin-left:6px}
+  .cook-actions .btn,.cook-actions .icon-btn,.cook-actions .fav{min-height:42px;height:42px}
+  .cook-actions .fav{width:42px}
+  .cook-title{order:3;flex:1 1 100%;margin-top:6px}
+  .cook-title h2{font-size:1.2rem}
+  .cook-title .eyebrow{font-size:.76rem}
+  .cook-body{top:112px}
+}

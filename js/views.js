@@ -66,7 +66,7 @@ function wdMeal(slot, id, changed, iso) {
     return `<button class="wd-meal none" data-action="pick"${pick}><span class="wd-slot">${label}</span><span class="wd-title">${ico('plus')} Gericht wählen</span></button>`;
   }
   const r = state.recipes[id];
-  return `<button class="wd-meal ${slot}" data-action="${r ? 'cook' : 'pick'}" data-id="${esc(id)}" data-long="1"${pick}>${changed ? '<span class="chg" title="angepasst"></span>' : ''}<span class="wd-slot">${r ? ico(dishIcon(r.title)) : ''}${label}</span><span class="wd-title">${r ? esc(r.title) : 'Rezept fehlt'}</span>${r && r.prepTime ? `<span class="wd-time">${ico('clock')}${r.prepTime} Min.${r.servings ? ` · ${fmtNum(r.servings, '')} Port.` : ''}</span>` : ''}</button>`;
+  return `<button class="wd-meal ${slot}" data-action="${r ? 'cook' : 'pick'}" data-id="${esc(id)}" data-long="1"${pick}>${changed ? '<span class="chg" title="Gegenüber dem Grundplan geändert">geändert</span>' : ''}<span class="wd-slot">${r ? ico(dishIcon(r.title)) : ''}${label}</span><span class="wd-title">${r ? esc(r.title) : 'Rezept fehlt'}</span>${r && r.prepTime ? `<span class="wd-time">${ico('clock')}${r.prepTime} Min.${r.servings ? ` · ${fmtNum(r.servings, '')} Port.` : ''}</span>` : ''}</button>`;
 }
 
 export function planStatusText() {

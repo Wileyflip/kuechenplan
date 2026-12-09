@@ -1300,3 +1300,22 @@ html:has(#ambient:not([hidden])),html:has(#ambient:not([hidden])) body{backgroun
 /* Streifen hinter Uhrzeit/Akku in der Farbe der App: hell im hellen Modus, dunkel im Dark Mode
    (iOS 26 färbt Uhrzeit und Akku passend zum Hintergrund) */
 .topbar:before{background:var(--c-bg)}
+/* Rezepte (Tablet/Desktop): „Neues Rezept“ rutschte allein in eine eigene Zeile. Jetzt immer zweite Zeile:
+   links Kacheln/Liste und die Anzahl, rechts der Knopf. */
+@media (min-width:701px){
+  .book-toolbar::after{content:"";order:19;width:100%;height:0}
+  .book-view{order:20}
+  .book-count{order:21;flex:1 1 auto;width:auto;margin:0 4px}
+  .book-new{order:22;margin-left:auto}
+}
+/* Wischen zwischen den Ansichten: neue Ansicht gleitet kurz von der Seite herein */
+@keyframes swipeInL{from{opacity:.4;transform:translate3d(28px,0,0)}to{opacity:1;transform:none}}
+@keyframes swipeInR{from{opacity:.4;transform:translate3d(-28px,0,0)}to{opacity:1;transform:none}}
+.view.swipe-in-l{animation:swipeInL .22s ease-out}
+.view.swipe-in-r{animation:swipeInR .22s ease-out}
+@media (prefers-reduced-motion:reduce){.view.swipe-in-l,.view.swipe-in-r{animation:none}}
+/* iPhone: Tab-Leiste unten näher an den Rand (weniger leerer Platz unter den Symbolen),
+   Abstand zum Home-Balken bleibt */
+@media (max-width:700px){
+  .tabs{padding-bottom:max(6px, calc(env(safe-area-inset-bottom) - 16px))}
+}

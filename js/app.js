@@ -10,7 +10,7 @@ import { closeHist, closeIO, closePicker, closeRecEditor, closeSched, deleteMyRe
 import { acquireWake, addTimer, alarms, beep, bootOk, closeTimerPanel, dismissAlarm, ensureAudio, fsRequest, nativeBridge, nativePost, openTimerPanel, postTimersNative, registerSW, renderTimerList, tickTimers, timerAction, toggleFullscreen, toggleWake, updateFsUI, updateWakeUI, wakeLock, wakeWanted } from './timers.js';
 import { calMode, calSelect, calShift, calToday, closeEventEditor, deleteEventFromEditor, evEdit, openEventEditor, renderCal, renderSwatches, saveEventFromEditor, toggleEventDone } from './calendar.js';
 import { closeWeather, loadWeather, openWeather } from './weather.js';
-import { applyFamInput, closeSyncSettings, createFamKey, disarmSyncOff, getSyncCfg, handleSetupHash, openSyncSettings, removeSync, renderFamSettings, saveHousehold, savePeople, saveQuotes, snoozeSyncBanner, saveSyncSettings, setFamSet, setSyncStatus, shareSetup, showSetupQr, syncNow, wxPick, wxSearch } from './sync.js';
+import { applyFamInput, pasteFamInput, closeSyncSettings, createFamKey, disarmSyncOff, getSyncCfg, handleSetupHash, openSyncSettings, removeSync, renderFamSettings, saveHousehold, savePeople, saveQuotes, snoozeSyncBanner, saveSyncSettings, setFamSet, setSyncStatus, shareSetup, showSetupQr, syncNow, wxPick, wxSearch } from './sync.js';
 import { ambientMinute, ambientOn, checkIdle, exitAmbient, markActivity, renderAmbient, setAmbientAuto, startAmbientNow, updateAmbientPhoto, updateSeason } from './ambient.js';
 
 /* =========================================================
@@ -200,7 +200,11 @@ const actions = {
   'ambient-exit': function () { exitAmbient(); },
   'ambient-start': function () { startAmbientNow(); },
   'amb-auto': function (el) { setAmbientAuto(+el.getAttribute('data-min')); },
-  'sync-open': function () { openSyncSettings(); },
+  'sync-open': function () {
+    openSyncSettings();
+    // Noch nicht verbunden: direkt zum Verbinden-Feld springen
+    if (!getSyncCfg()) { setTimeout(() => { const b = $('#famBox'); if (b && b.scrollIntoView) { b.scrollIntoView({ block: 'center' }); } }, 80); }
+  },
   'wx-open': function () { openWeather(); },
   'wx-close': function () { closeWeather(); },
   'sync-hint-later': function () { snoozeSyncBanner(); },
@@ -216,6 +220,7 @@ const actions = {
   'fam-share': function () { shareSetup(); },
   'fam-qr': function () { showSetupQr(); },
   'fam-apply': function () { applyFamInput(); },
+  'fam-paste': function () { pasteFamInput(); },
   'sync-save': function () { saveSyncSettings(); },
   'sync-now': function () { if (!getSyncCfg()) { toast('Bitte zuerst URL und API Key speichern.'); return; } syncNow(); },
   'sync-off': function () { removeSync(); }

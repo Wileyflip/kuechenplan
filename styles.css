@@ -1375,3 +1375,41 @@ body{overflow-x:hidden;overflow-x:clip}
   .pull-gear .ic{width:24px;height:24px}
   .pull-gear.ready{color:#fff;background:var(--c-green)}
 }
+/* ---------- iPhone: klarer, ruhiger ----------
+   Aktiver Tab: grün getönte Kapsel mit grünem Symbol und Text (auch im Dark Mode sichtbar).
+   Haus: nur aktiv grün gefüllt, sonst ruhig mit grünem Symbol – so konkurriert es nicht mit dem aktiven Tab. */
+@media (max-width:700px){
+  .tabs .tab:not(.tab-home){color:var(--c-muted);background:transparent;box-shadow:none}
+  .tabs .tab.active:not(.tab-home),html.theme-dark .tabs .tab.active:not(.tab-home){background:rgba(74,124,89,.16);color:var(--c-green);box-shadow:none}
+  html.theme-dark .tabs .tab.active:not(.tab-home){background:rgba(147,199,162,.16);color:var(--c-green-dark)}
+  .tabs .tab.active .lbl-tiny,.tabs .tab.active .lbl-short{font-weight:800}
+  .tab-home .bi{background:var(--c-card);color:var(--c-green);box-shadow:0 4px 14px rgba(46,90,60,.18)}
+  html.theme-dark .tab-home .bi{background:var(--c-soft);color:var(--c-green-dark)}
+  .tab-home.active .bi,html.theme-dark .tab-home.active .bi{background:var(--c-green);color:#fff;box-shadow:0 6px 18px rgba(46,90,60,.4),0 0 0 3px rgba(95,155,114,.28)}
+
+  /* Einkauf: kein großer Kopf mehr – eine Zeile mit Anzahl und zwei runden Knöpfen */
+  .shop-head{flex-wrap:nowrap;background:transparent;box-shadow:none;border:0;padding:2px 2px 10px}
+  .shop-title{margin:0;min-width:0;flex:1 1 auto}
+  .shop-title h2{font-size:1.3rem}
+  .shop-title p{margin-top:2px;font-size:.84rem}
+  .sh-detail{display:none}
+  .shop-actions{width:auto;flex:none;flex-wrap:nowrap;margin:0 0 0 10px}
+  .shop-actions .btn{flex:none;width:46px;min-width:46px;height:46px;min-height:46px;padding:0;margin:0 0 0 8px;border-radius:50%;justify-content:center}
+  .shop-actions .btn .bi > span{display:none}
+  .shop-actions .btn.confirm{width:auto;padding:0 14px;border-radius:23px}
+  .shop-actions .btn.confirm .bi > span{display:inline}
+
+  /* Rezepte: schlichte Suche mit rundem Plus daneben, kleine Filter, Ansicht & Anzahl in einer leisen Zeile */
+  .book-toolbar{padding:2px 0 6px}
+  .book-toolbar .search{order:1;flex:1 1 0%;min-height:44px;border:0;border-radius:22px;background:var(--c-soft);margin:0 0 8px;padding:0 6px 0 14px}
+  .book-toolbar .search input{min-height:42px;font-size:1rem;margin-left:8px;background:transparent!important;border:0!important;box-shadow:none!important}
+  .book-toolbar .search .ic{width:18px;height:18px;opacity:.7}
+  .book-new{order:2;flex:none;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;margin:0 0 8px 8px;border-radius:50%;justify-content:center}
+  .book-new .bi > span{display:none}
+  .book-toolbar .chips{order:3;flex:1 1 100%;margin-bottom:6px}
+  .book-toolbar .chip{min-height:34px;padding:0 13px;font-size:.86rem;border-color:transparent;background:var(--c-soft)}
+  .book-toolbar .chip.active{background:var(--c-text);color:var(--c-bg)}
+  .book-count{order:4;flex:1 1 auto;width:auto;margin:0 4px;font-size:.8rem}
+  .book-view{order:5;margin:0}
+  .book-view button{min-height:32px;min-width:40px;padding:0 8px}
+}

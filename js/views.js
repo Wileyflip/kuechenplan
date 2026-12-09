@@ -82,7 +82,7 @@ export function planStatusText() {
   return '';
 }
 
-function wxCardHTML() { const inner = weatherCardInner(); return `<div class="wx-card" id="wxCard" data-action="wx-open" role="button" tabindex="0"${inner ? '' : ' hidden'}>${inner}</div>`; }
+function wxCardHTML() { const inner = weatherCardInner(); return `<div class="wx-home" id="wxCard" data-action="wx-open" role="button" tabindex="0"${inner ? '' : ' hidden'}>${inner}</div>`; }
 export function renderToday() {
   const el = $('#view-today');
   if (!state.plan && !recipeCount()) { el.innerHTML = emptyPlanHTML(); return; }

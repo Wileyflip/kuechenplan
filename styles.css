@@ -1319,3 +1319,11 @@ html:has(#ambient:not([hidden])),html:has(#ambient:not([hidden])) body{backgroun
 @media (max-width:700px){
   .tabs{padding-bottom:max(6px, calc(env(safe-area-inset-bottom) - 16px))}
 }
+/* iPhone: Tab-Leiste als schwebende Kapsel, die der Rundung des Bildschirms folgt
+   (Abstand zu Seiten und Home-Balken, runde Enden wie bei iOS) */
+@media (max-width:700px){
+  .tabs{left:12px;right:12px;bottom:max(10px, calc(env(safe-area-inset-bottom) - 12px));padding:6px;border-radius:34px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.84);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);box-shadow:0 10px 30px rgba(60,40,20,.16),0 1px 3px rgba(60,40,20,.08)}
+  .tab{border-radius:28px;min-height:56px}
+  main,body.v-today main,body.v-week main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  html.theme-dark .tabs{background:rgba(37,32,28,.86);border-color:rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+}

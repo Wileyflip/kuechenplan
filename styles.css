@@ -1321,3 +1321,20 @@ html:has(#ambient:not([hidden])),html:has(#ambient:not([hidden])) body{backgroun
   main,body.v-today main,body.v-week main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
   html.theme-dark .tabs{background:rgba(37,32,28,.86);border-color:rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.45)}
 }
+/* iPhone: Start-Knopf (Haus) mittig als hervorgehobener Kreis, der leicht aus der Leiste herausragt.
+   Links Wochenplan/Rezepte, rechts Einkauf/Kalender/Planen – links etwas breiter, damit das Haus (fast) mittig sitzt. */
+@media (max-width:700px){
+  .tabs{overflow:visible}
+  .tab[data-view="week"]{order:1}.tab[data-view="book"]{order:2}.tab-home{order:3}
+  .tab[data-view="shop"]{order:4}.tab[data-view="cal"]{order:5}.tab[data-view="edit"]{order:6}
+  .tab[data-view="week"],.tab[data-view="book"]{flex:1.25 1 0%}
+  .tab{font-size:.68rem;padding:0 1px}
+  .tab + .tab{margin-left:0}
+  .tab-home{flex:0 0 62px;min-height:56px;background:transparent!important;box-shadow:none!important;position:relative;margin:0 4px!important}
+  .tab-home .bi{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-42px 0 0 -30px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;background:var(--c-green);color:#fff;
+    border:4px solid var(--c-bg);box-shadow:0 6px 16px rgba(46,90,60,.35)}
+  .tab-home .ic{width:26px;height:26px}
+  .tab-home.active .bi{background:var(--c-strip);box-shadow:0 6px 18px rgba(46,90,60,.45),0 0 0 3px rgba(95,155,114,.25)}
+  html.theme-dark .tab-home .bi{border-color:var(--c-bg)}
+}

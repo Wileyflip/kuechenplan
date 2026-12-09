@@ -1,20 +1,21 @@
 /* Küchen-App · views.js – Ansichten Heute, Wochenplan, Rezeptbuch, Wochenzitat */
-import { $, $$, DAYS, LS, addDaysISO, dishIcon, esc, fmtLong, fmtShort, fmtTime, getFamSet, ico, isoDate, isoWeek, isoWeekYear, norm, parseISO, setClass, store, todayISO } from './util.js';
+import { $, $$, DAYS, LS, addDaysISO, dishIcon, esc, fmtLong, fmtShort, fmtTime, getFamSet, ico, isoDate, isoWeek, norm, parseISO, setClass, store, todayISO } from './util.js';
 import { archivedCount, catClass, catLabel, cookedOn, currentWeekKey, dateOf, effectiveWeek, getFavs, lastCooked, mondayOfKey, planPositions, recipeCount, recipeList, shiftWeekKey, state, weekCount, weekNum, weekRelText } from './state.js';
 import { fmtNum, servingsText } from './cook.js';
 import { byTitle } from './planner.js';
 import { quoteCardHTML, todayEventsHTML, weekRangeShort, weekRangeText } from './calendar.js';
 
-/* ---------- Wochenzitat: „Du bist genug“ & Selbstmitgefühl ---------- */
+/* ---------- Gedanke des Tages: „Du bist genug“ & Selbstmitgefühl ---------- */
 // Zitate kommen aus plan.json (content.quotes) plus eigene Gedanken der Familie (Einstellungen)
 function quotesList() {
   const q = ((state.plan && state.plan.content.quotes) || []).concat(getFamSet().quotes || []);
   return q.length ? q : ['Du bist genug.'];
 }
+// Jeden Tag ein neuer Gedanke (Tageszähler nach Kalendertag, unabhängig von der Uhrzeit)
 function quoteIndex(offset) {
   const d = new Date();
   const n = quotesList().length;
-  const base = isoWeekYear(d) * 53 + isoWeek(d) + (offset || 0);
+  const base = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000) + (offset || 0);
   return ((base % n) + n) % n;
 }
 export function currentQuote() { return quotesList()[quoteIndex(state.quoteOffset)]; }

@@ -1,5 +1,5 @@
 /* Küchen-App · weather.js – Wetter (Open-Meteo) */
-import { $, getFamSet, ico } from './util.js';
+import { $, esc, getFamSet, ico, pad } from './util.js';
 import { http, state } from './state.js';
 import { ambientOn, renderAmbient } from './ambient.js';
 
@@ -52,4 +52,67 @@ function renderWeather() {
     box.hidden = false;
   }
   if (ambientOn) { renderAmbient(); }
+}
+
+/* ---------- Vorhersage (Fenster beim Antippen des Wetters) ---------- */
+let forecast = null;   // { at, key, data }
+const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+const hhmm = (iso) => iso.slice(11, 16);
+
+async function loadForecast(loc) {
+  const key = `${loc.lat},${loc.lon}`;
+  if (forecast && forecast.key === key && Date.now() - forecast.at < 30 * 60000) { return forecast.data; }
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&timezone=Europe%2FBerlin&forecast_days=4` +
+    '&hourly=temperature_2m,precipitation_probability,weathercode,is_day' +
+    '&daily=weathercode,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max';
+  const res = await http(url);
+  if (res.status !== 200) { throw new Error('offline'); }
+  const data = JSON.parse(res.text);
+  if (!data.hourly || !data.daily) { throw new Error('keine Vorhersage'); }
+  forecast = { at: Date.now(), key, data };
+  return data;
+}
+
+export async function openWeather() {
+  const loc = weatherLoc();
+  $('#wxHead').textContent = loc && loc.name ? `Wetter in ${loc.name}` : 'Wetter';
+  $('#wxBody').innerHTML = '<p class="muted">Lade Vorhersage …</p>';
+  $('#wxModal').hidden = false;
+  if (!loc) { $('#wxBody').innerHTML = '<p class="muted">Kein Ort eingestellt – in den Einstellungen unter „Familie“ wählen.</p>'; return; }
+  try { renderForecast(await loadForecast(loc)); }
+  catch (e) { $('#wxBody').innerHTML = '<p class="muted">Die Vorhersage ist gerade nicht erreichbar. Bitte später nochmal versuchen.</p>'; }
+}
+export function closeWeather() { $('#wxModal').hidden = true; }
+
+function renderForecast(d) {
+  const h = d.hourly, now = new Date();
+  const nowKey = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:00`;
+  let i0 = h.time.indexOf(nowKey); if (i0 < 0) { i0 = 0; }
+  const hours = [];
+  for (let i = i0; i < Math.min(h.time.length, i0 + 12); i++) { hours.push(i); }
+  // Regen in den nächsten 12 Stunden?
+  const wet = hours.find((i) => (h.precipitation_probability[i] || 0) >= 50);
+  const snowy = (c) => (c >= 71 && c <= 77) || c === 85 || c === 86;
+  let note;
+  if (wet == null) { note = 'In den nächsten Stunden bleibt es voraussichtlich trocken.'; }
+  else {
+    const what = snowy(h.weathercode[wet]) ? 'Schnee' : 'Regen';
+    note = wet === i0 ? `Gerade ${what} (${h.precipitation_probability[wet]} %).` : `${what} wahrscheinlich ab ${hhmm(h.time[wet])} Uhr (${h.precipitation_probability[wet]} %).`;
+  }
+  const dd = d.daily;
+  let html = `<p class="wx-note">${ico(wet == null ? 'sun' : 'rain')}<span>${esc(note)}</span></p>`;
+  html += '<div class="wx-hours">' + hours.map((i) => {
+    const info = weatherInfo(h.weathercode[i], h.is_day[i] !== 0);
+    const p = h.precipitation_probability[i] || 0;
+    return `<div class="wx-h${i === i0 ? ' now' : ''}"><small>${i === i0 ? 'Jetzt' : hhmm(h.time[i])}</small>${ico(info[0])}<b>${Math.round(h.temperature_2m[i])}°</b><span class="wx-p${p >= 50 ? ' wet' : ''}">${p} %</span></div>`;
+  }).join('') + '</div>';
+  html += `<div class="wx-today"><div><small>Heute</small><b>${Math.round(dd.temperature_2m_max[0])}° / ${Math.round(dd.temperature_2m_min[0])}°</b></div>` +
+    `<div><small>Sonnenaufgang</small><b>${hhmm(dd.sunrise[0])}</b></div><div><small>Sonnenuntergang</small><b>${hhmm(dd.sunset[0])}</b></div></div>`;
+  html += '<div class="wx-days">' + [1, 2, 3].filter((k) => dd.time[k]).map((k) => {
+    const dt = new Date(`${dd.time[k]}T12:00`), info = weatherInfo(dd.weathercode[k], true);
+    return `<div class="wx-day"><b>${k === 1 ? 'Morgen' : WD[dt.getDay()]}</b>${ico(info[0])}<span class="wx-desc">${esc(info[1])}</span>` +
+      `<span class="wx-p${(dd.precipitation_probability_max[k] || 0) >= 50 ? ' wet' : ''}">${dd.precipitation_probability_max[k] || 0} %</span>` +
+      `<span class="wx-t">${Math.round(dd.temperature_2m_max[k])}° / ${Math.round(dd.temperature_2m_min[k])}°</span></div>`;
+  }).join('') + '</div><p class="muted wx-src">Daten: Open-Meteo · Regen = Wahrscheinlichkeit</p>';
+  $('#wxBody').innerHTML = html;
 }

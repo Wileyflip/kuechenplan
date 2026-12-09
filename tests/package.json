@@ -1,0 +1,1 @@
+{ "private": true, "name": "kuechenplan-tests", "dependencies": { "acorn": "^8.14.0" } }

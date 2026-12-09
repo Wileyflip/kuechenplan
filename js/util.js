@@ -156,7 +156,8 @@ export const LS = {
   syncLast: 'kueche.synclast.v1',  // Zeitpunkt des letzten erfolgreichen Abgleichs
   archiv: 'kueche.archiv.v1',      // Einkaufs-Archiv: { list: [Einträge], queue: [cid noch nicht hochgeladen] }
   trash: 'kueche.trash.v1',        // Papierkorb: { 'event:id' | 'recipe:id': { kind, item, ts } } – 30 Tage
-  famSet: 'kueche.famset.v1'       // Familien-Einstellungen: { weather: {name, lat, lon}, quotes: [...] } – synchronisiert
+  famSet: 'kueche.famset.v1',
+  dark: 'kueche.dark.v1'           // dunkles Design: 'off' | 'auto' (21–6 Uhr) | 'on' – nur dieses Gerät       // Familien-Einstellungen: { weather: {name, lat, lon}, quotes: [...] } – synchronisiert
 };
 export const store = {
   get(k, def) {

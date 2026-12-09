@@ -1006,7 +1006,7 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
   .ambient.has-photo .amb-meal .mh-dish{width:38px;height:38px;line-height:38px;margin-right:10px}
   .ambient.has-photo .amb-meal small{font-size:.68rem}
   .ambient.has-photo .amb-meal div > span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:1.02rem}
-  .ambient.has-photo .amb-photo{background-size:auto 112%!important;background-position:47% 0!important}
+  .ambient.has-photo .amb-photo{background-size:var(--size-phone,auto 112%)!important;background-position:var(--pos-phone,47% 0)!important}
 }
 /* ---------- Handy kompakt: kleinere Schrift, weniger Umbrüche ---------- */
 @media (max-width:700px){
@@ -1197,3 +1197,38 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .cp-row{display:flex;align-items:center;border:1.5px solid var(--c-line);border-radius:12px;padding:0 10px;background:var(--c-card)}
 .cp-row .sw-dot{width:14px;height:14px;margin-right:8px;flex-shrink:0}
 .cp-row input{flex:1 1 auto;min-width:0;border:0;min-height:44px;font-size:.92rem;background:transparent}
+
+/* ---------- Dunkles Design (abends automatisch oder per Einstellung) ---------- */
+html.theme-dark{
+  color-scheme:dark;
+  --c-text:#EFE8DE;--c-muted:#B9AEA2;--c-faint:#9A8F84;--c-faint-2:#9A8F84;
+  --c-bg:#1A1613;--c-card:#25201C;--c-soft:#312A25;--c-line:#3B342E;--c-dash:#544B43;
+  --c-green:#5F9B72;--c-green-dark:#93C7A2;--c-green-soft:#22342A;--c-strip:#22382A;
+  --c-orange:#D9825F;--c-orange-dark:#F0A47F;--c-orange-soft:#3A2820;
+}
+html.theme-dark body{background:var(--c-bg);color:var(--c-text)}
+html.theme-dark .topbar{background:rgba(26,22,19,.94)}
+html.theme-dark .topbar::after{background:rgba(26,22,19,.8)}
+html.theme-dark .tabs{background:var(--c-soft)}
+html.theme-dark .tab.active{background:var(--c-card);color:var(--c-text)}
+html.theme-dark input,html.theme-dark select,html.theme-dark textarea{background:var(--c-card);color:var(--c-text);border-color:var(--c-line)}
+html.theme-dark .box{border-color:#5A5048}
+html.theme-dark .modal{background:rgba(0,0,0,.55)}
+html.theme-dark .toast{background:#EFE8DE;color:#1A1613}
+@media (max-width:700px){html.theme-dark .tabs{background:rgba(37,32,28,.86)}}
+html.theme-dark .meal-hero{background:linear-gradient(165deg,#3A2820 0%,#2B221D 45%,var(--c-card) 100%)}
+html.theme-dark .meal-hero.dinner{background:linear-gradient(165deg,#22342A 0%,#212A23 45%,var(--c-card) 100%)}
+html.theme-dark .mh-dish{background:#4A3127}
+html.theme-dark .meal-hero.dinner .mh-dish{background:#2C4536}
+html.theme-dark .cook-ing,html.theme-dark .import-card textarea,html.theme-dark .json-preview textarea,html.theme-dark .modal textarea{background:#211C18}
+html.theme-dark .cal-day.is-past{background:#211C19}
+html.theme-dark .quote-card{background:#2E2520}
+html.theme-dark .fam-box{background:#2B2520}
+html.theme-dark .rl-row:active{background:var(--c-soft)}
+html.theme-dark .rl-row.other .rc-dish{background:#3A3226}
+html.theme-dark .std-tile.del{background:#3A2620;border-color:#5A372B}
+html.theme-dark .std-tile.del .st-ic{background:#5A372B;color:#F0A47F}
+html.theme-dark .std-chip.del{border-color:#5A372B;background:#3A2620}
+html.theme-dark .mh-edit,html.theme-dark .pc-dish{background:rgba(255,255,255,.08);border-color:var(--c-line)}
+html.theme-dark .xg-h,html.theme-dark .io-arch li,html.theme-dark .hs-list li,html.theme-dark .set-h2,html.theme-dark .io-backup,html.theme-dark .io-arch{border-color:var(--c-line)}
+html.theme-dark .io-cols > .card{border-color:var(--c-line)}

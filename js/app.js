@@ -310,9 +310,7 @@ function bindEvents() {
     swipe.cur.style.willChange = 'transform';
     swipe.cur.style.transition = 'none';
     if (swipe.nb) {
-      if (swipe.next === 'shop') { renderShop(); }
-      if (swipe.next === 'cal') { renderCal(); }
-      if (swipe.next === 'week') { renderWeek(); }
+      // Inhalt ist schon gerendert (renderAll) – hier nichts neu aufbauen, sonst ruckelt der Start
       const bar = document.querySelector('.topbar');
       const top = Math.max(bar ? bar.getBoundingClientRect().bottom : 0, r.top);
       const st = swipe.nb.style;
@@ -322,17 +320,25 @@ function bindEvents() {
       swipe.nb.hidden = false;
     }
   }
-  function swipeMove(dx) {
-    let d = dx;
+  let swipeRaf = 0, swipeDx = 0;
+  function swipePaint() {
+    swipeRaf = 0;
+    if (!swipe.drag) { return; }
+    let d = swipeDx;
     if (!swipe.nb || (swipe.dir === 1 && d > 0) || (swipe.dir === -1 && d < 0)) { d = d * 0.25; }   // Gummiband
     if (swipe.cur) { swipe.cur.style.transform = `translate3d(${d}px,0,0)`; }
     if (swipe.nb) { swipe.nb.style.transform = `translate3d(${d + swipe.dir * (swipe.w + GAP)}px,0,0)`; }
+  }
+  function swipeMove(dx) {
+    swipeDx = dx;
+    if (!swipeRaf) { swipeRaf = requestAnimationFrame(swipePaint); }   // höchstens einmal pro Bild zeichnen
   }
   function swipeClear(el) {
     if (!el) { return; }
     ['transform', 'transition', 'willChange', 'position', 'top', 'left', 'width', 'height', 'overflow', 'zIndex', 'pointerEvents', 'margin'].forEach(k => { el.style[k] = ''; });
   }
   function swipeEnd(dx) {
+    if (swipeRaf) { cancelAnimationFrame(swipeRaf); swipeRaf = 0; }
     const cur = swipe.cur, nb = swipe.nb, dir = swipe.dir, next = swipe.next;
     const go = !!nb && dx * dir < 0 && (Math.abs(dx) > swipe.w * 0.33 || (Math.abs(dx) > 40 && Math.abs(swipe.v) > 0.45));
     const ease = 'transform .26s cubic-bezier(.2,.8,.2,1)';

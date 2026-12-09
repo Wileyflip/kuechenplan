@@ -1413,3 +1413,11 @@ body{overflow-x:hidden;overflow-x:clip}
   .book-view{order:5;margin:0}
   .book-view button{min-height:32px;min-width:40px;padding:0 8px}
 }
+/* iPhone, Kalender: kein großer „+ Termin“-Balken mehr – rundes Plus rechts neben der KW, Kopf ohne Karte */
+@media (max-width:700px){
+  .cal-head{background:transparent;box-shadow:none;border:0;padding:2px 2px 8px;align-items:flex-start}
+  .cal-head .cal-title{order:1;flex:1 1 calc(100% - 64px);margin:0 8px 8px 0}
+  .cal-head .btn.cal-new{order:2;flex:none;width:46px;min-width:46px;height:46px;min-height:46px;padding:0;margin:0 0 8px;border-radius:50%;justify-content:center;font-size:1rem}
+  .cal-head .btn.cal-new .bi > span{display:none}
+  .cal-head .cal-nav,.cal-head .seg{order:3}
+}

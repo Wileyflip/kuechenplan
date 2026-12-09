@@ -37,6 +37,7 @@
 <title>Küche · Wochenplan</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%B2%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="styles.css">
 <!-- Module parallel vorladen (sonst lädt der Browser sie nacheinander) -->
 <link rel="modulepreload" href="js/ambient.js">
@@ -275,6 +276,9 @@
     <p class="muted set-note" id="wxNote"></p>
     <label class="field"><span>Eigene Gedanken der Woche – einer pro Zeile, kommen zu den vorhandenen dazu</span><textarea id="qInput" rows="4" placeholder="z. B. Heute reicht es, wenn alle satt und zufrieden sind."></textarea></label>
     <button class="btn soft set-start" data-action="q-save"><span class="bi"><i data-icon="check"></i><span>Gedanken speichern</span></span></button>
+    <div class="field"><span>Wir kochen für</span><div class="fam-row"><div class="select-wrap hh-sel"><select id="hhPortions" aria-label="Portionen"></select><i data-icon="chevD"></i></div><input id="hhLabel" type="text" placeholder="z. B. 2 Erwachsene + Kleinkind" autocomplete="off"></div></div>
+    <p class="muted set-note" id="hhNote">Rezepte für weniger Portionen werden hochgerechnet und aufgerundet – Reste sind eingeplant.</p>
+    <button class="btn soft set-start" data-action="hh-save"><span class="bi"><i data-icon="check"></i><span>Haushalt speichern</span></span></button>
     <h3 class="set-h set-h2">Verlauf &amp; Papierkorb</h3>
     <p class="muted sync-intro">Frühere Stände der letzten 90 Tage wiederherstellen (mit Geräte-Sync) und gelöschte Termine oder Rezepte 30 Tage lang zurückholen.</p>
     <div class="btn-row set-start"><button class="btn soft" data-action="hist-open" data-m="hist"><span class="bi"><i data-icon="undo"></i><span>Verlauf öffnen</span></span></button><button class="btn soft" data-action="hist-open" data-m="trash"><span class="bi"><i data-icon="trash"></i><span>Papierkorb</span></span></button></div>

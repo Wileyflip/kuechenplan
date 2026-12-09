@@ -1125,3 +1125,13 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
   .topbar::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(250,248,245,.78);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px)}
   .tabs{background:rgba(255,255,255,.8);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px)}
 }
+/* Haushaltsgröße in den Einstellungen */
+.hh-sel{flex:0 0 auto;width:auto;margin-right:8px}
+.fam-row #hhLabel{flex:1 1 auto;min-width:0}
+/* Ruhemodus nachts (21–6 Uhr): gedimmt, damit das Küchen-Display nicht blendet */
+.ambient.night{background:linear-gradient(160deg,#16120F 0%,#0C0A08 100%)}
+.ambient.night .amb-photo{filter:brightness(.42) saturate(.7)}
+.ambient.night .amb-wrap,.ambient.night .amb-hint{opacity:.8}
+.ambient.night .amb-snow{opacity:.45}
+.hh-sel select{min-height:48px;border-radius:12px;font-size:.9rem}
+.fam-row #hhLabel{margin-right:0}

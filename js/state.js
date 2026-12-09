@@ -1,5 +1,5 @@
 /* Küchen-App · state.js – Zentraler Zustand, plan.json laden, Wochen & Pläne, Favoriten */
-import { $$, DAYS, LS, SLOTS, fmtShort, hasOwn, hash, isArray, isoWeek, isoWeekYear, mondayOf, mondayOfThisWeek, norm, pad, parseISO, setClass, slug, store, toast, todayISO, todayIndex } from './util.js';
+import { $$, DAYS, LS, getFamSet, SLOTS, fmtShort, hasOwn, hash, isArray, isoWeek, isoWeekYear, mondayOf, mondayOfThisWeek, norm, pad, parseISO, setClass, slug, store, toast, todayISO, todayIndex } from './util.js';
 import { renderBook } from './views.js';
 import { parseStdSections } from './shopping.js';
 import { loadWeather, weatherFor, weatherLoc } from './weather.js';
@@ -119,7 +119,12 @@ export function rebuildRecipes() {
 
 /* Haushalt (plan.json content.household): Rezepte für weniger Portionen werden hochgerechnet.
    Es wird immer aufgerundet – Reste fürs Abendessen oder den nächsten Tag sind gewollt. */
-export function household() { return (state.plan && state.plan.content && state.plan.content.household) || null; }
+// Haushaltsgröße: Familien-Einstellung (alle Geräte) vor plan.json
+export function household() {
+  const f = getFamSet().household;
+  if (f && Number(f.portions) > 0) { return { portions: Number(f.portions), label: String(f.label || '') }; }
+  return (state.plan && state.plan.content && state.plan.content.household) || null;
+}
 function roundUpAmount(a, unit) {
   const u = String(unit || '').toLowerCase();
   const e = 1e-9;

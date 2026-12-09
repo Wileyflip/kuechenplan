@@ -9,7 +9,7 @@ import { closeHist, closeIO, closePicker, closeRecEditor, closeSched, deleteMyRe
 import { acquireWake, addTimer, alarms, beep, bootOk, closeTimerPanel, dismissAlarm, ensureAudio, fsRequest, nativeBridge, nativePost, openTimerPanel, postTimersNative, registerSW, renderTimerList, tickTimers, timerAction, toggleFullscreen, toggleWake, updateFsUI, updateWakeUI, wakeLock, wakeWanted } from './timers.js';
 import { calMode, calSelect, calShift, calToday, closeEventEditor, deleteEventFromEditor, evEdit, openEventEditor, renderCal, renderSwatches, saveEventFromEditor, toggleEventDone } from './calendar.js';
 import { loadWeather } from './weather.js';
-import { applyFamInput, closeSyncSettings, createFamKey, disarmSyncOff, getSyncCfg, handleSetupHash, openSyncSettings, removeSync, renderFamSettings, saveQuotes, saveSyncSettings, setFamSet, setSyncStatus, shareSetup, showSetupQr, syncNow, wxPick, wxSearch } from './sync.js';
+import { applyFamInput, closeSyncSettings, createFamKey, disarmSyncOff, getSyncCfg, handleSetupHash, openSyncSettings, removeSync, renderFamSettings, saveHousehold, saveQuotes, saveSyncSettings, setFamSet, setSyncStatus, shareSetup, showSetupQr, syncNow, wxPick, wxSearch } from './sync.js';
 import { ambientMinute, ambientOn, checkIdle, exitAmbient, markActivity, renderAmbient, setAmbientAuto, startAmbientNow, updateAmbientPhoto, updateSeason } from './ambient.js';
 
 /* =========================================================
@@ -189,6 +189,7 @@ const actions = {
   'wx-pick': function (el) { wxPick(+el.getAttribute('data-i')); },
   'wx-reset': function () { setFamSet('weather', null); renderFamSettings(); loadWeather(); toast('Wetter-Ort aus plan.json'); },
   'q-save': function () { saveQuotes(); },
+  'hh-save': function () { saveHousehold(); },
   'fam-share': function () { shareSetup(); },
   'fam-qr': function () { showSetupQr(); },
   'fam-apply': function () { applyFamInput(); },

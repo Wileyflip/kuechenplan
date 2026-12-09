@@ -80,7 +80,7 @@ export function renderAmbient() {
   }
   const xm = xmasInfo();
   if (xm.on) { html += `<div class="amb-advent">${wreathSVG(xm.lit)}<div><b>${esc(xm.label)}</b><small>${esc(xm.sub)}</small></div></div>`; }
-  html += `</div><div class="amb-quote"><small>Gedanke der Woche</small>${esc(currentQuote())}</div></div><div class="amb-right">`;
+  html += `</div><div class="amb-quote"><small>Gedanke des Tages</small>${esc(currentQuote())}</div></div><div class="amb-right">`;
   if (state.plan) {
     const week = effectiveWeek();
     html += `<div class="amb-sec"><h3>Heute auf dem Tisch</h3>${ambMeal('lunch', week[ti].lunch)}${ambMeal('dinner', week[ti].dinner)}</div>`;

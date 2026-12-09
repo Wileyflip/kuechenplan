@@ -53,7 +53,7 @@ export function todayEventsHTML() {
 }
 export function quoteCardHTML() {
   const x = xmasInfo();
-  const main = `<div class="q-label">Gedanke der Woche · KW ${isoWeek(new Date())}</div><div class="q-text">${esc(currentQuote())}</div><div class="q-nav"><button class="icon-btn" data-action="quote-prev" aria-label="Vorheriges Zitat">${bi('chevL')}</button><button class="icon-btn" data-action="quote-next" aria-label="Nächstes Zitat">${bi('chevR')}</button></div>`;
+  const main = `<div class="q-label">Gedanke des Tages</div><div class="q-text">${esc(currentQuote())}</div><div class="q-nav"><button class="icon-btn" data-action="quote-prev" aria-label="Vorheriges Zitat">${bi('chevL')}</button><button class="icon-btn" data-action="quote-next" aria-label="Nächstes Zitat">${bi('chevR')}</button></div>`;
   if (!x.on) { return `<div class="quote-card">${main}</div>`; }
   return `<div class="quote-card xmas"><div class="q-main">${main}</div><div class="q-wreath">${wreathSVG(x.lit)}<b>${esc(x.label)}</b><small>${esc(x.sub)}</small></div></div>`;
 }

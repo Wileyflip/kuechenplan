@@ -1250,3 +1250,10 @@ html.theme-dark .wd-meal .chg{background:rgba(255,255,255,.1)}
   .cook-title .eyebrow{font-size:.76rem}
   .cook-body{top:112px}
 }
+/* Hinweis: Gerät gleicht nicht mit der Familie ab */
+.sync-banner{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:0 0 14px;padding:10px 12px 10px 14px;border-radius:16px;background:var(--c-orange-soft);border:1.5px solid #EBC2AE;color:var(--c-text)}
+.sync-banner[hidden]{display:none}
+.sync-banner .sb-ic{display:inline-flex;color:var(--c-orange-dark);flex-shrink:0}
+.sync-banner .sb-text{flex:1 1 260px;min-width:0;font-weight:600;font-size:.92rem;line-height:1.35}
+.sync-banner .btn{flex:0 0 auto}
+html.theme-dark .sync-banner{border-color:#5A372B}

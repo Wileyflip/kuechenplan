@@ -157,7 +157,8 @@ export const LS = {
   archiv: 'kueche.archiv.v1',      // Einkaufs-Archiv: { list: [Einträge], queue: [cid noch nicht hochgeladen] }
   trash: 'kueche.trash.v1',        // Papierkorb: { 'event:id' | 'recipe:id': { kind, item, ts } } – 30 Tage
   famSet: 'kueche.famset.v1',
-  dark: 'kueche.dark.v1'           // dunkles Design: 'off' | 'auto' (21–6 Uhr) | 'on' – nur dieses Gerät       // Familien-Einstellungen: { weather: {name, lat, lon}, quotes: [...] } – synchronisiert
+  dark: 'kueche.dark.v1',
+  syncHint: 'kueche.synchint.v1'   // Hinweis „nicht verbunden“ ausgeblendet bis (Zeitstempel) – nur dieses Gerät           // dunkles Design: 'off' | 'auto' (21–6 Uhr) | 'on' – nur dieses Gerät       // Familien-Einstellungen: { weather: {name, lat, lon}, quotes: [...] } – synchronisiert
 };
 export const store = {
   get(k, def) {

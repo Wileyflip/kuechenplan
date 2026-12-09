@@ -288,7 +288,29 @@ export function setSyncStatus(st, msg) {
   const b = $('#syncBtn');
   if (b) { setClass(b, 'spinning', st === 'busy'); b.title = `Geräte-Sync – ${syncStatusText()}`; }
   renderSyncStatus(st === 'busy');
+  renderSyncBanner();
 }
+
+/* Deutlicher Hinweis, wenn dieses Gerät nicht mit der Familie abgleicht (statt nur des Punkts am Zahnrad) */
+export function renderSyncBanner() {
+  const el = $('#syncBanner');
+  if (!el) { return; }
+  const s = sync.status, hours = sync.lastOk ? (Date.now() - sync.lastOk) / 36e5 : Infinity;
+  let text = '', fix = true;
+  if (s === 'off') { text = 'Dieses Gerät ist nicht mit eurer Familie verbunden – Termine und Pläne bleiben nur hier.'; }
+  else if (s === 'needkey') { text = 'Dieses Gerät braucht noch euren Familien-Schlüssel – bis dahin kommen Änderungen nicht bei den anderen an.'; }
+  else if (s === 'error') { text = `Abgleich mit der Familie klappt gerade nicht${sync.msg ? `: ${sync.msg}` : '.'}`; }
+  else if (s === 'offline' && hours > 6) { text = `Seit ${hours === Infinity ? 'längerem' : `${Math.floor(hours)} Stunden`} kein Abgleich – keine Internetverbindung. Änderungen werden nachgeholt.`; fix = false; }
+  const snoozed = (store.get(LS.syncHint, 0) || 0) > Date.now();
+  const show = !!text && !snoozed;
+  el.hidden = !show;
+  if (show) {
+    el.innerHTML = `<span class="sb-ic">${ico('refresh')}</span><span class="sb-text">${esc(text)}</span>` +
+      (fix ? `<button class="btn small primary" data-action="sync-open">${bi('', 'Jetzt verbinden')}</button>` : '') +
+      '<button class="btn small soft" data-action="sync-hint-later">Später</button>';
+  }
+}
+export function snoozeSyncBanner() { store.set(LS.syncHint, Date.now() + 3 * 864e5); renderSyncBanner(); }
 function syncStatusText(busy) {
   if (busy) { return 'Gleiche ab …'; }
   if (sync.status === 'off') { return 'Nicht eingerichtet – die App speichert alles nur auf diesem Gerät.'; }

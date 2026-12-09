@@ -10,7 +10,7 @@ import { closeHist, closeIO, closePicker, closeRecEditor, closeSched, deleteMyRe
 import { acquireWake, addTimer, alarms, beep, bootOk, closeTimerPanel, dismissAlarm, ensureAudio, fsRequest, nativeBridge, nativePost, openTimerPanel, postTimersNative, registerSW, renderTimerList, tickTimers, timerAction, toggleFullscreen, toggleWake, updateFsUI, updateWakeUI, wakeLock, wakeWanted } from './timers.js';
 import { calMode, calSelect, calShift, calToday, closeEventEditor, deleteEventFromEditor, evEdit, openEventEditor, renderCal, renderSwatches, saveEventFromEditor, toggleEventDone } from './calendar.js';
 import { loadWeather } from './weather.js';
-import { applyFamInput, closeSyncSettings, createFamKey, disarmSyncOff, getSyncCfg, handleSetupHash, openSyncSettings, removeSync, renderFamSettings, saveHousehold, savePeople, saveQuotes, saveSyncSettings, setFamSet, setSyncStatus, shareSetup, showSetupQr, syncNow, wxPick, wxSearch } from './sync.js';
+import { applyFamInput, closeSyncSettings, createFamKey, disarmSyncOff, getSyncCfg, handleSetupHash, openSyncSettings, removeSync, renderFamSettings, saveHousehold, savePeople, saveQuotes, snoozeSyncBanner, saveSyncSettings, setFamSet, setSyncStatus, shareSetup, showSetupQr, syncNow, wxPick, wxSearch } from './sync.js';
 import { ambientMinute, ambientOn, checkIdle, exitAmbient, markActivity, renderAmbient, setAmbientAuto, startAmbientNow, updateAmbientPhoto, updateSeason } from './ambient.js';
 
 /* =========================================================
@@ -201,6 +201,7 @@ const actions = {
   'ambient-start': function () { startAmbientNow(); },
   'amb-auto': function (el) { setAmbientAuto(+el.getAttribute('data-min')); },
   'sync-open': function () { openSyncSettings(); },
+  'sync-hint-later': function () { snoozeSyncBanner(); },
   'sync-close': function () { closeSyncSettings(); },
   'fam-create': function () { createFamKey(); },
   'wx-search': function () { wxSearch(); },

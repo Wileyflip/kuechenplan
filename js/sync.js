@@ -490,6 +490,18 @@ export function showSetupQr() {
   sc.onerror = () => { box.innerHTML = '<p class="muted">QR-Code braucht Internet – bitte den Link teilen.</p>'; };
   document.head.appendChild(sc);
 }
+// „Einfügen“: Einrichtungs-Link aus der Zwischenablage holen (iOS fragt kurz nach) und gleich verbinden
+export function pasteFamInput() {
+  const inp = $('#famInput');
+  function fallback() { if (inp) { inp.focus(); } toast('Bitte ins Feld tippen, lange drücken und „Einfügen“ wählen – dann „Verbinden“.', 6000); }
+  if (!navigator.clipboard || !navigator.clipboard.readText) { fallback(); return; }
+  navigator.clipboard.readText().then(t => {
+    const v = String(t || '').trim();
+    if (!v) { fallback(); return; }
+    if (inp) { inp.value = v; }
+    applyFamInput();
+  }, fallback);
+}
 export function applyFamInput() {
   const o = parseSetup($('#famInput') ? $('#famInput').value : '');
   if (!o) {
@@ -503,9 +515,15 @@ function renderFamBox() {
   const el = $('#famBox');
   if (!el) { return; }
   const cfg = getSyncCfg();
-  if (!cfg) { el.innerHTML = ''; el.hidden = true; return; }
-  el.hidden = false;
   const keep = $('#famInput') ? $('#famInput').value : '';
+  if (!cfg) {
+    // Neues Gerät: alles über den Einrichtungs-Link – Supabase-Daten muss niemand abtippen
+    el.hidden = false;
+    el.innerHTML = `<b>Mit eurer Familie verbinden</b><p class="muted">Auf einem verbundenen Gerät unter Einstellungen „Einrichtungs-Link teilen“ → Kopieren. Dann hier auf „Einfügen“ tippen – fertig. Supabase-Adresse und Schlüssel stecken im Link.</p><div class="fam-row"><input id="famInput" type="text" class="mono" placeholder="https://…#setup=…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn primary" data-action="fam-paste">${bi('copy', 'Einfügen')}</button></div><div class="btn-row"><button class="btn soft" data-action="fam-apply">${bi('check', 'Verbinden')}</button></div>`;
+    if (keep && $('#famInput')) { $('#famInput').value = keep; }
+    return;
+  }
+  el.hidden = false;
   const qr = $('#famQr') ? $('#famQr').innerHTML : '';
   let html;
   if (sync.status === 'needkey') {

@@ -313,10 +313,10 @@
     <button class="btn soft set-start" data-action="io-open"><span class="bi"><i data-icon="download"></i><span>Import &amp; Export öffnen</span></span></button>
     <h3 class="set-h set-h2">Geräte-Sync</h3>
     <p class="muted sync-intro">Termine, Einkaufsliste und Änderungen am Wochenplan werden über Supabase zwischen euren Geräten abgeglichen. Die Zugangsdaten werden <b>nur auf diesem Gerät</b> gespeichert – nicht im GitHub-Repository.</p>
+    <div class="fam-box" id="famBox" hidden></div>
     <label class="field"><span>Supabase URL</span><input id="syUrl" type="url" placeholder="https://xxxx.supabase.co" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
     <label class="field"><span>API Key (anon / publishable)</span><input id="syKey" class="mono" type="text" placeholder="sb_publishable_… oder eyJ…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
     <div class="sync-status s-off" id="syStatus"></div>
-    <div class="fam-box" id="famBox" hidden></div>
     <div class="ev-actions">
       <div id="syOffWrap"><button class="btn danger" id="syOffBtn" data-action="sync-off"></button></div>
       <div>

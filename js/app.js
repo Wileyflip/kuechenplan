@@ -276,6 +276,47 @@ function bindEvents() {
     if (longPress.el && t && (Math.abs(t.clientX - longPress.x) > 10 || Math.abs(t.clientY - longPress.y) > 10)) { endHold(); }
   }, false);
   ['touchend', 'touchcancel'].forEach(n => { document.addEventListener(n, endHold, false); });
+  // Wischen zwischen den Ansichten (Start → Wochenplan → Rezepte → Einkauf → Kalender → Planen)
+  const swipe = { x: 0, y: 0, t: 0, ok: false };
+  function scrollsSideways(el) {
+    for (; el && el !== document.body; el = el.parentNode) {
+      if (el.nodeType !== 1) { continue; }
+      if (el.scrollWidth > el.clientWidth + 2) {
+        const ox = getComputedStyle(el).overflowX;
+        if (ox === 'auto' || ox === 'scroll') { return true; }
+      }
+    }
+    return false;
+  }
+  document.addEventListener('touchstart', e => {
+    const t = e.touches && e.touches[0];
+    swipe.ok = false;
+    if (!t || e.touches.length !== 1) { return; }
+    const w = window.innerWidth;
+    if (t.clientX < 24 || t.clientX > w - 24) { return; }            // Ränder: System-Gesten
+    const tg = e.target && e.target.nodeType === 1 ? e.target : e.target && e.target.parentNode;
+    if (!tg || !tg.closest || !tg.closest('main')) { return; }
+    if (tg.closest('input,textarea,select,[contenteditable]')) { return; }
+    if (state.cookId || !$('#ambient').hidden || document.querySelector('.modal:not([hidden]),.alarm:not([hidden]),#timerPanel:not([hidden])')) { return; }
+    if (scrollsSideways(tg)) { return; }
+    swipe.x = t.clientX; swipe.y = t.clientY; swipe.t = Date.now(); swipe.ok = true;
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (!swipe.ok) { return; }
+    swipe.ok = false;
+    const t = e.changedTouches && e.changedTouches[0];
+    if (!t || longPress.el) { return; }
+    const dx = t.clientX - swipe.x, dy = t.clientY - swipe.y;
+    if (Date.now() - swipe.t > 700 || Math.abs(dx) < Math.max(70, window.innerWidth * 0.12) || Math.abs(dy) > Math.abs(dx) * 0.5) { return; }
+    const order = $$('.tabs .tab').map(b => b.getAttribute('data-view'));
+    const i = order.indexOf(state.view);
+    const next = order[i + (dx < 0 ? 1 : -1)];
+    if (i < 0 || !next) { return; }
+    longPress.until = Date.now() + 400;                                // kein versehentlicher Tipp danach
+    setView(next);
+    const sec = document.querySelector(`.view[data-view="${next}"]`);
+    if (sec) { sec.classList.remove('swipe-in-l', 'swipe-in-r'); void sec.offsetWidth; sec.classList.add(dx < 0 ? 'swipe-in-l' : 'swipe-in-r'); }
+  }, false);
   // Maus (Desktop): gedrückt halten wie auf dem Tablet
   document.addEventListener('mousedown', e => {
     if (Date.now() - longPress.touchAt < 800 || e.button !== 0) { return; }

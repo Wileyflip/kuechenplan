@@ -1345,3 +1345,33 @@ body{overflow-x:hidden;overflow-x:clip}
 /* „Planen“ ist kein eigener Tab mehr – man öffnet es über den Knopf „Planen“ im Wochenplan */
 .tab[data-view="edit"]{display:none!important}
 .ph-back{margin:0 0 10px}
+/* ---------- iPhone: schlanker Kopf ----------
+   Uhrzeit, Wetter, Plan-neu-laden und Einstellungen sind aus der Leiste raus:
+   Wetter als Karte unten auf der Startseite, Timer im Tages-Feld, „Plan neu laden“ in den
+   Einstellungen, Einstellungen per Herunterziehen ganz oben. Ein schmaler Streifen bleibt,
+   damit iOS die Statusleiste sauber füllt (sonst kommt der Milchglas-Rand zurück). */
+.dp-timer,.wx-card,.pull-gear{display:none}
+@media (max-width:700px){
+  .topbar{height:12px!important;min-height:0!important;padding:0!important;border-bottom:0!important;background:var(--c-bg)!important}
+  .topbar .clock,.topbar .weather,#reloadBtn,#fsBtn,#syncBtn{display:none!important}
+  .topbar .tools{position:static;margin:0}
+  #timerBtn{display:none}
+  #timerBtn.running{display:flex;position:fixed;top:10px;right:12px;z-index:55;box-shadow:0 6px 18px rgba(60,40,20,.18)}
+  .book-toolbar,.cook{top:12px}
+  .timer-panel{top:20px}
+  .dp-eyebrow{display:flex;align-items:center}
+  .dp-timer{display:flex;align-items:center;justify-content:center;margin-left:auto;width:40px;height:40px;min-height:40px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;border:0}
+  .dp-timer .ic{width:22px;height:22px}
+  .wx-card{display:flex;align-items:center;margin-top:14px;padding:14px 16px;border-radius:18px;background:var(--c-card);box-shadow:0 1px 3px rgba(70,50,30,.08);cursor:pointer}
+  .wx-card[hidden]{display:none}
+  .wxc-ic .ic{width:34px;height:34px}
+  .wxc-main{flex:1 1 auto;min-width:0;margin-left:12px;font-size:1rem}
+  .wxc-main b{font-size:1.4rem;margin-right:6px}
+  .wxc-main small{display:block;color:var(--c-muted);font-size:.82rem}
+  .wxc-more{color:var(--c-green-dark,#2E5A3C);font-weight:700;font-size:.86rem;white-space:nowrap}
+  .pull-gear{display:flex;align-items:center;justify-content:center;position:fixed;top:6px;left:50%;width:44px;height:44px;margin-left:-22px;border-radius:50%;
+    background:var(--c-card);color:var(--c-muted);box-shadow:0 6px 18px rgba(60,40,20,.18);z-index:56;pointer-events:none;
+    transform:translate3d(0,-60px,0);opacity:0}
+  .pull-gear .ic{width:24px;height:24px}
+  .pull-gear.ready{color:#fff;background:var(--c-green)}
+}

@@ -14,9 +14,9 @@ async def device(b, w, h, name, errs, mobile=False):
     await pg.goto(APP); await pg.wait_for_timeout(700)
     return ctx, pg
 async def connect(pg, key=KEY):
-    await pg.click('#syncBtn'); await pg.fill('#syUrl', SB + '/rest/v1/'); await pg.fill('#syKey', key); await pg.click('[data-action=sync-save]'); await pg.wait_for_timeout(900)
+    await pg.evaluate("document.querySelector('#syncBtn').click()"); await pg.fill('#syUrl', SB + '/rest/v1/'); await pg.fill('#syKey', key); await pg.click('[data-action=sync-save]'); await pg.wait_for_timeout(900)
     st = await pg.inner_text('#syStatus'); await pg.click('#syncModal [data-action=sync-close] >> nth=0'); return st
-async def resync(pg): await pg.click('#reloadBtn'); await pg.wait_for_timeout(1200)
+async def resync(pg): await pg.evaluate("document.querySelector('#reloadBtn').click()"); await pg.wait_for_timeout(1200)
 async def add_event(pg, title, time_):
     await pg.click('.tab[data-view=today]'); await pg.click('.today-events [data-action=ev-new]')
     await pg.fill('#evTitle', title); await pg.fill('#evTime', time_); await pg.click('[data-action=ev-save]'); await pg.wait_for_timeout(200)
@@ -34,7 +34,7 @@ async def main():
         print('C ohne Sync – Server-Anfragen:', len(server()['log']), '| Zahnrad-Punkt versteckt:', await C.evaluate("document.getElementById('syncDot').hidden"))
         # Gerät A = iPad 11"
         cA, A = await device(b, 1194, 834, 'iPad', errs)
-        print('A falscher (geheimer) Key:', end=' '); await A.click('#syncBtn'); await A.fill('#syUrl', SB); await A.fill('#syKey','sb_secret_abc'); await A.click('[data-action=sync-save]'); print(await A.inner_text('#toast')); await A.click('#syncModal [data-action=sync-close] >> nth=0')
+        print('A falscher (geheimer) Key:', end=' '); await A.evaluate("document.querySelector('#syncBtn').click()"); await A.fill('#syUrl', SB); await A.fill('#syKey','sb_secret_abc'); await A.click('[data-action=sync-save]'); print(await A.inner_text('#toast')); await A.click('#syncModal [data-action=sync-close] >> nth=0')
         print('A verbinden:', await connect(A), '| Zeile angelegt:', 'familie' in server()['db'])
         await add_event(A, 'Zahnarzt', '10:00')
         await A.click('.tab[data-view=shop]'); await A.click('[data-action=shop-quick][data-q=mo-mi]')
@@ -42,7 +42,7 @@ async def main():
         await A.click('li:has(.shop-item:has-text("Karotten")) [data-action=shop-edit]'); await A.fill('#seQty','1 kg'); await A.click('[data-action=shop-edit-save]')
         await A.click('.tab[data-view=week]'); await A.click('#view-week [data-action=plan-week]'); await A.click('.plan-cell[data-slot="dinner"] >> nth=0'); await A.click('#pickModal [data-action=pick-filter][data-f=all]'); await A.click('#pkList .pk-item:has-text("Quesadillas")')
         await A.click('[data-action=plan-w-next]'); await A.click('.plan-tools [data-action=plan-suggest]')
-        await A.click('#syncBtn'); await A.click('[data-action=io-open]')
+        await A.evaluate("document.querySelector('#syncBtn').click()"); await A.click('[data-action=io-open]')
         await A.fill('#impText', '{"recipes":[{"id":"kaese-spaetzle","title":"Käsespätzle mit Röstzwiebeln","category":"abend","prepTime":25,"servings":2,"ingredients":["400 g Spätzle","150 g Bergkäse"],"steps":["Spätzle 5 Min. kochen."]}]}'); await A.click('[data-action=import-run]'); await A.click('[data-action=io-close]')
         await A.wait_for_timeout(1500)
         d = server()['db']['familie']; print('Server nach A: Termine', [e['title'] for e in d['events']], '| Tage', d['shop']['dates'], '| Gerät', d.get('device'))
@@ -72,17 +72,17 @@ async def main():
         # Offline auf B
         await B.route('**/rest/v1/**', lambda r: r.abort())
         await B.click('.tab[data-view=shop]'); await B.click('.shop-item:has-text("2 Ei")'); await B.wait_for_timeout(1500)
-        await B.click('#syncBtn'); print('B offline Status:', await B.inner_text('#syStatus')); await B.click('#syncModal [data-action=sync-close] >> nth=0')
+        await B.evaluate("document.querySelector('#syncBtn').click()"); print('B offline Status:', await B.inner_text('#syStatus')); await B.click('#syncModal [data-action=sync-close] >> nth=0')
         print('B Häkchen lokal gespeichert:', await B.locator('.shop-item.done:has-text("2 Ei")').count()==1)
         await B.unroute('**/rest/v1/**'); await resync(B); await resync(A)
         await A.click('.tab[data-view=shop]'); print('A sieht Eier-Häkchen nach B wieder online:', await A.locator('.shop-item.done:has-text("2 Ei")').count()==1)
         await B.click('.tab[data-view=today]'); await B.screenshot(path=_os.path.join(OUT, 'sync_iphone_today.png'))
         await B.click('.tab[data-view=shop]'); await B.screenshot(path=_os.path.join(OUT, 'sync_iphone_shop.png'))
-        print('step settings'); await B.click('#syncBtn'); await B.wait_for_timeout(200); await B.screenshot(path=_os.path.join(OUT, 'sync_iphone_settings.png')); print('step close'); await B.click('#syncModal .modal-head [data-action=sync-close]'); print('closed')
+        print('step settings'); await B.evaluate("document.querySelector('#syncBtn').click()"); await B.wait_for_timeout(200); await B.screenshot(path=_os.path.join(OUT, 'sync_iphone_settings.png')); print('step close'); await B.click('#syncModal .modal-head [data-action=sync-close]'); print('closed')
         print('step A today'); await A.click('.tab[data-view=today]'); await A.screenshot(path=_os.path.join(OUT, 'sync_ipad_today.png'))
         await C.click('.tab[data-view=cal]'); await C.screenshot(path=_os.path.join(OUT, 'sync_1340_cal.png'))
         # Sync entfernen
-        await A.click('#syncBtn'); await A.click('#syOffBtn'); await A.click('#syOffBtn'); st = await A.inner_text('#syStatus'); await A.click('#syncModal .modal-head [data-action=sync-close]'); print('A Sync entfernt:', st, '| Termine bleiben:', len(await today_events(A)), '| Zahnrad-Punkt weg:', await A.evaluate("document.getElementById('syncDot').hidden"))
+        await A.evaluate("document.querySelector('#syncBtn').click()"); await A.click('#syOffBtn'); await A.click('#syOffBtn'); st = await A.inner_text('#syStatus'); await A.click('#syncModal .modal-head [data-action=sync-close]'); print('A Sync entfernt:', st, '| Termine bleiben:', len(await today_events(A)), '| Zahnrad-Punkt weg:', await A.evaluate("document.getElementById('syncDot').hidden"))
         await b.close()
     finally:
         mock.terminate(); app.terminate()

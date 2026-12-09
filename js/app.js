@@ -393,6 +393,47 @@ function bindEvents() {
     if (!swipe.drag) { swipe.ok = false; return; }
     swipe.ok = false; swipe.drag = false; swipeEnd(0);
   }, false);
+  // iPhone: Einstellungen per Herunterziehen ganz oben – ein Zahnrad gleitet von oben herein
+  const pull = { x: 0, y: 0, on: false, d: 0 };
+  const PULL_AT = 64;
+  function pullShow(d) {
+    const g = $('#pullGear');
+    if (!g) { return; }
+    g.style.transition = 'none';
+    g.style.transform = `translate3d(0,${d - 60}px,0) rotate(${d * 3}deg)`;
+    g.style.opacity = String(Math.min(1, d / 30));
+    setClass(g, 'ready', d >= PULL_AT);
+  }
+  function pullReset() {
+    const g = $('#pullGear');
+    pull.on = false; pull.d = 0;
+    if (!g) { return; }
+    g.style.transition = 'transform .25s ease, opacity .25s ease';
+    g.style.transform = ''; g.style.opacity = ''; setClass(g, 'ready', false);
+  }
+  document.addEventListener('touchstart', e => {
+    const t = e.touches && e.touches[0];
+    pull.on = false;
+    if (!t || e.touches.length !== 1 || window.innerWidth > 700 || window.scrollY > 0) { return; }
+    if (state.cookId || !$('#ambient').hidden || document.querySelector('.modal:not([hidden]),.alarm:not([hidden]),#timerPanel:not([hidden])')) { return; }
+    pull.x = t.clientX; pull.y = t.clientY; pull.d = 0; pull.on = true;
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!pull.on) { return; }
+    const t = e.touches && e.touches[0];
+    if (!t) { return; }
+    const dy = t.clientY - pull.y, dx = t.clientX - pull.x;
+    if (dy < 0 || swipe.drag || (Math.abs(dx) > 12 && Math.abs(dx) > dy) || window.scrollY > 4) { if (pull.d) { pullReset(); } pull.on = false; return; }
+    pull.d = Math.min(dy * 0.55, 96);
+    pullShow(pull.d);
+  }, { passive: true });
+  document.addEventListener('touchend', () => {
+    if (!pull.on) { return; }
+    const go = pull.d >= PULL_AT;
+    pullReset();
+    if (go) { longPress.until = Date.now() + 400; actions['sync-open'](); }
+  }, false);
+  document.addEventListener('touchcancel', () => { if (pull.on) { pullReset(); } }, false);
   // Maus (Desktop): gedrückt halten wie auf dem Tablet
   document.addEventListener('mousedown', e => {
     if (Date.now() - longPress.touchAt < 800 || e.button !== 0) { return; }
@@ -496,6 +537,15 @@ function bindEvents() {
 /* =========================================================
    Start
    ========================================================= */
+// Einmaliger Hinweis am iPhone, wo die Einstellungen jetzt sind
+function pullHint() {
+  if (window.innerWidth > 700) { return; }
+  try {
+    if (localStorage.getItem('kueche.pullhint.v1')) { return; }
+    localStorage.setItem('kueche.pullhint.v1', '1');
+  } catch (e) { return; }
+  setTimeout(() => { toast('Tipp: Einstellungen – ganz oben nach unten ziehen.', 6000); }, 2500);
+}
 function init() {
   $$('[data-icon]').forEach(i => { i.outerHTML = ico(i.getAttribute('data-icon')); });
   if (!fsRequest) { $('#fsBtn').hidden = true; } else { updateFsUI(); }
@@ -514,7 +564,7 @@ function init() {
   }
   if (!shown) { rebuildRecipes(); state.loading = true; renderAll(); state.loading = false; }
 
-  bindEvents();
+  bindEvents(); pullHint();
   tickClock();setInterval(tickClock, 1000);
   renderTimerList();tickTimers();setInterval(tickTimers, 250);
   updateWakeUI();if (wakeWanted) { acquireWake(); }

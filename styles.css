@@ -1135,3 +1135,65 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
 .ambient.night .amb-snow{opacity:.45}
 .hh-sel select{min-height:48px;border-radius:12px;font-size:.9rem}
 .fam-row #hhLabel{margin-right:0}
+
+/* ---------- Fenster (Dialoge) ----------
+   Bleiben im sichtbaren Bereich, auch wenn am Handy die Tastatur offen ist (--vv-h/--vv-top aus dialogs.js). */
+html.modal-open,html.modal-open body{overflow:hidden}
+.modal{bottom:auto;top:var(--vv-top,0);height:var(--vv-h,100%);overflow-y:auto;overscroll-behavior:contain;background:rgba(40,30,20,.42);-webkit-backdrop-filter:blur(5px) saturate(1.1);backdrop-filter:blur(5px) saturate(1.1)}
+@media (min-width:701px){.modal{align-items:flex-start}.modal > .modal-card{margin-block:auto}}
+
+/* ---------- Übergänge (nur wenn Bewegung nicht reduziert ist) ---------- */
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fadeIn2{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes sheetUp{from{opacity:.4;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes tick{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:no-preference){
+  .view:not([hidden]){animation:viewIn .24s cubic-bezier(.2,.8,.2,1)}
+  .modal:not([hidden]){animation:fadeIn2 .18s ease-out}
+  .modal:not([hidden]) > .modal-card{animation:popIn .26s cubic-bezier(.2,.8,.2,1)}
+  .cook:not([hidden]){animation:sheetUp .3s cubic-bezier(.2,.8,.2,1)}
+  .shop-item .box,.ing .box{transition:background-color .18s ease,border-color .18s ease,color .18s ease}
+  .shop-item .txt,.ing .ing-text{transition:color .2s ease,opacity .2s ease}
+  .shop-item.just .box,.ing.just .box{animation:tick .3s ease-out}
+  .tab,.chip,.seg button,.sd-day{transition:background-color .18s ease,color .18s ease,box-shadow .18s ease}
+}
+
+/* ---------- Fließende Layouts ----------
+   Handy: Schriftgröße wächst stufenlos mit der Breite (kleines iPhone ↔ großes iPhone). */
+@media (max-width:700px){html{font-size:clamp(15px, calc(13.2px + .6vw), 16.2px)}}
+
+/* Wochenplan & Kalender richten sich nach ihrem eigenen Platz (Container Queries), nicht nach dem Bildschirm.
+   Mittlere Breiten (iPad hoch, schmales Tablet, geteilter Bildschirm): Tage als Zeilen statt enger Spalten. */
+#view-week,#view-cal{container:wochenbereich / inline-size}
+@container wochenbereich (min-width:561px) and (max-width:980px){
+  .week-grid,.wk-page .week-grid{display:block;overflow:visible;padding:0}
+  .wd,.wk-page .wd{display:grid;grid-template-columns:96px 1fr 1fr;gap:8px;align-items:stretch;min-width:0;padding:8px;border-radius:16px}
+  .wd + .wd{margin:8px 0 0}
+  .wd-head{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:auto;min-height:0;padding:4px 6px}
+  .wd-head .wd-today{margin:4px 0 0}
+  .wd-name{font-size:1.1rem}
+  .wd-meal,.wk-page .wd-meal{min-height:0;margin:0;padding:8px 10px;border-radius:12px}
+  .wd-title,.wk-page .wd-title{height:auto;font-size:.95rem;line-height:1.25;-webkit-line-clamp:3;-webkit-hyphens:manual;hyphens:manual;overflow-wrap:break-word}
+  .wd-time,.wk-page .wd-time{margin-top:4px;padding-top:2px}
+  .cal-week{display:block;overflow:visible}
+  .cal-day{flex-direction:row;align-items:flex-start;min-width:0;min-height:0;padding:8px;border-radius:14px}
+  .cal-day + .cal-day{margin:8px 0 0}
+  .cd-head{width:96px;flex-shrink:0;border:0;margin:0;padding:6px 4px}
+  .cd-name{display:block}
+  .cd-list{flex:1 1 auto;min-width:0;padding-top:2px}
+  .cd-none{padding:8px 4px}
+  .cd-add{width:46px;min-height:46px;margin:0 0 0 8px;flex-shrink:0;padding:0}
+}
+/* Kalender: Farben = Personen */
+.sw-item{display:flex;flex-direction:column;align-items:center;margin:0 10px 8px 0;min-width:58px}
+.sw-item .swatch{margin:0 0 4px}
+.sw-item small{font-size:.78rem;font-weight:700;color:var(--c-muted)}
+.cal-legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:.82rem;font-weight:700;color:var(--c-muted)}
+.cal-legend span{display:inline-flex;align-items:center}
+.sw-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
+@media (max-width:700px){.sw-item{margin-right:6px;min-width:50px}}
+.cal-people{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.cp-row{display:flex;align-items:center;border:1.5px solid var(--c-line);border-radius:12px;padding:0 10px;background:var(--c-card)}
+.cp-row .sw-dot{width:14px;height:14px;margin-right:8px;flex-shrink:0}
+.cp-row input{flex:1 1 auto;min-width:0;border:0;min-height:44px;font-size:.92rem;background:transparent}

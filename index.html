@@ -44,6 +44,7 @@
 <link rel="modulepreload" href="js/app.js">
 <link rel="modulepreload" href="js/calendar.js">
 <link rel="modulepreload" href="js/cook.js">
+<link rel="modulepreload" href="js/dialogs.js">
 <link rel="modulepreload" href="js/planner.js">
 <link rel="modulepreload" href="js/shopping.js">
 <link rel="modulepreload" href="js/state.js">
@@ -164,7 +165,7 @@
         <button class="icon-btn" data-action="ev-clear-time" aria-label="Uhrzeit entfernen" title="ganztägig"><span class="bi"><i data-icon="x"></i></span></button>
       </div>
     </div>
-    <div class="field"><span>Farbe (optional)</span><div class="swatches" id="evSwatches"></div></div>
+    <div class="field"><span>Für wen? (optional)</span><div class="swatches" id="evSwatches"></div></div>
     <div class="ev-actions">
       <div id="evEditActions">
         <button class="btn danger" id="evDeleteBtn" data-action="ev-delete"></button>
@@ -276,6 +277,8 @@
     <p class="muted set-note" id="wxNote"></p>
     <label class="field"><span>Eigene Gedanken der Woche – einer pro Zeile, kommen zu den vorhandenen dazu</span><textarea id="qInput" rows="4" placeholder="z. B. Heute reicht es, wenn alle satt und zufrieden sind."></textarea></label>
     <button class="btn soft set-start" data-action="q-save"><span class="bi"><i data-icon="check"></i><span>Gedanken speichern</span></span></button>
+    <div class="field"><span>Kalenderfarben – wer ist wer?</span><div class="cal-people" id="calPeople"></div></div>
+    <button class="btn soft set-start" data-action="people-save"><span class="bi"><i data-icon="check"></i><span>Namen speichern</span></span></button>
     <div class="field"><span>Wir kochen für</span><div class="fam-row"><div class="select-wrap hh-sel"><select id="hhPortions" aria-label="Portionen"></select><i data-icon="chevD"></i></div><input id="hhLabel" type="text" placeholder="z. B. 2 Erwachsene + Kleinkind" autocomplete="off"></div></div>
     <p class="muted set-note" id="hhNote">Rezepte für weniger Portionen werden hochgerechnet und aufgerundet – Reste sind eingeplant.</p>
     <button class="btn soft set-start" data-action="hh-save"><span class="bi"><i data-icon="check"></i><span>Haushalt speichern</span></span></button>

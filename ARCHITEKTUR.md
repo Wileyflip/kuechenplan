@@ -21,6 +21,7 @@ Untergrenze ist **Safari 16.4 / aktuelles Chrome**. Ältere Browser sehen einen 
 | `js/weather.js` | Wetter (Open-Meteo) |
 | `js/sync.js` | Geräte-Sync über Supabase (Dreiwege-Abgleich), Familien-Schlüssel, Einstellungen |
 | `js/ambient.js` | Ruhemodus & Weihnachtszeit |
+| `js/dialogs.js` | Fenster: Zurück-Geste, Tastatur, Scroll-Sperre |
 | `sw.js` | Service Worker: Offline-Start, sicherer Start (`?safe=1`) |
 | `plan.json` | Rezepte, Grundplan, Standard-Einkauf, Inhalte (Wetter-Ort, Fotos, Zitate, Haushalt) |
 
@@ -32,5 +33,7 @@ Untergrenze ist **Safari 16.4 / aktuelles Chrome**. Ältere Browser sehen einen 
   `storeHooks`, so entstehen beim Laden keine Abhängigkeiten im Kreis.
 - `localStorage`-Schlüssel (`LS` in `util.js`) und das Sync-Format nie umbenennen –
   sonst gehen Daten auf den Geräten verloren.
+- Keine persönlichen Daten im Repository (es ist öffentlich): Namen, Termine usw. gehören in die
+  Familien-Einstellungen bzw. die Datenbank, nicht in `plan.json`.
 - Keine Zugangsdaten im Repository: Supabase-Adresse, Schlüssel und Familien-Schlüssel
   liegen nur im `localStorage` des jeweiligen Geräts.

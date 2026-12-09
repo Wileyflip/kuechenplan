@@ -1,6 +1,6 @@
 /* Küchen-App · sync.js – Geräte-Sync über Supabase (Dreiwege-Abgleich), Familien-Schlüssel, Einstellungen */
 import { $, LS, esc, fmtTime, getFamSet, hasOwn, ico, isArray, pad, setClass, store, storeHooks, toast } from './util.js';
-import { getFavs, getMyRecipes, getPlans, http, migrateOverrides, rebuildRecipes, state } from './state.js';
+import { getFavs, getMyRecipes, getPlans, household, http, migrateOverrides, rebuildRecipes, state } from './state.js';
 import { bi, renderToday } from './views.js';
 import { archiveSync, copyText, getStdState } from './shopping.js';
 import { getTrash } from './planner.js';
@@ -318,6 +318,11 @@ export function renderFamSettings() {
     (f.weather ? ' · <button class="link-btn" data-action="wx-reset">Standard aus plan.json</button>' : '');
   $('#wxResults').innerHTML = '';
   const qi = $('#qInput');if (document.activeElement !== qi) { qi.value = (f.quotes || []).join('\n'); }
+  const hh = household(), sel = $('#hhPortions');
+  sel.innerHTML = '<option value="">wie in plan.json</option>' + [1, 2, 3, 4, 5, 6, 7, 8].map(n => `<option value="${n}">${n} ${n === 1 ? 'Portion' : 'Portionen'}</option>`).join('');
+  sel.value = f.household ? String(f.household.portions) : '';
+  const hl = $('#hhLabel'); if (document.activeElement !== hl) { hl.value = f.household ? (f.household.label || '') : ''; hl.placeholder = (hh && hh.label) || 'z. B. 2 Erwachsene + Kleinkind'; }
+  $('#hhNote').textContent = `${hh ? `Aktuell: ${hh.portions} Portionen${hh.label ? ` · ${hh.label}` : ''}${f.household ? '' : ' (aus plan.json)'}. ` : ''}Rezepte für weniger Portionen werden hochgerechnet und aufgerundet – Reste sind eingeplant.`;
 }
 export async function wxSearch() {
   const q = $('#wxInput').value.trim();
@@ -337,6 +342,13 @@ export function wxPick(i) {
   $('#wxInput').value = '';
   renderFamSettings(); loadWeather();
   toast(`Wetter für ${x.name} ✓`);
+}
+export function saveHousehold() {
+  const n = Number($('#hhPortions').value) || 0;
+  const label = $('#hhLabel').value.trim().slice(0, 60);
+  setFamSet('household', n ? { portions: n, label } : null);
+  rebuildRecipes(); renderAll(); renderFamSettings();
+  toast(n ? `Haushalt: ${n} Portionen${label ? ` (${label})` : ''} ✓` : 'Haushalt wie in plan.json');
 }
 export function saveQuotes() {
   const lines = $('#qInput').value.split(/\n+/).map(l => l.trim()).filter(Boolean).slice(0, 100);

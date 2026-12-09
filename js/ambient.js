@@ -95,6 +95,8 @@ export function renderAmbient() {
   html += '</div></div><div class="amb-hint">Tippe irgendwo, um zurückzukehren</div>';
   $('#ambContent').innerHTML = html;
   ambientMinute = now.getMinutes();
+  // Nachtmodus: abends und nachts gedimmt, damit das Küchen-Display nicht blendet
+  setClass($('#ambient'), 'night', now.getHours() >= 21 || now.getHours() < 6);
 }
 
 /* =========================================================

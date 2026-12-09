@@ -1314,3 +1314,8 @@ html:has(#ambient:not([hidden])),html:has(#ambient:not([hidden])) body{backgroun
 .view.swipe-in-l{animation:swipeInL .22s ease-out}
 .view.swipe-in-r{animation:swipeInR .22s ease-out}
 @media (prefers-reduced-motion:reduce){.view.swipe-in-l,.view.swipe-in-r{animation:none}}
+/* iPhone: Tab-Leiste unten näher an den Rand (weniger leerer Platz unter den Symbolen),
+   Abstand zum Home-Balken bleibt */
+@media (max-width:700px){
+  .tabs{padding-bottom:max(6px, calc(env(safe-area-inset-bottom) - 16px))}
+}

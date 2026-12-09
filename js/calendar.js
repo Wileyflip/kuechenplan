@@ -1,5 +1,5 @@
 /* Küchen-App · calendar.js – Kalender & Termin-Editor */
-import { $, LS, MONTHS, MONTHS_SHORT, addDaysISO, esc, fmtDayLong, fmtShort, ico, isArray, isoDate, isoWeek, mondayOf, pad, parseISO, store, toast, todayISO, uid } from './util.js';
+import { $, LS, getFamSet, MONTHS, MONTHS_SHORT, addDaysISO, esc, fmtDayLong, fmtShort, ico, isArray, isoDate, isoWeek, mondayOf, pad, parseISO, store, toast, todayISO, uid } from './util.js';
 import { state } from './state.js';
 import { bi, currentQuote, renderToday } from './views.js';
 import { trashPut } from './planner.js';
@@ -9,7 +9,7 @@ import { ambientOn, renderAmbient, wreathSVG, xmasInfo } from './ambient.js';
 /* =========================================================
    Kalender – Termine liegen nur im localStorage (nie in plan.json)
    ========================================================= */
-const EV_COLORS = [
+export const EV_COLORS = [
   { key: '',      label: 'Keine Farbe', cls: 'sw-none' },
   { key: 'sage',  label: 'Salbeigrün',  cls: 'sw-sage' },
   { key: 'terra', label: 'Terrakotta',  cls: 'sw-terra' },
@@ -140,7 +140,7 @@ export function renderCal() {
     body += `<div class="card agenda"><div class="box-head"><h2>${esc(dayLabel(c.selected))}</h2><button class="btn terra small" data-action="ev-new" data-date="${c.selected}">${bi('plus', 'Termin')}</button></div>${sevs.length ? sevs.map(evRowHTML).join('') : '<p class="ev-empty">Keine Termine an diesem Tag.</p>'}</div>`;
   }
   el.innerHTML =
-    `<div class="card cal-head"><button class="btn terra xl" data-action="ev-new" data-date="${newDate}">${bi('plus', 'Termin')}</button><div class="cal-title"><h2>${esc(title)}</h2><p class="muted">${esc(sub)}</p></div><div class="cal-nav"><button class="icon-btn" data-action="cal-prev" aria-label="Zurück">${bi('chevL')}</button><button class="btn soft" data-action="cal-today">${bi('', 'Heute')}</button><button class="icon-btn" data-action="cal-next" aria-label="Weiter">${bi('chevR')}</button></div><div class="seg" role="group" aria-label="Ansicht"><button data-action="cal-mode" data-mode="week" class="${c.mode === 'week' ? 'active' : ''}">Woche</button><button data-action="cal-mode" data-mode="month" class="${c.mode === 'month' ? 'active' : ''}">Monat</button></div></div>${body}`;
+    `<div class="card cal-head"><button class="btn terra xl" data-action="ev-new" data-date="${newDate}">${bi('plus', 'Termin')}</button><div class="cal-title"><h2>${esc(title)}</h2><p class="muted">${esc(sub)}</p>${peopleLegend()}</div><div class="cal-nav"><button class="icon-btn" data-action="cal-prev" aria-label="Zurück">${bi('chevL')}</button><button class="btn soft" data-action="cal-today">${bi('', 'Heute')}</button><button class="icon-btn" data-action="cal-next" aria-label="Weiter">${bi('chevR')}</button></div><div class="seg" role="group" aria-label="Ansicht"><button data-action="cal-mode" data-mode="week" class="${c.mode === 'week' ? 'active' : ''}">Woche</button><button data-action="cal-mode" data-mode="month" class="${c.mode === 'month' ? 'active' : ''}">Monat</button></div></div>${body}`;
 }
 export function calShift(dir) {
   const c = state.cal;
@@ -174,10 +174,19 @@ export function calSelect(iso) {
 export function renderEventsEverywhere() { renderToday(); renderCal(); if (ambientOn) { renderAmbient(); } }
 
 /* ---------- Termin-Editor ---------- */
+// Farbe → Person (aus plan.json content.calendarPeople), sonst der Farbname
+// Namen liegen in den Familien-Einstellungen (Geräte-Sync) – bewusst nicht in plan.json, das Repository ist öffentlich
+function people() { return getFamSet().calendarPeople || (state.plan && state.plan.content.calendarPeople) || {}; }
+function colorName(c) { return people()[c.key] || c.label; }
+function peopleLegend() {
+  const p = people();
+  const items = EV_COLORS.filter(c => c.key && p[c.key]);
+  return items.length ? `<div class="cal-legend">${items.map(c => `<span><i class="sw-dot ${c.cls}"></i>${esc(p[c.key])}</span>`).join('')}</div>` : '';
+}
 export function renderSwatches() {
   $('#evSwatches').innerHTML = EV_COLORS.map(c => {
-    const on = evEdit.color === c.key;
-    return `<button class="swatch ${c.cls}${on ? ' on' : ''}" data-action="ev-color" data-color="${c.key}" aria-pressed="${on}" aria-label="${c.label}" title="${c.label}">${on ? bi('check') : ''}</button>`;
+    const on = evEdit.color === c.key, name = c.key ? colorName(c) : 'Keine';
+    return `<div class="sw-item"><button class="swatch ${c.cls}${on ? ' on' : ''}" data-action="ev-color" data-color="${c.key}" aria-pressed="${on}" aria-label="${esc(name)}" title="${esc(name)}">${on ? bi('check') : ''}</button><small>${esc(name)}</small></div>`;
   }).join('');
 }
 function disarmDelete() {

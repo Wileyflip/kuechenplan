@@ -1,5 +1,6 @@
 /* Küchen-App · app.js – Einstieg: Status, Uhr, Rendern, Ereignisse, Start */
 // Reihenfolge: Grundlagen zuerst (util hängt von keinem anderen Modul ab)
+import { initDialogs } from './dialogs.js';
 import { $, $$, LS, SYNC_WATCH, fmtTop, ico, pad, setClass, store, toast, todayISO, todayIndex } from './util.js';
 import { applyPlan, loadPlan, rebuildRecipes, shiftWeekKey, state, toggleFav, weekOffsetOf } from './state.js';
 import { fitDashboard, planStatusText, renderBook, renderToday, renderWeek } from './views.js';
@@ -9,7 +10,7 @@ import { closeHist, closeIO, closePicker, closeRecEditor, closeSched, deleteMyRe
 import { acquireWake, addTimer, alarms, beep, bootOk, closeTimerPanel, dismissAlarm, ensureAudio, fsRequest, nativeBridge, nativePost, openTimerPanel, postTimersNative, registerSW, renderTimerList, tickTimers, timerAction, toggleFullscreen, toggleWake, updateFsUI, updateWakeUI, wakeLock, wakeWanted } from './timers.js';
 import { calMode, calSelect, calShift, calToday, closeEventEditor, deleteEventFromEditor, evEdit, openEventEditor, renderCal, renderSwatches, saveEventFromEditor, toggleEventDone } from './calendar.js';
 import { loadWeather } from './weather.js';
-import { applyFamInput, closeSyncSettings, createFamKey, disarmSyncOff, getSyncCfg, handleSetupHash, openSyncSettings, removeSync, renderFamSettings, saveHousehold, saveQuotes, saveSyncSettings, setFamSet, setSyncStatus, shareSetup, showSetupQr, syncNow, wxPick, wxSearch } from './sync.js';
+import { applyFamInput, closeSyncSettings, createFamKey, disarmSyncOff, getSyncCfg, handleSetupHash, openSyncSettings, removeSync, renderFamSettings, saveHousehold, savePeople, saveQuotes, saveSyncSettings, setFamSet, setSyncStatus, shareSetup, showSetupQr, syncNow, wxPick, wxSearch } from './sync.js';
 import { ambientMinute, ambientOn, checkIdle, exitAmbient, markActivity, renderAmbient, setAmbientAuto, startAmbientNow, updateAmbientPhoto, updateSeason } from './ambient.js';
 
 /* =========================================================
@@ -22,6 +23,11 @@ export function updateStatusUI() {
   $('#reloadBtn').title = `Plan neu laden${st ? ` – ${st}` : ''}`;
 }
 export function renderAll() { renderToday(); renderWeek(); renderBook(); renderShop(); renderCal(); renderEdit(); updateStatusUI(); if (ambientOn) { renderAmbient(); } }
+// Abhaken: nur das gerade getippte Kästchen kurz „ploppen“ lassen (die Liste wird neu gezeichnet)
+function popDone(sel) {
+  const el = document.querySelector(sel);
+  if (el && el.classList.contains('done')) { el.classList.add('just'); setTimeout(() => el.classList.remove('just'), 400); }
+}
 function setView(v) {
   if (state.cookId) { closeCook(); }
   closeTimerPanel();
@@ -94,7 +100,7 @@ const actions = {
   'fav': function (el) { toggleFav(el.getAttribute('data-id')); },
   'filter': function (el) { state.filter = el.getAttribute('data-filter'); renderBook(); },
   'search-clear': function () { $('#search').value = ''; state.query = ''; renderBook(); },
-  'ing': function (el) { haptic(8); toggleIng(+el.getAttribute('data-i')); },
+  'ing': function (el) { haptic(8); const i = el.getAttribute('data-i'); toggleIng(+i); popDone(`.ing[data-i="${i}"]`); },
   'step': function (el) { haptic(8); toggleStep(+el.getAttribute('data-i')); },
   'factor': function (el) { setFactor(+el.getAttribute('data-f')); },
   'step-timer': function (el) { addTimer(+el.getAttribute('data-min'), el.getAttribute('data-label')); },
@@ -120,7 +126,7 @@ const actions = {
   'fullscreen': function () { toggleFullscreen(); },
   'export-copy': function () { copyText(exportText(), 'JSON in die Zwischenablage kopiert ✓', 'plan.json kopieren'); },
   'export-download': function () { downloadExport(); },
-  'shop-check': function (el) { haptic(10); shopCheck(el.getAttribute('data-key')); },
+  'shop-check': function (el) { haptic(10); const k = el.getAttribute('data-key'); shopCheck(k); popDone(`.shop-item[data-key="${CSS.escape(k)}"]`); },
   'shop-hide': function (el) { shopHide(el.getAttribute('data-key')); },
   'shop-restore': function (el) { shopRestore(el.getAttribute('data-key')); },
   'shop-edit': function (el) { openShopEdit(el.getAttribute('data-key')); },
@@ -190,6 +196,7 @@ const actions = {
   'wx-reset': function () { setFamSet('weather', null); renderFamSettings(); loadWeather(); toast('Wetter-Ort aus plan.json'); },
   'q-save': function () { saveQuotes(); },
   'hh-save': function () { saveHousehold(); },
+  'people-save': function () { savePeople(); },
   'fam-share': function () { shareSetup(); },
   'fam-qr': function () { showSetupQr(); },
   'fam-apply': function () { applyFamInput(); },
@@ -290,7 +297,12 @@ function bindEvents() {
     if (isEnter && t && (t.id === 'syUrl' || t.id === 'syKey')) { e.preventDefault(); saveSyncSettings(); return; }
     if (isEnter && t && t.id === 'famInput') { e.preventDefault(); applyFamInput(); return; }
     if (isEnter && t && t.id === 'wxInput') { e.preventDefault(); wxSearch(); return; }
-    if (isEsc) {
+    if (isEsc) { closeTop(); }
+    if ((isEnter || isSpace) && t && t.matches && t.matches('li.step')) { e.preventDefault(); t.click(); }
+    if (isEnter && t && (t.id === 'customMin' || t.id === 'customLabel')) { actions['timer-custom'](); }
+    if (isEnter && t && t.id === 'shopInput') { e.preventDefault(); shopAdd(); }
+  }, false);
+  function closeTop() {
       if (!$('#pickModal').hidden) { closePicker(); }
       else if (!$('#schedModal').hidden) { closeSched(); }
       else if (!$('#syncModal').hidden) { closeSyncSettings(); }
@@ -303,11 +315,8 @@ function bindEvents() {
       else if (alarms.length) { dismissAlarm(false); }
       else if (!$('#timerPanel').hidden) { closeTimerPanel(); }
       else if (state.cookId) { closeCook(); }
-    }
-    if ((isEnter || isSpace) && t && t.matches && t.matches('li.step')) { e.preventDefault(); t.click(); }
-    if (isEnter && t && (t.id === 'customMin' || t.id === 'customLabel')) { actions['timer-custom'](); }
-    if (isEnter && t && t.id === 'shopInput') { e.preventDefault(); shopAdd(); }
-  }, false);
+  }
+  initDialogs(closeTop);
   document.addEventListener('change', e => {
     const t = e.target;
     if (t.id === 'impFile' && t.files && t.files[0]) {
@@ -331,7 +340,8 @@ function bindEvents() {
   document.addEventListener('scroll', markActivity, true);
   document.addEventListener('touchend', onUserGesture, false);
   document.addEventListener('mousedown', onUserGesture, false);
-  window.addEventListener('popstate', () => { if (state.cookId) { hideCook(); } }, false);
+  // Kochmodus: Zurück schließt ihn – aber nicht, wenn nur ein Fenster darüber geschlossen wurde
+  window.addEventListener('popstate', () => { if (state.cookId && !(history.state && history.state.cook)) { hideCook(); } }, false);
   let fitT = null;
   function refit() { clearTimeout(fitT); fitT = setTimeout(fitDashboard, 120); }
   window.addEventListener('resize', refit, false);

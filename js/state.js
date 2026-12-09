@@ -94,6 +94,8 @@ function normalizeContent(c) {
   if (c.weather && typeof c.weather.lat === 'number' && typeof c.weather.lon === 'number') { out.weather = { name: String(c.weather.name || ''), lat: c.weather.lat, lon: c.weather.lon }; }
   out.ambientPhotos = isArray(c.ambientPhotos) ? c.ambientPhotos.filter(x => x && x.src) : [];
   out.shopRules = (c.shopRules && typeof c.shopRules === 'object') ? c.shopRules : {};
+  // Kalenderfarben → Personen (optional; Namen besser in den Familien-Einstellungen)
+  out.calendarPeople = (c.calendarPeople && typeof c.calendarPeople === 'object') ? c.calendarPeople : {};
   const hh = c.household;
   if (hh && Number(hh.portions) > 0) { out.household = { portions: Number(hh.portions), label: String(hh.label || '') }; }
   return out;

@@ -5,7 +5,7 @@ import { bi, renderToday } from './views.js';
 import { archiveSync, copyText, getStdState } from './shopping.js';
 import { getTrash } from './planner.js';
 import { closeTimerPanel, nativeBridge, nativePost, updateWakeUI } from './timers.js';
-import { evCompare } from './calendar.js';
+import { EV_COLORS, evCompare } from './calendar.js';
 import { loadWeather, weatherFor, weatherLoc } from './weather.js';
 import { renderAmbientSettings } from './ambient.js';
 import { renderAll } from './app.js';
@@ -318,6 +318,11 @@ export function renderFamSettings() {
     (f.weather ? ' · <button class="link-btn" data-action="wx-reset">Standard aus plan.json</button>' : '');
   $('#wxResults').innerHTML = '';
   const qi = $('#qInput');if (document.activeElement !== qi) { qi.value = (f.quotes || []).join('\n'); }
+  const cp = $('#calPeople');
+  if (!cp.contains(document.activeElement)) {
+    const names = f.calendarPeople || {};
+    cp.innerHTML = EV_COLORS.filter(c => c.key).map(c => `<label class="cp-row"><i class="sw-dot ${c.cls}"></i><input type="text" data-color="${c.key}" value="${esc(names[c.key] || '')}" placeholder="${esc(c.label)}" autocomplete="off"></label>`).join('');
+  }
   const hh = household(), sel = $('#hhPortions');
   sel.innerHTML = '<option value="">wie in plan.json</option>' + [1, 2, 3, 4, 5, 6, 7, 8].map(n => `<option value="${n}">${n} ${n === 1 ? 'Portion' : 'Portionen'}</option>`).join('');
   sel.value = f.household ? String(f.household.portions) : '';
@@ -342,6 +347,12 @@ export function wxPick(i) {
   $('#wxInput').value = '';
   renderFamSettings(); loadWeather();
   toast(`Wetter für ${x.name} ✓`);
+}
+export function savePeople() {
+  const out = {};
+  for (const inp of document.querySelectorAll('#calPeople input')) { const v = inp.value.trim().slice(0, 30); if (v) { out[inp.dataset.color] = v; } }
+  setFamSet('calendarPeople', Object.keys(out).length ? out : null);
+  renderAll(); toast('Namen gespeichert ✓');
 }
 export function saveHousehold() {
   const n = Number($('#hhPortions').value) || 0;

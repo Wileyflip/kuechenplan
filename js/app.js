@@ -34,7 +34,8 @@ function setView(v) {
   state.view = v;
   ['today', 'week', 'book', 'shop', 'cal', 'edit'].forEach(n => { setClass(document.body, `v-${n}`, n === v); });
   $$('.view').forEach(s => { s.hidden = s.getAttribute('data-view') !== v; });
-  $$('.tab').forEach(t => { const on = t.getAttribute('data-view') === v; setClass(t, 'active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  // „Planen“ ist eine Unterseite vom Wochenplan: dort bleibt der Wochenplan-Tab markiert
+  $$('.tab').forEach(t => { const tv = t.getAttribute('data-view'); const on = tv === v || (v === 'edit' && tv === 'week'); setClass(t, 'active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
   if (v === 'shop') { renderShop(); }
   if (v === 'cal') { renderCal(); }
   if (v === 'week') { renderWeek(); }
@@ -281,7 +282,7 @@ function bindEvents() {
     if (longPress.el && t && (Math.abs(t.clientX - longPress.x) > 10 || Math.abs(t.clientY - longPress.y) > 10)) { endHold(); }
   }, false);
   ['touchend', 'touchcancel'].forEach(n => { document.addEventListener(n, endHold, false); });
-  // Wischen zwischen den Ansichten (Start → Wochenplan → Rezepte → Einkauf → Kalender → Planen)
+  // Wischen zwischen den Ansichten (Start, Wochenplan, Rezepte, Einkauf, Kalender – „Planen“ öffnet man über den Wochenplan)
   // Die neue Ansicht folgt dem Finger und schaut schon beim Wischen von der Seite herein.
   const swipe = { x: 0, y: 0, ok: false, drag: false, busy: false, dir: 0, w: 0, cur: null, nb: null, next: '', lastX: 0, lastT: 0, v: 0 };
   const GAP = 16;
@@ -296,7 +297,7 @@ function bindEvents() {
     return false;
   }
   // Reihenfolge wie auf dem Bildschirm (am iPhone steht das Haus in der Mitte)
-  function viewOrder() { return $$('.tabs .tab').map(b => [b.getBoundingClientRect().left, b.getAttribute('data-view')]).sort((a, b) => a[0] - b[0]).map(x => x[1]); }
+  function viewOrder() { return $$('.tabs .tab').filter(b => b.getClientRects().length).map(b => [b.getBoundingClientRect().left, b.getAttribute('data-view')]).sort((a, b) => a[0] - b[0]).map(x => x[1]); }
   function swipeBegin(dir) {
     const order = viewOrder();
     const i = order.indexOf(state.view);

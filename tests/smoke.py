@@ -19,7 +19,11 @@ async def main():
                     await pg.clock.install(time=datetime.datetime(2026, 12, 9, hour, 0))
                     await pg.goto('http://127.0.0.1:8811/index.html'); await pg.wait_for_timeout(800)
                     for v in ['today', 'week', 'book', 'shop', 'cal', 'edit']:
-                        await pg.evaluate(f"document.querySelector('.tab[data-view={v}]').click()"); await pg.wait_for_timeout(120)
+                        if v == 'edit':   # Planen ist kein Tab mehr – Weg über den Wochenplan
+                            await pg.evaluate("document.querySelector('.tab[data-view=week]').click()"); await pg.wait_for_timeout(80)
+                            await pg.evaluate("document.querySelector('#view-week [data-action=plan-week]').click()"); await pg.wait_for_timeout(120)
+                        else:
+                            await pg.evaluate(f"document.querySelector('.tab[data-view={v}]').click()"); await pg.wait_for_timeout(120)
                         n = await pg.evaluate(f"document.getElementById('view-{v}').innerText.trim().length")
                         if n < 20: probs.append(f'{tag}: Ansicht {v} leer')
                     await pg.evaluate("document.querySelector('.tab[data-view=today]').click()")

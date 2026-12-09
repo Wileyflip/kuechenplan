@@ -1326,7 +1326,7 @@ html:has(#ambient:not([hidden])),html:has(#ambient:not([hidden])) body{backgroun
 @media (max-width:700px){
   .tabs{overflow:visible}
   .tab[data-view="week"]{order:1}.tab[data-view="book"]{order:2}.tab-home{order:3}
-  .tab[data-view="shop"]{order:4}.tab[data-view="cal"]{order:5}.tab[data-view="edit"]{order:6}
+  .tab[data-view="shop"]{order:4}.tab[data-view="cal"]{order:5}
   .tab{font-size:.68rem;padding:0 1px}
   .tab + .tab{margin-left:0}
   .tab-home{flex:0 0 62px;min-height:56px;background:transparent!important;box-shadow:none!important;position:relative;margin:0 4px!important}
@@ -1342,8 +1342,7 @@ html:has(#ambient:not([hidden])),html:has(#ambient:not([hidden])) body{backgroun
 main{touch-action:pan-y pinch-zoom}
 main .week-grid,main .cal-week,main .chips{touch-action:pan-x pan-y pinch-zoom}
 body{overflow-x:hidden;overflow-x:clip}
-/* „Planen“ ist kein eigener Tab mehr – man öffnet es über den Knopf „Planen“ im Wochenplan */
-.tab[data-view="edit"]{display:none!important}
+/* „Planen“ ist kein Tab: man öffnet es über den Knopf „Planen“ im Wochenplan (iPhone und iPad), „‹ Wochenplan“ führt zurück */
 .ph-back{margin:0 0 10px}
 /* ---------- iPhone: schlanker Kopf ----------
    Uhrzeit, Wetter, Plan-neu-laden und Einstellungen sind aus der Leiste raus:

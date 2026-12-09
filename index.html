@@ -66,7 +66,7 @@
     <div class="clock-time" id="clockTime">--:--</div>
     <div class="clock-date" id="clockDate"></div>
   </div>
-  <div class="weather" id="weather" hidden title="Wetter"><span id="weatherIcon"></span><span class="w-text"><span class="w-temp" id="weatherTemp"></span><span class="w-desc" id="weatherDesc"></span></span></div>
+  <div class="weather" id="weather" hidden title="Wetter – antippen für die Vorhersage" data-action="wx-open" role="button" tabindex="0"><span id="weatherIcon"></span><span class="w-text"><span class="w-temp" id="weatherTemp"></span><span class="w-desc" id="weatherDesc"></span></span></div>
   <nav class="tabs" role="tablist" aria-label="Ansichten">
     <button class="tab tab-home active" role="tab" aria-selected="true" data-action="view" data-view="today" aria-label="Start" title="Start"><span class="bi"><i data-icon="home"></i></span></button>
     <button class="tab" role="tab" aria-selected="false" data-action="view" data-view="week"><span class="bi"><i data-icon="calendar"></i><span class="lbl-long">Wochenplan</span><span class="lbl-short lbl-wp">Wochenplan</span><span class="lbl-tiny">Woche</span></span></button>
@@ -155,6 +155,15 @@
   </div>
 </div>
 
+<div class="modal" id="wxModal" hidden>
+  <div class="modal-card wx-card" role="dialog" aria-modal="true" aria-labelledby="wxHead">
+    <div class="modal-head">
+      <h2 id="wxHead">Wetter</h2>
+      <button class="icon-btn" data-action="wx-close" aria-label="Schließen"><span class="bi"><i data-icon="x"></i></span></button>
+    </div>
+    <div id="wxBody"></div>
+  </div>
+</div>
 <div class="modal" id="evModal" hidden>
   <div class="modal-card ev-card" role="dialog" aria-modal="true" aria-labelledby="evHead">
     <div class="modal-head">

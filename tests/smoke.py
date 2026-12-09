@@ -26,7 +26,7 @@ async def main():
                     await pg.evaluate("document.querySelector('.meal-hero').click()"); await pg.wait_for_timeout(200)
                     if await pg.evaluate("document.getElementById('cook').hidden"): probs.append(f'{tag}: Kochmodus öffnet nicht')
                     await pg.evaluate("document.querySelector('[data-action=cook-close]').click()"); await pg.wait_for_timeout(150)
-                    for opener, modal in [("#syncBtn", 'syncModal'), (".today-events [data-action=ev-new]", 'evModal')]:
+                    for opener, modal in [("#syncBtn", 'syncModal'), (".today-events [data-action=ev-new]", 'evModal'), ("#weather", 'wxModal')]:
                         await pg.evaluate(f"document.querySelector('{opener}').click()"); await pg.wait_for_timeout(200)
                         if await pg.evaluate(f"document.getElementById('{modal}').hidden"): probs.append(f'{tag}: {modal} öffnet nicht')
                         await pg.keyboard.press('Escape'); await pg.wait_for_timeout(150)

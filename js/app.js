@@ -9,7 +9,7 @@ import { archAddToList, archRepeat, closeModal, closeShopEdit, copyText, modalSe
 import { closeHist, closeIO, closePicker, closeRecEditor, closeSched, deleteMyRecipe, deleteRecEditor, downloadBackup, downloadExport, exportText, histUi, importData, loadHist, openHist, openIO, openPicker, openRecEditor, openSched, pickRevert, pickSet, pickUi, planClear, planCopyPrev, planRevert, planSuggest, planUi, renderEdit, renderHist, renderIO, renderPicker, renderSched, restoreSnapshot, saveRecEditor, schedSet, schedUi, trashRestore, updateExportPreview } from './planner.js';
 import { acquireWake, addTimer, alarms, beep, bootOk, closeTimerPanel, dismissAlarm, ensureAudio, fsRequest, nativeBridge, nativePost, openTimerPanel, postTimersNative, registerSW, renderTimerList, tickTimers, timerAction, toggleFullscreen, toggleWake, updateFsUI, updateWakeUI, wakeLock, wakeWanted } from './timers.js';
 import { calMode, calSelect, calShift, calToday, closeEventEditor, deleteEventFromEditor, evEdit, openEventEditor, renderCal, renderSwatches, saveEventFromEditor, toggleEventDone } from './calendar.js';
-import { loadWeather } from './weather.js';
+import { closeWeather, loadWeather, openWeather } from './weather.js';
 import { applyFamInput, closeSyncSettings, createFamKey, disarmSyncOff, getSyncCfg, handleSetupHash, openSyncSettings, removeSync, renderFamSettings, saveHousehold, savePeople, saveQuotes, snoozeSyncBanner, saveSyncSettings, setFamSet, setSyncStatus, shareSetup, showSetupQr, syncNow, wxPick, wxSearch } from './sync.js';
 import { ambientMinute, ambientOn, checkIdle, exitAmbient, markActivity, renderAmbient, setAmbientAuto, startAmbientNow, updateAmbientPhoto, updateSeason } from './ambient.js';
 
@@ -201,6 +201,8 @@ const actions = {
   'ambient-start': function () { startAmbientNow(); },
   'amb-auto': function (el) { setAmbientAuto(+el.getAttribute('data-min')); },
   'sync-open': function () { openSyncSettings(); },
+  'wx-open': function () { openWeather(); },
+  'wx-close': function () { closeWeather(); },
   'sync-hint-later': function () { snoozeSyncBanner(); },
   'sync-close': function () { closeSyncSettings(); },
   'fam-create': function () { createFamKey(); },
@@ -317,7 +319,8 @@ function bindEvents() {
     if (isEnter && t && t.id === 'shopInput') { e.preventDefault(); shopAdd(); }
   }, false);
   function closeTop() {
-      if (!$('#pickModal').hidden) { closePicker(); }
+      if (!$('#wxModal').hidden) { closeWeather(); }
+      else if (!$('#pickModal').hidden) { closePicker(); }
       else if (!$('#schedModal').hidden) { closeSched(); }
       else if (!$('#syncModal').hidden) { closeSyncSettings(); }
       else if (!$('#ioModal').hidden) { closeIO(); }

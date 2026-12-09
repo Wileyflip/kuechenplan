@@ -61,7 +61,7 @@ async def main():
         await A.click('li:has(.shop-item:has-text("Karotten")) [data-action=shop-edit]'); await A.fill('#seQty','1 kg'); await A.click('[data-action=shop-edit-save]')
         await A.fill('#shopInput','Hafer-Kekse'); await A.click('[data-action=shop-add]'); await A.wait_for_timeout(100)
         await A.click('.shop-item >> nth=0')
-        await A.click('.tab[data-view=edit]'); await A.click('.plan-cell[data-slot="dinner"] >> nth=0'); await A.click('#pickModal [data-action=pick-filter][data-f=all]'); await A.click('#pkList .pk-item:has-text("Quesadillas")')
+        await A.click('.tab[data-view=week]'); await A.click('#view-week [data-action=plan-week]'); await A.click('.plan-cell[data-slot="dinner"] >> nth=0'); await A.click('#pickModal [data-action=pick-filter][data-f=all]'); await A.click('#pkList .pk-item:has-text("Quesadillas")')
         await A.click('.tab[data-view=book]'); await A.click('#bookGrid .rc >> nth=0 >> .fav')
         await A.click('[data-action=rec-new]')
         await A.fill('#reTitle', 'Ofen-Gnocchi mit Kürbis'); await A.select_option('#reCat','abend'); await A.fill('#reTime','30'); await A.fill('#reServ','3')

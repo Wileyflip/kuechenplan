@@ -34,7 +34,8 @@ function setView(v) {
   state.view = v;
   ['today', 'week', 'book', 'shop', 'cal', 'edit'].forEach(n => { setClass(document.body, `v-${n}`, n === v); });
   $$('.view').forEach(s => { s.hidden = s.getAttribute('data-view') !== v; });
-  $$('.tab').forEach(t => { const on = t.getAttribute('data-view') === v; setClass(t, 'active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+  // „Planen“ ist eine Unterseite vom Wochenplan: dort bleibt der Wochenplan-Tab markiert
+  $$('.tab').forEach(t => { const tv = t.getAttribute('data-view'); const on = tv === v || (v === 'edit' && tv === 'week'); setClass(t, 'active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
   if (v === 'shop') { renderShop(); }
   if (v === 'cal') { renderCal(); }
   if (v === 'week') { renderWeek(); }
@@ -281,7 +282,7 @@ function bindEvents() {
     if (longPress.el && t && (Math.abs(t.clientX - longPress.x) > 10 || Math.abs(t.clientY - longPress.y) > 10)) { endHold(); }
   }, false);
   ['touchend', 'touchcancel'].forEach(n => { document.addEventListener(n, endHold, false); });
-  // Wischen zwischen den Ansichten (Start → Wochenplan → Rezepte → Einkauf → Kalender → Planen)
+  // Wischen zwischen den Ansichten (Start, Wochenplan, Rezepte, Einkauf, Kalender – „Planen“ öffnet man über den Wochenplan)
   // Die neue Ansicht folgt dem Finger und schaut schon beim Wischen von der Seite herein.
   const swipe = { x: 0, y: 0, ok: false, drag: false, busy: false, dir: 0, w: 0, cur: null, nb: null, next: '', lastX: 0, lastT: 0, v: 0 };
   const GAP = 16;
@@ -296,7 +297,7 @@ function bindEvents() {
     return false;
   }
   // Reihenfolge wie auf dem Bildschirm (am iPhone steht das Haus in der Mitte)
-  function viewOrder() { return $$('.tabs .tab').map(b => [b.getBoundingClientRect().left, b.getAttribute('data-view')]).sort((a, b) => a[0] - b[0]).map(x => x[1]); }
+  function viewOrder() { return $$('.tabs .tab').filter(b => b.getClientRects().length).map(b => [b.getBoundingClientRect().left, b.getAttribute('data-view')]).sort((a, b) => a[0] - b[0]).map(x => x[1]); }
   function swipeBegin(dir) {
     const order = viewOrder();
     const i = order.indexOf(state.view);
@@ -310,9 +311,7 @@ function bindEvents() {
     swipe.cur.style.willChange = 'transform';
     swipe.cur.style.transition = 'none';
     if (swipe.nb) {
-      if (swipe.next === 'shop') { renderShop(); }
-      if (swipe.next === 'cal') { renderCal(); }
-      if (swipe.next === 'week') { renderWeek(); }
+      // Inhalt ist schon gerendert (renderAll) – hier nichts neu aufbauen, sonst ruckelt der Start
       const bar = document.querySelector('.topbar');
       const top = Math.max(bar ? bar.getBoundingClientRect().bottom : 0, r.top);
       const st = swipe.nb.style;
@@ -322,17 +321,25 @@ function bindEvents() {
       swipe.nb.hidden = false;
     }
   }
-  function swipeMove(dx) {
-    let d = dx;
+  let swipeRaf = 0, swipeDx = 0;
+  function swipePaint() {
+    swipeRaf = 0;
+    if (!swipe.drag) { return; }
+    let d = swipeDx;
     if (!swipe.nb || (swipe.dir === 1 && d > 0) || (swipe.dir === -1 && d < 0)) { d = d * 0.25; }   // Gummiband
     if (swipe.cur) { swipe.cur.style.transform = `translate3d(${d}px,0,0)`; }
     if (swipe.nb) { swipe.nb.style.transform = `translate3d(${d + swipe.dir * (swipe.w + GAP)}px,0,0)`; }
+  }
+  function swipeMove(dx) {
+    swipeDx = dx;
+    if (!swipeRaf) { swipeRaf = requestAnimationFrame(swipePaint); }   // höchstens einmal pro Bild zeichnen
   }
   function swipeClear(el) {
     if (!el) { return; }
     ['transform', 'transition', 'willChange', 'position', 'top', 'left', 'width', 'height', 'overflow', 'zIndex', 'pointerEvents', 'margin'].forEach(k => { el.style[k] = ''; });
   }
   function swipeEnd(dx) {
+    if (swipeRaf) { cancelAnimationFrame(swipeRaf); swipeRaf = 0; }
     const cur = swipe.cur, nb = swipe.nb, dir = swipe.dir, next = swipe.next;
     const go = !!nb && dx * dir < 0 && (Math.abs(dx) > swipe.w * 0.33 || (Math.abs(dx) > 40 && Math.abs(swipe.v) > 0.45));
     const ease = 'transform .26s cubic-bezier(.2,.8,.2,1)';

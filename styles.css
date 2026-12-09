@@ -1322,12 +1322,11 @@ html:has(#ambient:not([hidden])),html:has(#ambient:not([hidden])) body{backgroun
   html.theme-dark .tabs{background:rgba(37,32,28,.86);border-color:rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.45)}
 }
 /* iPhone: Start-Knopf (Haus) mittig als hervorgehobener Kreis, der leicht aus der Leiste herausragt.
-   Links Wochenplan/Rezepte, rechts Einkauf/Kalender/Planen – links etwas breiter, damit das Haus (fast) mittig sitzt. */
+   Links Wochenplan/Rezepte, rechts Einkauf/Kalender – das Haus sitzt genau mittig. */
 @media (max-width:700px){
   .tabs{overflow:visible}
   .tab[data-view="week"]{order:1}.tab[data-view="book"]{order:2}.tab-home{order:3}
   .tab[data-view="shop"]{order:4}.tab[data-view="cal"]{order:5}.tab[data-view="edit"]{order:6}
-  .tab[data-view="week"],.tab[data-view="book"]{flex:1.25 1 0%}
   .tab{font-size:.68rem;padding:0 1px}
   .tab + .tab{margin-left:0}
   .tab-home{flex:0 0 62px;min-height:56px;background:transparent!important;box-shadow:none!important;position:relative;margin:0 4px!important}
@@ -1338,3 +1337,11 @@ html:has(#ambient:not([hidden])),html:has(#ambient:not([hidden])) body{backgroun
   .tab-home.active .bi{background:var(--c-strip);box-shadow:0 6px 18px rgba(46,90,60,.45),0 0 0 3px rgba(95,155,114,.25)}
   html.theme-dark .tab-home .bi{border-color:var(--c-bg)}
 }
+/* Wischen flüssig: senkrecht scrollt der Browser selbst, waagerecht übernimmt die App.
+   Seitlich scrollbare Bereiche dürfen weiter seitlich scrollen. */
+main{touch-action:pan-y pinch-zoom}
+main .week-grid,main .cal-week,main .chips{touch-action:pan-x pan-y pinch-zoom}
+body{overflow-x:hidden;overflow-x:clip}
+/* „Planen“ ist kein eigener Tab mehr – man öffnet es über den Knopf „Planen“ im Wochenplan */
+.tab[data-view="edit"]{display:none!important}
+.ph-back{margin:0 0 10px}

@@ -1297,3 +1297,6 @@ html.theme-dark .wx-p.wet{color:#8FB6DE}
 }
 /* Falls doch ein Spalt bleibt: dunkler Grund statt Weiß, solange der Ruhemodus läuft */
 html:has(#ambient:not([hidden])),html:has(#ambient:not([hidden])) body{background:#1E1916}
+/* Streifen hinter Uhrzeit/Akku in der Farbe der App: hell im hellen Modus, dunkel im Dark Mode
+   (iOS 26 färbt Uhrzeit und Akku passend zum Hintergrund) */
+.topbar:before{background:var(--c-bg)}

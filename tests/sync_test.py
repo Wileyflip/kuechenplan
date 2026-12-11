@@ -11,6 +11,8 @@ async def device(b, w, h, name, errs, mobile=False):
     pg = await ctx.new_page()
     pg.on('pageerror', lambda e: errs.append(f'{name}: {e}'))
     await pg.route('**/api.open-meteo.com/**', lambda r: r.fulfill(content_type='application/json', body='{"current_weather":{"temperature":2.4,"weathercode":61,"is_day":1}}', headers={'Access-Control-Allow-Origin':'*'}))
+    # feste Uhrzeit: der Test darf nicht vom heutigen Datum abhängen (Rezepte der Woche ändern sich)
+    await pg.clock.install(time=datetime.datetime(2026, 12, 8, 9, 0))
     await pg.goto(APP); await pg.wait_for_timeout(700)
     return ctx, pg
 async def connect(pg, key=KEY):

@@ -1441,3 +1441,18 @@ body{overflow-x:hidden;overflow-x:clip}
 .tone-chips .chip{min-height:38px;padding:0 13px;font-size:.88rem;margin:0 6px 6px 0}
 .tone-chips .chip.active{background:var(--c-green);border-color:var(--c-green);color:#fff}
 .tp-tone .chips{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+/* Wochen-Navigation: „Diese Woche“ als kleines Symbol neben den Pfeilen, die KW bleibt immer sichtbar */
+.wk-nav .wk-now .ic{display:none}
+@media (max-width:700px){
+  .wk-nav .wk-now{width:36px;min-width:36px;height:36px;min-height:36px;padding:0;border-radius:10px;justify-content:center}
+  .wk-nav .wk-now .ic{display:inline-block}
+  .wk-nav .wk-now .wk-now-txt{display:none}
+  .wk-nav .wk-now .bi > * + *{margin-left:0}
+  .wk-label{min-width:58px}
+}
+@media (max-width:700px){
+  /* andere Woche gewählt: „Planen“ nur als Stift, damit KW und Datum ganz sichtbar bleiben */
+  .wk-nav:has(.wk-now) .wp-plan{width:36px;min-width:36px;height:36px;min-height:36px;padding:0;border-radius:10px;justify-content:center}
+  .wk-nav:has(.wk-now) .wp-plan-txt{display:none}
+  .wk-nav:has(.wk-now) .wp-plan .bi > * + *{margin-left:0}
+}

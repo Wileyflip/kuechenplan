@@ -40,7 +40,7 @@ function todayWeekKey() { return shiftWeekKey(currentWeekKey(), state.weekOffset
 export function weekNavHTML(prefix, key, extra) {
   const isNow = key === currentWeekKey();
   const rel = weekRelText(key);
-  return `<div class="wk-nav"><button class="icon-btn" data-action="${prefix}-prev" aria-label="Vorherige Woche">${bi('chevL')}</button><span class="wk-label"><b>KW ${weekNum(key)}</b> <span class="wk-range">${weekRangeText(mondayOfKey(key))}</span><span class="wk-range-s">${weekRangeShort(mondayOfKey(key))}</span>${rel ? `<span class="wk-rel"> · ${rel}</span>` : ''}</span><button class="icon-btn" data-action="${prefix}-next" aria-label="Nächste Woche">${bi('chevR')}</button>${!isNow ? `<button class="btn soft small" data-action="${prefix}-now">${bi('', 'Diese Woche')}</button>` : ''}${extra || ''}</div>`;
+  return `<div class="wk-nav"><button class="icon-btn" data-action="${prefix}-prev" aria-label="Vorherige Woche">${bi('chevL')}</button><span class="wk-label"><b>KW ${weekNum(key)}</b> <span class="wk-range">${weekRangeText(mondayOfKey(key))}</span><span class="wk-range-s">${weekRangeShort(mondayOfKey(key))}</span>${rel ? `<span class="wk-rel"> · ${rel}</span>` : ''}</span><button class="icon-btn" data-action="${prefix}-next" aria-label="Nächste Woche">${bi('chevR')}</button>${!isNow ? `<button class="btn soft small wk-now" data-action="${prefix}-now" aria-label="Zurück zu dieser Woche" title="Zurück zu dieser Woche">${bi('undo', '<span class="wk-now-txt">Diese Woche</span>')}</button>` : ''}${extra || ''}</div>`;
 }
 
 function mealHero(slot, id, changed, iso) {
@@ -114,7 +114,7 @@ export function renderWeek() {
   const week = effectiveWeek(key);
   const today = todayISO();
   const i = state.dayIndex;
-  let html = `<div class="section-head wp-head"><h2>Wochenplan</h2>${weekNavHTML('week', key, `<button class="btn soft small" data-action="plan-week" data-week="${key}">${bi('edit', 'Planen')}</button>`)}</div>`;
+  let html = `<div class="section-head wp-head"><h2>Wochenplan</h2>${weekNavHTML('week', key, `<button class="btn soft small wp-plan" data-action="plan-week" aria-label="Woche planen" data-week="${key}">${bi('edit', '<span class="wp-plan-txt">Planen</span>')}</button>`)}</div>`;
   if (!weekCount(key).planned) {
     html += `<div class="card wk-empty"><p><b>Für KW ${weekNum(key)} ist noch nichts geplant.</b> Tippe auf eine Kachel, um ein Gericht auszuwählen – oder:</p><div class="btn-row"><button class="btn primary" data-action="plan-copy-direct" data-week="${key}">${bi('copy', 'Vorwoche übernehmen')}</button><button class="btn soft" data-action="plan-suggest" data-week="${key}">${bi('star', 'Vorschlag füllen')}</button></div></div>`;
   }

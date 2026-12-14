@@ -22,4 +22,5 @@ run "Restegerichte und Wocheneinkauf" "FEHLER: keine" python3 tests/leftovers.py
 run "Tageskarten und Rezeptbilder" "FEHLER: keine" python3 tests/design.py
 run "Kochmodus auf Handy und Tablet" "FEHLER: keine" python3 tests/cook_layout.py
 run "Tagesauswahl und Kalender" "FEHLER: keine" python3 tests/shop_calendar.py
+run "Rezeptbilder und Meal-Prep-Varianten" "FEHLER: keine" python3 tests/recipe_photos.py
 exit $fail

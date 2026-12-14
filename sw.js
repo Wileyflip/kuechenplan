@@ -14,7 +14,7 @@
    (der Test check_files prüft das).
    ========================================================= */
 
-const VERSION = 'v24';
+const VERSION = 'v25';
 const CACHE = `kueche-${VERSION}`;
 const GOOD_CACHE = 'kueche-good';   // zuletzt sauber gestartete App – überlebt Versionswechsel
 const SCOPE = self.registration.scope;
@@ -40,7 +40,7 @@ const APP_FILES = [
 ].map(abs);
 const SHELL_URL = abs('./index.html');
 const PLAN_URL = abs('./plan.json');      // Cache-Schlüssel ohne ?t=…
-const PHOTO_URLS = ['./img/ruhemodus-winter.jpg', './img/icon-180.png', './img/rezepte-1.webp', './img/rezepte-2.webp'].map(abs);
+const PHOTO_URLS = ['./img/ruhemodus-winter.jpg', './img/icon-180.png', './img/rezepte-1.webp', './img/rezepte-2.webp', './img/rezepte-3.webp', './img/rezepte-4.webp'].map(abs);
 const NET_TIMEOUT = 10000; // ms – danach gilt das Netz als „hängend“ (z. B. WLAN ohne Internet)
 
 /* ---------- Installation: App & Plan einmal vorab speichern ---------- */

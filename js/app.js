@@ -3,7 +3,7 @@
 import { initDialogs } from './dialogs.js';
 import { $, $$, LS, SYNC_WATCH, fmtTop, ico, pad, setClass, store, toast, todayISO, todayIndex } from './util.js';
 import { applyPlan, loadPlan, rebuildRecipes, shiftWeekKey, state, toggleFav } from './state.js';
-import { fitDashboard, planStatusText, renderBook, renderToday, renderWeek } from './views.js';
+import { chooseVariant, fitDashboard, planStatusText, renderBook, renderToday, renderWeek } from './views.js';
 import { closeCook, hideCook, openCook, resetCook, setFactor, toggleCooked, toggleIng, toggleStep } from './cook.js';
 import { archAddToList, archRepeat, closeModal, closeShopEdit, copyText, modalSelect, openShopEdit, renderShop, restoreShopEdit, saveShopEdit, shopAdd, shopCheck, shopCopy, shopDay, shopForWeek, shopHide, shopQuick, shopReset, shopRestore, shopUi, shopViewWeek, stdDel, stdRemember, stdRestore, stdToggle } from './shopping.js';
 import { closeHist, closeIO, closePicker, closeRecEditor, closeSched, deleteMyRecipe, deleteRecEditor, downloadBackup, downloadExport, exportText, histUi, importData, loadHist, openHist, openIO, openPicker, openRecEditor, openSched, pickMove, pickRevert, pickSet, pickTarget, pickUi, planAction, planSuggest, planUi, undoPlan, renderEdit, renderHist, renderIO, renderPicker, renderSched, restoreSnapshot, saveRecEditor, schedSet, schedUi, trashRestore, updateExportPreview } from './planner.js';
@@ -273,7 +273,7 @@ function onUserGesture() {
 
 function bindEvents() {
   const longPress = { timer: null, until: 0, el: null, touchAt: 0, x: 0, y: 0 };
-  function longTarget(e) { let t = e.target; if (t && t.nodeType !== 1) { t = t.parentNode; } if (t && t.closest && t.closest('.mh-edit,.fav,.rc-plan')) { return null; } return t && t.closest ? t.closest('[data-long]') : null; }
+  function longTarget(e) { let t = e.target; if (t && t.nodeType !== 1) { t = t.parentNode; } if (t && t.closest && t.closest('.mh-edit,.fav,.rc-plan,.recipe-variant')) { return null; } return t && t.closest ? t.closest('[data-long]') : null; }
   function endHold() { clearTimeout(longPress.timer); if (longPress.el) { setClass(longPress.el, 'holding', false); longPress.el = null; } }
   function fireLong(el) {
     cancelTouch();
@@ -504,6 +504,7 @@ function bindEvents() {
   initDialogs(closeTop);
   document.addEventListener('change', e => {
     const t = e.target;
+    if (t.matches('.recipe-variant')) { chooseVariant(t); return; }
     if (t.id === 'impFile' && t.files && t.files[0]) {
       const reader = new FileReader();
       reader.onload = () => { $('#impText').value = String(reader.result || ''); if (importData(reader.result)) { $('#impText').value = ''; renderIO(); } };

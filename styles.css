@@ -406,6 +406,18 @@ html:not(.theme-dark) .step:not(.done) .time-link,html:not(.theme-dark) .step.cu
 .rc-photo::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;aspect-ratio:1;background-size:306% 306%;background-position:var(--tile)}
 .sheet-1::before{background-image:url("img/rezepte-1.webp")}
 .sheet-2::before{background-image:url("img/rezepte-2.webp")}
+.sheet-3::before{background-image:url("img/rezepte-3.webp")}
+.sheet-4::before{background-image:url("img/rezepte-4.webp")}
+.recipe-variant{width:100%;min-width:0;min-height:44px;font:inherit;font-weight:600;font-size:1rem;background:var(--c-soft);color:var(--c-text);padding:4px 8px;border:1px solid var(--c-line);border-radius:11px;text-overflow:ellipsis;cursor:pointer}
+.rl-main .recipe-variant{margin-top:7px;max-width:220px}
+.rl-main .recipe-title{hyphens:auto}
+@media (max-width:350px){.rl-row .rc-dish{display:none}}
+@media (max-width:480px){
+  .rl-row:has(.recipe-variant) .rc-dish{display:none}
+  .rl-row:has(.recipe-variant){padding-inline:9px}
+  .rl-row:has(.recipe-variant) .rc-plan,.rl-row:has(.recipe-variant) .fav{width:44px;margin-left:2px}
+}
+.rc-sample{position:absolute;bottom:8px;right:8px;padding:3px 8px;border-radius:8px;background:rgba(38,32,27,.8);color:#fff;font-size:.73rem;font-weight:600}
 @media (max-width:860px){.book-view .hide-sm{display:none}}
 .book-new{flex:none}
 .book-view{margin-right:10px;flex:none}

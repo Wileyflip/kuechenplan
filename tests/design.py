@@ -1,4 +1,4 @@
-"""Tagesansicht, Touchziele, Fotowahl und Ersatzsymbol bei neuen Rezepten."""
+"""Tagesansicht, Touchziele, Fotowahl und Fotos bei Importen und eigenen Fassungen."""
 import asyncio
 import datetime
 import os
@@ -89,8 +89,24 @@ async def check(browser, hour):
     await page.locator(".tab[data-view=book]").click()
     assert not await page.locator(".rc-photo").count()
     await page.locator("[data-v=photos]").click()
-    assert await page.locator(".rc-photo").count() == 3
-    assert await page.locator(".rc[data-id=neu] .rc-dish").count() == 1
+    assert await page.locator(".rc-photo").count() == 4
+    assert await page.locator(".rc[data-id=neu] .rc-sample").count() == 1
+    assert await page.locator(".rc-sample").count() == 1
+    await page.set_viewport_size({"width": 393, "height": 852})
+    await page.evaluate("""async () => {
+        const {importData} = await import('./js/planner.js');
+        const {state} = await import('./js/state.js');
+        const recipes = [...state.plan.recipes,
+            {id: 'neu-importiert', title: 'Goldene Bananen Hafer Pancakes', ingredients: ['Banane']}];
+        if (!importData(JSON.stringify({recipes}))) throw Error('Import fehlgeschlagen');
+    }""")
+    await page.locator('.rc[data-id=neu-importiert]').wait_for()
+    assert await page.locator('.rc-photo').count() == 5
+    assert await page.locator('.rc-sample').count() == 1
+    assert await page.locator('.rc[data-id=neu-importiert] .sheet-1').count() == 1
+    assert await page.locator('.rc-photo').evaluate_all(
+        'els => els.every(el => el.getBoundingClientRect().height > 100)'
+    )
     assert await page.evaluate("""async () => {
         const urls = [...document.querySelectorAll('.rc-photo')].map(e =>
             getComputedStyle(e, '::before').backgroundImage.slice(5, -2));
@@ -100,7 +116,7 @@ async def check(browser, hour):
             await image.decode();
             if (image.naturalWidth < 900) return false;
         }
-        return new Set(urls).size === 2;
+        return new Set(urls).size === 3;
     }""")
     for width, height in SIZES:
         await page.set_viewport_size({"width": width, "height": height})
@@ -114,8 +130,10 @@ async def check(browser, hour):
     await page.locator(".tab[data-view=book]").click()
     await page.locator('[data-v=photos][aria-pressed=true]').wait_for()
     await page.locator(".rc-photo").first.wait_for()
+    assert await page.locator(".rc-photo").count() == 5
+    assert await page.locator(".rc-sample").count() == 1
     await page.locator("[data-v=list]").click()
-    assert await page.locator(".rl-row").count() == 4
+    assert await page.locator(".rl-row").count() == 5
     await page.locator("[data-v=grid]").click()
     assert not await page.locator(".rc-photo").count()
     assert not errors, errors

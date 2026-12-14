@@ -14,7 +14,7 @@ export var state = {
   archive: {}, recipes: {}, currentIds: {},
   view: 'today', dayIndex: todayIndex(), today: todayISO(),
   filter: 'all', query: '', cookId: null, exportArchive: true,
-  quoteOffset: 0, weather: null, weekOffset: 0, planWeekOffset: 0, myIds: {},
+  quoteOffset: 0, weather: null, weekOffset: 0, myIds: {},
   cal: { mode: 'week', anchor: todayISO(), selected: todayISO() }
 };
 export function recipeList() { return Object.values(state.recipes); }
@@ -59,14 +59,18 @@ export function normalizeRecipe(r) {
   out.steps = (isArray(r.steps) ? r.steps : []).map(s => typeof s === 'string' ? s : ((s && s.text) || '')).filter(Boolean);
   return out;
 }
-export function normalizeWeek(wp) {
+export function normalizeWeek(wp, partial = false) {
   const out = {};
   wp = wp || {};
   DAYS.forEach(d => {
     const e = wp[d.key] || wp[d.de] || wp[d.long] || {};
-    const l = e.lunch != null ? e.lunch : (e.mittag != null ? e.mittag : null);
-    const n = e.dinner != null ? e.dinner : (e.abend != null ? e.abend : null);
-    out[d.key] = { lunch: l, dinner: n };
+    const day = out[d.key] = {};
+    for (const [slot, label] of SLOTS) {
+      const alias = label.toLowerCase();
+      // Beim Einfügen einer Teilwoche lässt nur ein ausdrückliches null das Feld leer.
+      if (partial && !hasOwn(e, slot) && !hasOwn(e, alias)) { continue; }
+      day[slot] = e[slot] ?? e[alias] ?? null;
+    }
   });
   return out;
 }
@@ -245,8 +249,10 @@ export async function loadPlan(opts) {
 
 /* ---------- Wochen (Schlüssel „2026-W51“) & Pläne ----------
    plan.json liefert den Grundplan (weeks bzw. altes weekPlan),
-   eigene Planungen liegen in LS.plans (lokal + Supabase):
-   { "2026-W51": { "monday": { "lunch": "rezept-id", "dinner": null } } }       */
+   LS.plans (lokal + Supabase) speichert die Grundwerte aus dem App-Import
+   getrennt von eigenen Anpassungen, pro Feld synchronisiert. Beispiel:
+   { "2026-W51": { "monday": { "baseLunch": "suppe", "lunch": null } } }
+   Bestehende lunch/dinner-Felder gelten immer als eigene Anpassungen. */
 export function weekKeyOf(d) { return `${isoWeekYear(d)}-W${pad(isoWeek(d))}`; }
 export function currentWeekKey() { return weekKeyOf(new Date()); }
 export function mondayOfKey(key) {
@@ -269,7 +275,13 @@ export function weekRelText(key) {
   return '';
 }
 export function getPlans() { const p = store.get(LS.plans, {}); return (p && typeof p === 'object' && !isArray(p)) ? p : {}; }
-export function fileSlot(key, dayKey, slot) {
+const BASE_SLOT = { lunch: 'baseLunch', dinner: 'baseDinner' };
+export function hasBaseWeek(key, week = getPlans()[key]) {
+  return !!state.plan?.weeks?.[key] || Object.values(week || {}).some(day =>
+    day && (hasOwn(day, 'baseLunch') || hasOwn(day, 'baseDinner')));
+}
+export function fileSlot(key, dayKey, slot, day = getPlans()[key]?.[dayKey]) {
+  if (day && hasOwn(day, BASE_SLOT[slot])) { return day[BASE_SLOT[slot]]; }
   const w = state.plan && state.plan.weeks && state.plan.weeks[key];
   const v = w && w[dayKey] ? w[dayKey][slot] : null;
   return v == null ? null : v;
@@ -277,16 +289,17 @@ export function fileSlot(key, dayKey, slot) {
 export function effectiveWeek(key) {
   key = key || currentWeekKey();
   const up = getPlans()[key] || {};
-  const inFile = !!(state.plan && state.plan.weeks && state.plan.weeks[key]);
+  const hasBase = hasBaseWeek(key, up);
   return DAYS.map((d, i) => {
     const o = up[d.key] || {};
     const out = { changed: {}, date: dateOf(key, i) };
     SLOTS.forEach(s => {
       const k = s[0];
-      const base = fileSlot(key, d.key, k);
+      const base = fileSlot(key, d.key, k, o);
       const has = hasOwn(o, k);
       out[k] = has ? o[k] : base;
-      out.changed[k] = inFile && has && o[k] !== base;
+      // Die Markierung bleibt, falls der neue Import zufällig der eigenen Wahl entspricht.
+      out.changed[k] = hasBase && has;
     });
     return out;
   });
@@ -298,16 +311,53 @@ export function weekCount(key) {
   });
   return c;
 }
-export function setSlot(key, dayKey, slot, id) {
+export function setSlot(key, dayKey, slot, id) { setSlots(key, [[dayKey, slot, id]]); }
+// Eine Änderung, ein Schreibvorgang. Andere Tabs sehen nie einen halben Tausch.
+export function setSlots(key, entries) {
   const all = getPlans();
   const wk = all[key] || {};
-  const day = wk[dayKey] || {};
-  const base = fileSlot(key, dayKey, slot);
-  id = id || null;
-  if (id === base) { delete day[slot]; } else { day[slot] = id; }
-  if (Object.keys(day).length) { wk[dayKey] = day; } else { delete wk[dayKey]; }
+  for (const [dayKey, slot, value] of entries) {
+    const day = wk[dayKey] || {};
+    const id = value || null;
+    if (id === fileSlot(key, dayKey, slot, day)) { delete day[slot]; } else { day[slot] = id; }
+    if (Object.keys(day).length) { wk[dayKey] = day; } else { delete wk[dayKey]; }
+  }
   if (Object.keys(wk).length) { all[key] = wk; } else { delete all[key]; }
   store.set(LS.plans, all);
+}
+export function revertWeek(key) {
+  const all = getPlans();
+  const week = all[key];
+  if (!week) { return; }
+  for (const [dk, day] of Object.entries(week)) {
+    delete day.lunch;
+    delete day.dinner;
+    if (!Object.keys(day).length) { delete week[dk]; }
+  }
+  if (!Object.keys(week).length) { delete all[key]; }
+  store.set(LS.plans, all);
+}
+export function importWeeks(weeks) {
+  const all = getPlans();
+  let count = 0, kept = 0, skipped = 0;
+  for (const [key, raw] of Object.entries(weeks)) {
+    const patch = normalizeWeek(raw, true);
+    const week = all[key] || {};
+    let accepted = false;
+    for (const [dk, fields] of Object.entries(patch)) {
+      for (const [slot, id] of Object.entries(fields)) {
+        if (id !== null && (typeof id !== 'string' || !hasOwn(state.recipes, id))) { skipped++; continue; }
+        const day = week[dk] || {};
+        if (hasOwn(day, slot)) { kept++; }
+        day[BASE_SLOT[slot]] = id;
+        week[dk] = day;
+        accepted = true;
+      }
+    }
+    if (accepted) { all[key] = week; count++; }
+  }
+  if (count) { store.set(LS.plans, all); }
+  return { count, kept, skipped };
 }
 export function setSlotByDate(iso, slot, id) { const d = parseISO(iso); setSlot(weekKeyOf(d), DAYS[dayIdxOf(d)].key, slot, id); }
 function slotByDate(iso) { const d = parseISO(iso); return effectiveWeek(weekKeyOf(d))[dayIdxOf(d)]; }

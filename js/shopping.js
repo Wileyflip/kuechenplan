@@ -1,6 +1,6 @@
 /* Küchen-App · shopping.js – Einkaufsliste, Archiv, Standard-Einkauf, Kopieren */
-import { $, DAYS, LS, addDaysISO, esc, fmtShort, hasOwn, ico, isArray, isoDate, norm, parseISO, slug, store, toast, todayISO, todayIndex, uid } from './util.js';
-import { currentWeekKey, dateOf, dayIdxOf, effectiveWeek, recipeCount, state, weekKeyOf, weekNum } from './state.js';
+import { $, DAYS, LS, SLOTS, addDaysISO, esc, fmtShort, hasOwn, ico, isArray, isoDate, norm, parseISO, slug, store, toast, todayISO, todayIndex, uid } from './util.js';
+import { currentWeekKey, dateOf, dayIdxOf, effectiveWeek, recipeCount, shiftWeekKey, state, weekKeyOf, weekNum } from './state.js';
 import { bi, emptyPlanHTML, weekNavHTML } from './views.js';
 import { fmtDec, fmtNum } from './cook.js';
 import { syncRpc } from './sync.js';
@@ -38,6 +38,49 @@ function shopRx(key) {
 }
 function learnedCat(k) { const c = getStdState().cat[k]; return c && groupOf(c) ? c : ''; }
 export const RX_LEFTOVER = /(^|[ (])reste?( |$)|aufgehoben|vom vortag|vom (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)/;
+
+// Reste werden nicht eingekauft. Darum prüfen, ob das Ausgangsgericht eingeplant ist.
+// Bei alten Rezepten ohne leftoverFrom helfen Zutatenname und Wochentag im Hinweis.
+export function leftoverWarnings(key) {
+  const week = effectiveWeek(key);
+  const warnings = [];
+  let prev;
+  week.forEach((day, i) => SLOTS.forEach(([slot, label]) => {
+    const r = day[slot] && state.recipes[day[slot]];
+    if (!r || !isArray(r.ingredients)) { return; }
+    const ingredient = r.ingredients.find(g => RX_LEFTOVER.test(norm(`${g.name} ${g.note}`)));
+    if (!ingredient && !r.leftoverFrom) { return; }
+    const hint = norm(ingredient ? `${ingredient.name} ${ingredient.note} ${r.title}` : r.title);
+    const weekday = DAYS.findIndex(d => hint.includes(`vom ${d.de}`));
+    const sourceIndex = weekday < 0 ? i - 1 : weekday;
+    let source = week[sourceIndex];
+    if (sourceIndex < 0 || (i === 0 && sourceIndex === 6)) {
+      if (!prev) { prev = effectiveWeek(shiftWeekKey(key, -1)); }
+      source = prev[6];
+    }
+    const required = state.recipes[r.leftoverFrom];
+    const name = required ? required.title : (ingredient ? ingredient.name.replace(/^reste?\s+vom\s+/i, '').replace(/\s+vom\s+\S+$/i, '') : '');
+    const words = slug(name).split('-').filter(w => w.length > 2 && !RX_LEFTOVER.test(w));
+    const matches = id => {
+      const candidate = state.recipes[id];
+      if (!candidate || id === r.id) { return false; }
+      if (r.leftoverFrom) { return id === r.leftoverFrom; }
+      return words.length && words.every(w => norm(candidate.title).includes(w));
+    };
+    if (source.date < day.date && (matches(source.lunch) || matches(source.dinner))) { return; }
+    warnings.push({
+      iso: isoDate(day.date), slot,
+      message: `${DAYS[i].short} ${fmtShort(day.date)} ${label} · ${name ? `„${name}“` : 'Das Gericht'} fehlt am ${DAYS[dayIdxOf(source.date)].long}. Sind noch Reste da?`
+    });
+  }));
+  return warnings;
+}
+
+function shoppingWarnings(dates) {
+  const keys = new Set(dates.map(iso => weekKeyOf(parseISO(iso))));
+  return Array.from(keys).flatMap(key => leftoverWarnings(key)).filter(w => dates.includes(w.iso));
+}
+
 const NOUNS = [
   ['Banane', 'Bananen'], ['Apfel', 'Äpfel'], ['Ei', 'Eier'], ['Zitrone', 'Zitronen'], ['Limette', 'Limetten'],
   ['Orange', 'Orangen'], ['Karotte', 'Karotten'], ['Möhre', 'Möhren'], ['Fenchelknolle', 'Fenchelknollen'],
@@ -111,8 +154,9 @@ function fmtUnitQty(p) {
    hidden  : „Hab ich da“ – ausgeblendet     (wiederherstellbar)
    edits   : angepasste Menge/Name/Kategorie berechneter Zutaten
    custom  : eigene Artikel { id, qty, name, group }                  */
+const ALL_DAYS = DAYS.map((d, i) => i);
 const SHOP_QUICK = [
-  { key: 'all',   label: 'Ganze Woche', days: [0, 1, 2, 3, 4, 5, 6] },
+  { key: 'all',   label: 'Ganze Woche', days: ALL_DAYS },
   { key: 'mo-mi', label: 'Mo–Mi',       days: [0, 1, 2] },
   { key: 'do-so', label: 'Do–So',       days: [3, 4, 5, 6] },
   { key: 'rest',  label: 'Ab heute',    days: null }
@@ -125,7 +169,7 @@ function restOfWeekDates() {
   const key = currentWeekKey();
   for (let i = todayIndex(); i < 7; i++) { out.push(isoDate(dateOf(key, i))); }return out;
 }
-function defaultShop() { return { dates: weekDates(currentWeekKey(), [0, 1, 2, 3, 4, 5, 6]), checked: {}, hidden: {}, edits: {}, custom: [] }; }
+function defaultShop() { return { dates: weekDates(currentWeekKey(), ALL_DAYS), checked: {}, hidden: {}, edits: {}, custom: [] }; }
 export function parseQtyName(text) {
   const t = String(text || '').replace(/\s+/g, ' ').trim();
   const m = t.match(/^(\d+(?:[.,]\d+)?\s*(?:x|g|kg|ml|l|stk\.?|stück|pck\.?|päckchen|pakete?|packungen?|flaschen?|dosen?|gläser|glas|becher|bund|beutel|tüten?|rollen?|säcke?|sack|kisten?|netze?|tafeln?|scheiben?)?)\s+(.+)$/i);
@@ -146,7 +190,7 @@ function daysDesc(shop) {
   const sel = selectedDates(shop);
   if (!sel.length) { return 'keine Tage gewählt'; }
   const k0 = weekKeyOf(parseISO(sel[0]));
-  if (sameDays(sel, weekDates(k0, [0, 1, 2, 3, 4, 5, 6]))) { return `ganze KW ${weekNum(k0)}`; }
+  if (sameDays(sel, weekDates(k0, ALL_DAYS))) { return `ganze KW ${weekNum(k0)}`; }
   const parts = [];
   let start = sel[0];
   let prev = sel[0];
@@ -320,6 +364,9 @@ export function renderShop() {
   });
   html += '</div></div></div>';
 
+  shoppingWarnings(sel).forEach(w => {
+    html += `<p class="leftover-warning" role="status">${esc(w.message)} Bitte prüfe die Zutaten vor dem Einkauf.</p>`;
+  });
   html += '<div class="shop-groups">';
   GROUPS.forEach(g => {
     const list = meals.filter(x => (groupOf(x.group) && x.group !== 'drogerie' ? x.group : 'vorrat') === g.key);
@@ -651,6 +698,7 @@ function shopText() {
   const shop = getShop();
   const items = buildShopping(shop);
   const lines = [`🛒 *Einkaufsliste* – ${daysDesc(shop)}`];
+  shoppingWarnings(selectedDates(shop)).forEach(w => lines.push(`⚠️ ${w.message}`));
   let count = 0;
   ALL_GROUPS.forEach(g => {
     const list = items.filter(x => x.group === g.key && !x.done && !x.hidden).sort(byShopSort);
@@ -699,6 +747,18 @@ export function shopQuick(qkey) {
   if (!q) { return; }
   s.dates = quickDates(q, shopViewWeek());
   saveShop(s);renderShop();
+}
+export function shopForWeek(key) {
+  const dates = weekDates(key, ALL_DAYS);
+  if (dates[6] < todayISO()) { toast('Diese Einkaufswoche ist schon vorbei.'); return false; }
+  const s = getShop();
+  s.dates = dates;
+  clearTimeout(shopUi.resetTimer);
+  shopUi.resetArmed = false;
+  shopUi.week = key;
+  shopUi.pane = 'meals';
+  saveShop(s);
+  return true;
 }
 export function shopAdd() {
   const input = $('#shopInput');

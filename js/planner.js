@@ -1,7 +1,7 @@
 /* Küchen-App · planner.js – Wochen planen, Rezept-Editor, Import/Export, Verlauf, Papierkorb, Sicherung */
 import { $, DAYS, LS, SLOTS, dishIcon, esc, fmtDayLong, fmtShort, hasOwn, hash, ico, isArray, isoDate, isoWeek, norm, pad, parseISO, slug, store, toast, todayISO, uid } from './util.js';
-import { archivedCount, catClass, catLabel, currentWeekKey, dateOf, dayIdxOf, effectiveWeek, fileSlot, getFavs, getMyRecipes, getPlans, mondayOfKey, normIngredient, normalizeRecipe, normalizeWeek, rebuildRecipes, recipeCount, recipeList, setSlot, setSlotByDate, shiftWeekKey, state, weekCount, weekKeyOf, weekNum, weekRelText } from './state.js';
-import { bi, emptyPlanHTML, planStatusText, weekNavHTML } from './views.js';
+import { archivedCount, catClass, catLabel, currentWeekKey, dayIdxOf, effectiveWeek, fileSlot, getFavs, getMyRecipes, getPlans, importWeeks, mondayOfKey, normIngredient, normalizeRecipe, rebuildRecipes, recipeCount, recipeList, revertWeek, setSlots, setSlotByDate, shiftWeekKey, state, weekCount, weekKeyOf, weekNum, weekRelText } from './state.js';
+import { bi, planStatusText, renderWeekPage } from './views.js';
 import { closeCook, openCook, servingsText } from './cook.js';
 import { RX_LEFTOVER, archAdd, archiveSync, classifyExtra, getArch, getShop, groupOf, parseQtyName, parseStdSections, saveShop, shopCustomByName, showCopyModal, stdAddMany, stdExport } from './shopping.js';
 import { closeTimerPanel, nativeBridge, nativePost, swStatusText } from './timers.js';
@@ -67,33 +67,66 @@ export function updateExportPreview() { const ta = $('#exportText'); if (ta) { t
 /* =========================================================
    Wochen planen (Unterseite des Wochenplans), Rezeptauswahl, Einplanen, Import/Export
    ========================================================= */
-export const planUi = { armed: null, armTimer: null, delArmed: null, delTimer: null };
-function planWeekKey() { return shiftWeekKey(currentWeekKey(), state.planWeekOffset || 0); }
-function armPlan(what) {
-  planUi.armed = what; clearTimeout(planUi.armTimer);
-  planUi.armTimer = setTimeout(() => { planUi.armed = null; if (state.view === 'edit') { renderEdit(); } }, 4000);
-  renderEdit();
+export const planUi = { armed: null, undo: null, delArmed: null, delTimer: null };
+function planWeekKey() { return shiftWeekKey(currentWeekKey(), state.weekOffset); }
+
+// Ein Schritt zurück, nur solange die betroffene Woche noch unverändert ist.
+// Insbesondere keine inzwischen eingetroffenen Änderungen anderer Geräte überschreiben.
+function signature(key) {
+  // Der Geräteabgleich sortiert Schlüssel neu, die Werte bleiben dabei identisch.
+  const data = getPlans()[key] || {};
+  return JSON.stringify([DAYS.map(d => Object.entries(data[d.key] || {}).sort()), state.plan?.weeks?.[key]]);
 }
-export function planCopyPrev(key, direct) {
-  if (!direct && weekCount(key).planned && planUi.armed !== 'copy') { armPlan('copy'); return; }
+export function canUndoPlan(key) {
+  const u = planUi.undo;
+  return !!u && u.key === key && u.after === signature(key);
+}
+function changePlan(key, change) {
   planUi.armed = null;
-  const prev = effectiveWeek(shiftWeekKey(key, -1));
-  let n = 0;
-  prev.forEach(w => { if (w.lunch) { n++; } if (w.dinner) { n++; } });
-  if (!n) { toast('Die Vorwoche ist leer – nichts zu übernehmen.'); renderAll(); return; }
-  DAYS.forEach((d, i) => { SLOTS.forEach(s => { setSlot(key, d.key, s[0], prev[i][s[0]]); }); });
+  const before = getPlans()[key];
+  change();
+  if (JSON.stringify(before) !== JSON.stringify(getPlans()[key])) {
+    planUi.undo = { key, before, after: signature(key) };
+  }
   renderAll();
-  toast(`${n} Gerichte aus der Vorwoche übernommen`);
 }
-export function planClear(key) {
-  if (planUi.armed !== 'clear') { armPlan('clear'); return; }
+export function undoPlan(key) {
+  if (!canUndoPlan(key)) { renderAll(); toast('Der Plan wurde inzwischen geändert.'); return; }
+  const plans = getPlans();
+  if (planUi.undo.before) { plans[key] = planUi.undo.before; } else { delete plans[key]; }
+  planUi.undo = null; planUi.armed = null;
+  store.set(LS.plans, plans);
+  renderAll(); toast(`Änderung in KW ${weekNum(key)} zurückgenommen`);
+}
+
+// Bestätigung gilt nur für die sichtbare Woche und den gezeigten Datenstand.
+export function planAction(key, action, confirm = false) {
+  if (key !== planWeekKey()) { return; }
+  const prev = shiftWeekKey(key, -1);
+  const stamp = signature(key) + (action === 'copy' ? signature(prev) : '');
+  const armed = planUi.armed;
   planUi.armed = null;
-  DAYS.forEach(d => { SLOTS.forEach(s => { setSlot(key, d.key, s[0], null); }); });
-  renderAll(); toast(`KW ${weekNum(key)} geleert`);
-}
-export function planRevert(key) {
-  const all = getPlans(); delete all[key]; store.set(LS.plans, all);
-  renderAll(); toast(`KW ${weekNum(key)} wieder wie in plan.json`);
+  if (action === 'copy' && !weekCount(prev).planned) {
+    renderEdit(); toast('Die Vorwoche ist leer.'); return;
+  }
+  if (confirm) {
+    if (!armed || armed.key !== key || armed.action !== action || armed.stamp !== stamp || state.view !== 'edit') {
+      renderAll(); toast('Der Plan wurde inzwischen geändert.'); return;
+    }
+  } else if (action !== 'copy' || weekCount(key).planned) {
+    if (state.view === 'edit') { planUi.armed = { key, action, stamp }; }
+    renderAll(); return;
+  }
+  if (action === 'revert') {
+    changePlan(key, () => revertWeek(key));
+    toast(`Originalplan für KW ${weekNum(key)} wiederhergestellt`);
+    return;
+  }
+  const source = action === 'copy' ? effectiveWeek(prev) : null;
+  changePlan(key, () => {
+    setSlots(key, DAYS.flatMap((d, i) => SLOTS.map(([slot]) => [d.key, slot, source ? source[i][slot] : null])));
+  });
+  toast(source ? 'Vorwoche übernommen' : `KW ${weekNum(key)} geleert`);
 }
 export function planSuggest(key) {
   const week = effectiveWeek(key);
@@ -104,7 +137,8 @@ export function planSuggest(key) {
   week.forEach(w => { if (w.lunch) { used[w.lunch] = 1; } if (w.dinner) { used[w.dinner] = 1; } });
   effectiveWeek(shiftWeekKey(key, -1)).forEach(w => { if (w.lunch) { prevUsed[w.lunch] = 1; } if (w.dinner) { prevUsed[w.dinner] = 1; } });
   // Rezepte, die nur Reste verwerten, nicht zufällig einplanen
-  list = list.filter(r => !r.ingredients.some(g => RX_LEFTOVER.test(norm(`${g.name} ${g.note || ''}`))));
+  list = list.filter(r => !r.leftoverFrom && !r.ingredients.some(g => RX_LEFTOVER.test(norm(`${g.name} ${g.note || ''}`))));
+  const choices = [];
   DAYS.forEach((d, i) => {
     SLOTS.forEach(s => {
       if (week[i][s[0]]) { return; }
@@ -121,37 +155,15 @@ export function planSuggest(key) {
       for (let t = 0; t < tries.length && !pool.length; t++) { pool = list.filter(tries[t]); }
       if (!pool.length) { return; }
       const r = pool[Math.floor(Math.random() * pool.length)];
-      used[r.id] = 1;setSlot(key, d.key, s[0], r.id);n++;
+      used[r.id] = 1; choices.push([d.key, s[0], r.id]); n++;
     });
   });
-  renderAll();
-  toast(n ? `${n} freie Mahlzeiten mit Vorschlägen gefüllt – antippen zum Ändern` : 'Alle Mahlzeiten sind schon geplant.');
+  if (choices.length) { changePlan(key, () => setSlots(key, choices)); }
+  toast(n ? `${n} freie Mahlzeiten gefüllt` : 'Keine passenden Vorschläge für freie Mahlzeiten.');
 }
 
-function planCellHTML(key, i, slot, id, changed) {
-  const iso = isoDate(dateOf(key, i));
-  const r = id && state.recipes[id];
-  return `<button class="plan-cell ${slot}${id ? '' : ' empty'}" data-action="pick" data-date="${iso}" data-slot="${slot}" data-label="${slot === 'lunch' ? 'Mittag' : 'Abend'}"><span class="bi start"><span class="pc-dish">${ico(r ? dishIcon(r.title) : 'plus')}</span><span class="pc-text"><b>${r ? esc(r.title) : (id ? 'Rezept fehlt' : 'Gericht wählen')}</b>${r ? `<small>${[r.prepTime ? `${r.prepTime} Min.` : '', servingsText(r)].filter(Boolean).join(' · ')}</small>` : ''}</span></span></button>`;
-}
+export function renderEdit() { renderWeekPage(true); }
 
-export function renderEdit() {
-  const el = $('#view-edit');
-  if (!state.plan && !recipeCount()) { el.innerHTML = emptyPlanHTML(); return; }
-  const key = planWeekKey();
-  const week = effectiveWeek(key);
-  const today = todayISO();
-  const cnt = weekCount(key);
-  const hasFileWeek = !!(state.plan && state.plan.weeks && state.plan.weeks[key]);
-  let rows = `<div class="pg-row pg-head"><div class="pg-day"></div><div class="pg-h">${ico('sun')}Mittag</div><div class="pg-h">${ico('moon')}Abend</div></div>`;
-  week.forEach((w, i) => {
-    const iso = isoDate(w.date);
-    rows += `<div class="pg-row${iso === today ? ' is-today' : ''}${iso < today ? ' is-past' : ''}"><div class="pg-day"><b>${DAYS[i].long}</b><small>${fmtShort(w.date)}${iso === today ? ' · heute' : ''}</small></div>${planCellHTML(key, i, 'lunch', w.lunch, w.changed.lunch)}${planCellHTML(key, i, 'dinner', w.dinner, w.changed.dinner)}</div>`;
-  });
-  el.innerHTML =
-    `<div class="edit-layout"><div class="edit-main"><div class="card plan-head"><div class="ph-title"><button class="btn soft small ph-back" data-action="view" data-view="week">${bi('chevL', 'Wochenplan')}</button><h2>Wochen planen</h2><p class="muted">${cnt.planned} von 14 Mahlzeiten geplant${cnt.changed && hasFileWeek ? ` · ${cnt.changed} angepasst gegenüber plan.json` : ''}</p></div>${weekNavHTML('plan-w', key, '')}<div class="plan-tools"><button class="btn ${planUi.armed === 'copy' ? 'danger confirm' : 'soft'}" data-action="plan-copy" data-week="${key}">${bi('copy', planUi.armed === 'copy' ? 'Plan wirklich überschreiben?' : 'Vorwoche übernehmen')}</button><button class="btn soft" data-action="plan-suggest" data-week="${key}">${bi('star', 'Vorschlag füllen')}</button><button class="btn ${planUi.armed === 'clear' ? 'danger confirm' : 'soft'}" data-action="plan-clear" data-week="${key}">${bi('trash', planUi.armed === 'clear' ? 'Wirklich leeren?' : 'Woche leeren')}</button>${cnt.changed && hasFileWeek ? `<button class="btn soft" data-action="plan-revert" data-week="${key}">${bi('undo', 'Wie in plan.json')}</button>` : ''}</div></div><div class="card plan-grid">${rows}</div><p class="plan-status">Tippe auf eine Mahlzeit, um ein Gericht auszuwählen. Geplante Wochen werden auf allen Geräten abgeglichen. Rezepte und Pläne importieren oder sichern: ⚙ Einstellungen → Import &amp; Export.</p></div></div>`;
-}
-
-/* ---------- Import & Export (eigenes Fenster, aus den Einstellungen) ---------- */
 export function renderIO() {
   const prevImp = $('#impText');
   const impVal = prevImp ? prevImp.value : '';
@@ -160,7 +172,7 @@ export function renderIO() {
   const mineIds = Object.keys(mine).sort((a, b) => (mine[a].title || '') < (mine[b].title || '') ? -1 : 1);
   const arch = archivedCount();
   $('#ioBody').innerHTML =
-    `<div class="io-cols"><div class="card import-card"><h2>Importieren</h2><p class="muted">Neue Rezepte und Wochenpläne als JSON einfügen oder als Datei wählen – im Format von <code>plan.json</code> (<code>recipes</code>, <code>weeks</code> oder <code>weekPlan</code>). Ein <code>weekPlan</code> ohne Woche landet in KW ${weekNum(key)}. Einkauf: <code>shopCustom</code> setzt Artikel direkt auf die Liste, <code>shopStandard</code> ergänzt den Standard-Einkauf.</p><textarea id="impText" spellcheck="false" placeholder='{ "recipes": [ … ], "weeks": { "2026-W51": { "monday": { "lunch": "…", "dinner": "…" } } } }'></textarea><div class="btn-row"><button class="btn primary" data-action="import-run">${bi('download', 'Importieren')}</button><label class="btn soft file-btn">${bi('copy', 'Datei wählen')}<input type="file" id="impFile" accept=".json,application/json,text/plain"></label></div>${mineIds.length ? `<div class="my-recipes"><h3>Eigene / importierte Rezepte (${mineIds.length})</h3><ul>${mineIds.map(id => {
+    `<div class="io-cols"><div class="card import-card"><h2>Importieren</h2><p class="muted">Eigene Änderungen bleiben erhalten, auch bewusst geleerte Mahlzeiten. Fehlende Felder werden beim Import ausgelassen.</p><p class="muted">JSON einfügen oder eine Datei wählen. Ein <code>weekPlan</code> ohne Woche gilt für KW ${weekNum(key)}. <code>shopCustom</code> ergänzt die Einkaufsliste, <code>shopStandard</code> den Standard-Einkauf.</p><textarea id="impText" spellcheck="false" placeholder='{ "recipes": [ … ], "weeks": { "2026-W51": { "monday": { "lunch": "…", "dinner": "…" } } } }'></textarea><div class="btn-row"><button class="btn primary" data-action="import-run">${bi('download', 'Importieren')}</button><label class="btn soft file-btn">${bi('copy', 'Datei wählen')}<input type="file" id="impFile" accept=".json,application/json,text/plain"></label></div>${mineIds.length ? `<div class="my-recipes"><h3>Eigene / importierte Rezepte (${mineIds.length})</h3><ul>${mineIds.map(id => {
       const armed = planUi.delArmed === id;
       return `<li><span>${esc(mine[id].title || id)}</span><button class="btn small ${armed ? 'danger confirm' : 'soft'}" data-action="myrec-del" data-id="${esc(id)}">${bi('trash', armed ? 'Löschen?' : '')}</button></li>`;
     }).join('')}</ul></div>` : ''}</div><div class="card export"><h2>Exportieren</h2><p class="muted">Alle Wochen, Rezepte und der Standard-Einkauf im <code>plan.json</code>-Format – zum Sichern oder um den Stand dauerhaft ins GitHub-Repository zu übernehmen.</p><label class="check-row"><input type="checkbox" id="exportArchive"${state.exportArchive ? ' checked' : ''}>Archiv-Rezepte mit exportieren${arch ? ` (${arch})` : ''}</label><div class="btn-row"><button class="btn primary" data-action="export-copy">${bi('copy', 'JSON kopieren')}</button><button class="btn soft" data-action="export-download">${bi('download', 'Herunterladen')}</button></div><details class="json-preview"><summary>JSON-Vorschau anzeigen</summary><textarea id="exportText" readonly spellcheck="false"></textarea></details><div class="io-backup"><h3>Komplett-Sicherung</h3><p class="muted">Alles in einer Datei: Termine, Einkauf, Pläne, eigene Rezepte, Standards, Favoriten und das Einkaufs-Archiv. Zum Einspielen die Datei oben bei „Importieren“ wählen.</p><button class="btn primary" data-action="backup-download">${bi('download', 'Sicherung herunterladen')}</button></div>${archiveInfoHTML()}<div class="info-box"><div><b>Quelle:</b> ${esc(planStatusText() || 'kein Plan geladen')}</div><div><b>Rezeptbuch:</b> ${recipeCount()} Rezepte (${mineIds.length} eigene, ${arch} im Archiv)</div><div><b>Offline-Start:</b> ${esc(swStatusText())}</div></div></div></div></div>`;
@@ -237,6 +249,7 @@ export function saveRecEditor() {
     while (state.recipes[id]) { id = `${base}-${n++}`; }
   }
   const r = normalizeRecipe({ id, title, category: $('#reCat').value, prepTime: +$('#reTime').value || 0, servings: +$('#reServ').value || 0, ingredients: ings, steps });
+  if (state.recipes[id]?.leftoverFrom) { r.leftoverFrom = state.recipes[id].leftoverFrom; }
   const mine = getMyRecipes(); mine[id] = cleanRecipe(r); mine[id].edited = todayISO();
   store.set(LS.myRecipes, mine); rebuildRecipes();
   closeRecEditor(); renderAll();
@@ -419,6 +432,16 @@ export function importData(text) {
   else if (raw && raw.title && (raw.ingredients || raw.steps)) { raw = { recipes: [raw] }; }
   if (!raw || typeof raw !== 'object') { toast('Unbekanntes Format.'); return false; }
   const recs = (isArray(raw.recipes) ? raw.recipes : []).map(normalizeRecipe).filter(Boolean);
+  const weeks = {};
+  for (const [k, week] of Object.entries(raw.weeks || {})) {
+    const key = k.replace(/W(\d)$/, 'W0$1');
+    if (!/^\d{4}-W\d{2}$/.test(key) || weekKeyOf(mondayOfKey(key)) !== key || hasOwn(weeks, key)) {
+      toast('Ungültige oder doppelte Kalenderwoche. Bitte die Wochenangaben prüfen.', 5000);
+      return false;
+    }
+    weeks[key] = week;
+  }
+  if (raw.weekPlan && !Object.keys(weeks).length) { weeks[planWeekKey()] = raw.weekPlan; }
 
   // Einkauf: shopCustom = direkt auf die Liste, shopStandard = als Standard-Vorlagen merken
   let custN = 0;
@@ -455,35 +478,31 @@ export function importData(text) {
     if (archN) { scheduleArchSync(); }
   }
   const mine = getMyRecipes();
-  recs.forEach(r => { mine[r.id] = cleanRecipe(r); });
-  if (recs.length) { store.set(LS.myRecipes, mine); rebuildRecipes(); }
-  const weeks = {};
-  if (raw.weeks && typeof raw.weeks === 'object') {
-    Object.keys(raw.weeks).forEach(k => { if (/^\d{4}-W\d{1,2}$/.test(k)) { weeks[k.replace(/W(\d)$/, 'W0$1')] = normalizeWeek(raw.weeks[k]); } });
-  }
-  if (raw.weekPlan && !Object.keys(weeks).length) { weeks[planWeekKey()] = normalizeWeek(raw.weekPlan); }
-  const missing = {};
-  let wkCount = 0;
-  Object.keys(weeks).forEach(k => {
-    wkCount++;
-    DAYS.forEach(d => {
-      SLOTS.forEach(s => {
-        const id = weeks[k][d.key][s[0]];
-        if (id && !state.recipes[id]) { missing[id] = 1; }
-        setSlot(k, d.key, s[0], id || null);
-      });
-    });
+  let importedRecipes = 0;
+  recs.forEach(r => {
+    if (mine[r.id]?.edited) { return; }
+    mine[r.id] = cleanRecipe(r);
+    importedRecipes++;
   });
-  if (!recs.length && !wkCount && !custN && !stdN && !archN) { toast(isArray(raw.shopCustom) || raw.shopStandard || isArray(raw.shopArchive) ? 'Alles schon vorhanden – nichts Neues importiert.' : 'Keine Rezepte, Wochen oder Einkaufsartikel im JSON gefunden.', 5000); return false; }
+  if (importedRecipes) { store.set(LS.myRecipes, mine); rebuildRecipes(); }
+  const { count: wkCount, kept, skipped } = importWeeks(weeks);
+  const protectedCount = kept + recs.length - importedRecipes;
+  if (!importedRecipes && !wkCount && !custN && !stdN && !archN) {
+    if (skipped) { toast('Keine passenden Rezept-IDs gefunden. Der Plan bleibt unverändert.', 6000); }
+    else if (protectedCount) { toast('Eigene Rezepte beibehalten. Keine Änderungen nötig.'); }
+    else { toast(isArray(raw.shopCustom) || raw.shopStandard || isArray(raw.shopArchive) ? 'Alles schon vorhanden – nichts Neues importiert.' : 'Keine Rezepte, Wochen oder Einkaufsartikel im JSON gefunden.', 5000); }
+    return false;
+  }
   renderAll();
-  const miss = Object.keys(missing).length;
   const parts = [];
-  if (recs.length) { parts.push(`${recs.length} Rezept${recs.length > 1 ? 'e' : ''}`); }
+  if (importedRecipes) { parts.push(`${importedRecipes} Rezept${importedRecipes > 1 ? 'e' : ''}`); }
   if (wkCount) { parts.push(`${wkCount} Woche${wkCount > 1 ? 'n' : ''}`); }
   if (custN) { parts.push(`${custN} Artikel auf die Einkaufsliste`); }
   if (stdN) { parts.push(`${stdN} Standard-Artikel`); }
   if (archN) { parts.push(`${archN} Einkaufslisten ins Archiv`); }
-  toast(`${parts.join(', ')} importiert ✓${miss ? ` – ${miss} Rezept-ID(s) fehlen noch` : ''}`, 6000);
+  const keptText = protectedCount ? ` · ${protectedCount} eigene Änderung${protectedCount > 1 ? 'en' : ''} behalten` : '';
+  const skippedText = skipped ? ` · ${skipped} unbekannte Rezept-ID${skipped > 1 ? 's' : ''} übersprungen` : '';
+  toast(`${parts.join(', ')} importiert ✓${keptText}${skippedText}`, 6000);
   return true;
 }
 export function deleteMyRecipe(id) {
@@ -504,8 +523,11 @@ export function deleteMyRecipe(id) {
 export const pickUi = { date: null, slot: null, filter: 'slot', query: '' };
 export function openPicker(iso, slot) {
   if (!iso || !slot) { return; }
+  if (planUi.armed) { planUi.armed = null; renderEdit(); }
+  pickUi.stamp = signature(weekKeyOf(parseISO(iso)));
   pickUi.date = iso; pickUi.slot = slot; pickUi.filter = 'slot'; pickUi.query = '';
   const d = parseISO(iso);
+  $('#pkSearch').closest('label').hidden = false;
   $('#pkSearch').value = '';
   $('#pkHead').textContent = `${slot === 'lunch' ? 'Mittagessen' : 'Abendessen'} wählen`;
   $('#pkSub').textContent = `${fmtDayLong(d)} · KW ${isoWeek(d)}`;
@@ -546,10 +568,12 @@ export function renderPicker() {
     return byTitle(a, b);
   });
   let html = '';
-  if (curId) { html += `<button class="pk-item pk-none" data-action="pick-set" data-id="">${bi('x', 'Nichts planen')}</button>`; }
+  if (curId) {
+    html += `<div class="pick-actions"><button class="btn soft small" data-action="pick-move">${bi('swap', 'Tauschen oder verschieben')}</button><button class="btn small" data-action="pick-set" data-id="">${bi('x', 'Entfernen')}</button></div>`;
+  }
   if (cur.changed[slot]) {
     const br = base && state.recipes[base];
-    html += `<button class="pk-item pk-revert" data-action="pick-revert">${bi('undo', `Wie in plan.json: ${esc(br ? br.title : 'nichts geplant')}`)}</button>`;
+    html += `<button class="pk-item pk-revert" data-action="pick-revert">${bi('undo', `Original wiederherstellen · ${esc(br ? br.title : 'nichts geplant')}`)}</button>`;
   }
   html += list.map(r => {
     const meta = [catLabel(r.category), r.prepTime ? `${r.prepTime} Min.` : '', servingsText(r), favs.includes(r.id) ? '★ Favorit' : '', state.myIds[r.id] ? 'eigenes' : (!state.currentIds[r.id] ? 'Archiv' : '')].filter(Boolean).join(' · ');
@@ -558,21 +582,60 @@ export function renderPicker() {
   if (!list.length) { html += `<p class="ev-empty">Keine passenden Rezepte${pickUi.filter !== 'all' && !words.length ? ' – tippe auf „Alle“.' : '.'}</p>`; }
   $('#pkList').innerHTML = html;
 }
+// Auf dem Touchscreen bleibt Wischen der Navigation vorbehalten.
+// Bei belegtem Ziel wird getauscht, bei freiem Ziel verschoben.
+export function pickMove() {
+  const d = parseISO(pickUi.date);
+  const key = weekKeyOf(d);
+  const week = effectiveWeek(key);
+  const from = dayIdxOf(d);
+  const source = week[from][pickUi.slot];
+  if (!source) { closePicker(); return; }
+  if (pickerStale(key)) { return; }
+  $('#pkHead').textContent = 'Tauschen oder verschieben';
+  $('#pkSub').textContent = `${state.recipes[source]?.title || 'Gericht'} · Freies Feld verschiebt, belegtes Feld tauscht.`;
+  $('#pkSearch').closest('label').hidden = true;
+  $('#pkChips').innerHTML = `<button class="chip" data-action="pick" data-date="${pickUi.date}" data-slot="${pickUi.slot}">${bi('chevL', 'Rezeptauswahl')}</button>`;
+  $('#pkList').innerHTML = week.map((day, i) => `<div class="move-row"><b>${DAYS[i].short}</b>${SLOTS.map(([slot, label]) => {
+    const id = day[slot];
+    const current = i === from && slot === pickUi.slot;
+    return `<button data-action="pick-target" data-day="${i}" data-slot="${slot}"${current ? ' disabled' : ''}><small>${label}</small>${current ? 'Ausgewählt' : id ? esc(state.recipes[id]?.title || 'Rezept fehlt') : 'Hierhin verschieben'}</button>`;
+  }).join('')}</div>`).join('');
+  $('#pkList').scrollTop = 0;
+  $('#pkChips button').focus({ preventScroll: true });
+}
+function pickerStale(key) {
+  if (pickUi.stamp === signature(key)) { return false; }
+  closePicker(); renderAll(); toast('Der Plan wurde inzwischen geändert. Bitte erneut auswählen.');
+  return true;
+}
+export function pickTarget(i, slot) {
+  const d = parseISO(pickUi.date);
+  const key = weekKeyOf(d);
+  if (pickerStale(key)) { return; }
+  const week = effectiveWeek(key);
+  const from = dayIdxOf(d);
+  const to = week[i][slot];
+  const source = week[from][pickUi.slot];
+  closePicker();
+  changePlan(key, () => setSlots(key, [
+    [DAYS[from].key, pickUi.slot, to],
+    [DAYS[i].key, slot, source]
+  ]));
+  toast(to ? 'Gerichte getauscht' : 'Gericht verschoben');
+}
 export function pickSet(id) {
   const iso = pickUi.date;
   const slot = pickUi.slot;
   const d = parseISO(iso);
-  const r = id && state.recipes[id];
-  setSlotByDate(iso, slot, id || null);
-  closePicker();renderAll();
-  toast(`${DAYS[dayIdxOf(d)].short} ${fmtShort(d)} ${slot === 'lunch' ? 'Mittag' : 'Abend'}: ${r ? r.title : 'nichts geplant'}`);
+  if (pickerStale(weekKeyOf(d))) { return; }
+  closePicker();
+  changePlan(weekKeyOf(d), () => setSlotByDate(iso, slot, id || null));
+  toast(`${DAYS[dayIdxOf(d)].short} ${fmtShort(d)} · ${slot === 'lunch' ? 'Mittag' : 'Abend'} ${id ? 'geplant' : 'entfernt'}`);
 }
 export function pickRevert() {
   const d = parseISO(pickUi.date);
-  const key = weekKeyOf(d);
-  const dk = DAYS[dayIdxOf(d)].key;
-  setSlot(key, dk, pickUi.slot, fileSlot(key, dk, pickUi.slot));
-  closePicker();renderAll();toast('Wieder wie in plan.json');
+  pickSet(fileSlot(weekKeyOf(d), DAYS[dayIdxOf(d)].key, pickUi.slot));
 }
 
 /* ---------- Aus dem Rezeptbuch einplanen ---------- */
@@ -612,8 +675,8 @@ export function schedSet(iso) {
   const r = state.recipes[schedUi.id];
   const d = parseISO(iso);
   const slot = schedUi.slot;
-  setSlotByDate(iso, slot, schedUi.id);
-  closeSched();renderAll();
+  closeSched();
+  changePlan(weekKeyOf(d), () => setSlotByDate(iso, slot, schedUi.id));
   toast(`„${r ? r.title : ''}“ eingeplant: ${DAYS[dayIdxOf(d)].short} ${fmtShort(d)} ${slot === 'lunch' ? 'Mittag' : 'Abend'}`);
 }
 

@@ -82,15 +82,7 @@ code{font-family:Menlo,Consolas,monospace;font-size:.9em;background:var(--c-soft
 @media (min-height:760px) and (min-width:701px){.dash .meal-title{font-size:2.05rem}.dash .dp-day{font-size:3.1rem}}
 @media (min-height:1000px) and (min-width:701px){.dash .meal-title{font-size:2.4rem}.dash .dp-day{font-size:3.5rem}}
 .dash .mh-water{bottom:auto;top:44%}
-body.v-today main,body.v-week main{padding-bottom:18px}
-/* Wochenplan als eigene Seite: Kacheln füllen die Höhe */
-.wk-page{display:flex;flex-direction:column}
-.wk-page .wp-head{margin-top:2px}
-.wk-page .week-grid{flex:1 1 auto;align-items:stretch}
-.wk-page .wd{display:flex;flex-direction:column}
-.wk-page .wd-meal{flex:1 1 0%;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
-.wk-page .wd-title{height:auto;-webkit-line-clamp:6;font-size:1rem}
-.wk-page .wd-time{margin-top:auto;padding-top:8px}
+body.v-today main,body.v-week main,body.v-edit main{padding-bottom:18px}
 /* Einkauf: sieben Tage passen in die linke Spalte */
 @media (min-width:701px){.shop-split .sd-row{flex-wrap:nowrap;width:100%;margin-right:0}.shop-split .sd-day{flex:1 1 0%;width:auto;min-width:0;margin-right:6px}.shop-split .sd-day:last-child{margin-right:0}}
 @media (min-width:701px) and (max-width:1023px){
@@ -190,29 +182,6 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
 .meta-row .ok{color:var(--c-green-dark)}
 .meal-hero .btn{display:block;width:100%}
 
-.week-grid{display:flex;overflow-x:auto;padding:2px 2px 8px}
-.wd{flex:1 0 0%;min-width:126px;background:var(--c-card);border-radius:18px;padding:8px;box-shadow:0 1px 2px rgba(70,50,30,.05),0 6px 22px rgba(70,50,30,.07);border:2px solid transparent}
-.wd + .wd{margin-left:10px}
-.wd.is-today{border-color:var(--c-green)}
-.wd.is-sel{border-color:#CFC5B9}
-.wd.is-today.is-sel{border-color:var(--c-green)}
-.wd-head{display:block;width:100%;text-align:left;padding:6px 8px;border-radius:12px;min-height:46px}
-.wd-head:active{background:var(--c-soft)}
-.wd-name{font-weight:800;font-size:1.2rem;margin-right:6px}
-.wd-date{color:var(--c-muted);font-size:.85rem;font-weight:600}
-.wd-today{display:inline-block;background:var(--c-green);color:var(--c-card);font-size:.68rem;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:4px;vertical-align:2px}
-.wd-meal{display:block;width:100%;text-align:left;padding:10px;border-radius:12px;min-height:118px;background:var(--c-orange-soft);position:relative;margin-top:8px}
-.wd-meal.dinner{background:var(--c-green-soft)}
-.wd-meal:active{opacity:.85}
-.wd-slot{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;font-weight:800;color:var(--c-orange-dark)}
-.wd-meal.dinner .wd-slot{color:var(--c-green-dark)}
-.wd-slot .ic{width:15px;height:15px;margin-right:4px;vertical-align:-3px;stroke-width:2}
-.wd-title{display:block;display:-webkit-box;height:5em;margin-top:4px;font-weight:600;font-size:.93rem;line-height:1.25;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;-webkit-hyphens:auto;hyphens:auto}
-.wd-time{display:block;margin-top:6px;font-size:.78rem;color:var(--c-muted);font-weight:600}
-.wd-time .ic{margin-right:4px;vertical-align:-3px}
-.wd-meal .chg{position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--c-orange)}
-.wd-meal.none{background:var(--c-soft);color:var(--c-muted)}
-.plan-status{margin:14px 4px 0;color:var(--c-muted);font-size:.85rem}
 
 /* ---------- Rezeptbuch ---------- */
 .book-toolbar{position:sticky;top:72px;z-index:5;background:var(--c-bg);display:flex;flex-wrap:wrap;align-items:center;padding:4px 0 8px}
@@ -672,7 +641,7 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
   .tab.active{background:var(--c-green-soft);color:var(--c-green-dark);box-shadow:none}
   .tab .lbl-wp{display:none!important}.tab .lbl-tiny{display:inline}
   .tab-home{flex:0.75 1 0%}
-  body.v-today main,body.v-week main{padding-bottom:110px}
+  body.v-today main,body.v-week main,body.v-edit main{padding-bottom:110px}
   main{padding:14px 12px 110px}
   body.cook-open .tabs{display:none}
   .modal{padding:10px;align-items:flex-start;overflow-y:auto}
@@ -715,41 +684,9 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
 .wk-label{font-size:.95rem;color:var(--c-muted);white-space:nowrap;font-weight:600}
 .wk-label b{color:var(--c-text);margin-right:6px;font-size:1.05rem}
 .wk-range-s{display:none}
-.wp-head{align-items:center}
-.wk-empty{margin:0 0 12px;padding:16px 18px}
-.wk-empty p{margin-bottom:4px}
 .mh-top-right{display:flex;align-items:center;flex-shrink:0}
 .mh-edit{width:44px;height:44px;min-height:44px;border-radius:50%;background:rgba(255,255,255,.8);border:1px solid var(--c-line);color:var(--c-muted);margin-left:8px}
 .mh-edit .ic{width:20px;height:20px;vertical-align:middle}
-.wd-meal{-webkit-touch-callout:none}
-.wd-meal.none .wd-title{color:var(--c-faint);font-weight:600}
-.wd-meal.none .wd-title .ic{width:15px;height:15px;vertical-align:-3px}
-.plan-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.ph-title{margin:0 16px 8px 0}
-.ph-title p{margin-top:6px;font-size:.9rem}
-.plan-head .wk-nav{margin-bottom:6px}
-.plan-tools{width:100%;display:flex;flex-wrap:wrap;margin:8px -5px 0}
-.plan-tools .btn{margin:0 5px 8px}
-.plan-grid{margin-top:14px;padding:8px 16px}
-.pg-row{display:flex;align-items:stretch;padding:8px 0;border-top:1px solid var(--c-line)}
-.pg-row:first-child{border-top:0}
-.pg-row.is-past{opacity:.6}
-.pg-row.is-today .pg-day b{color:var(--c-green-dark)}
-.pg-day{width:130px;flex-shrink:0;padding:6px 4px;display:flex;flex-direction:column;justify-content:center}
-.pg-day b{font-size:1.05rem}
-.pg-day small{color:var(--c-muted);font-weight:600}
-.pg-h{flex:1 1 0%;margin-left:10px;font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--c-muted)}
-.pg-h .ic{margin-right:6px;vertical-align:-4px}
-.plan-cell{flex:1 1 0%;min-width:0;display:block;text-align:left;min-height:66px;padding:8px 10px;border-radius:14px;background:var(--c-orange-soft);margin-left:10px;position:relative}
-.plan-cell.dinner{background:var(--c-green-soft)}
-.plan-cell.empty{background:var(--c-card);border:2px dashed var(--c-dash);color:var(--c-faint)}
-.plan-cell:active{opacity:.85}
-.pc-dish{display:inline-block;flex-shrink:0;width:40px;height:40px;line-height:40px;text-align:center;border-radius:50%;background:rgba(255,255,255,.75)}
-.pc-dish .ic{vertical-align:middle}
-.pc-text{min-width:0}
-.pc-text b{display:block;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.98rem;line-height:1.25}
-.pc-text small{display:block;color:var(--c-muted);font-size:.78rem;font-weight:600;margin-top:2px}
-.plan-cell .chg{position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--c-orange)}
 .edit-side > .card + .card{margin-top:16px}
 .import-card p{font-size:.9rem;margin:8px 0 10px}
 .import-card textarea{display:block;width:100%;height:130px;border:1px solid var(--c-line);border-radius:12px;padding:10px;font:12.5px/1.45 Menlo,Consolas,monospace;background:#FDFBF8;resize:vertical}
@@ -775,7 +712,7 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
 .pk-text b{display:block;font-size:1rem;line-height:1.25}
 .pk-text small{display:block;color:var(--c-muted);font-size:.78rem;font-weight:600;margin-top:2px}
 .pk-item > .bi > .ic{color:var(--c-green-dark)}
-.pk-none,.pk-revert{background:var(--c-card);border:1.5px dashed var(--c-dash);color:var(--c-muted);font-weight:700;min-height:50px}
+.pk-revert{background:var(--c-card);border:1.5px dashed var(--c-dash);color:var(--c-muted);font-weight:700;min-height:50px}
 .sc-recipe{display:flex;align-items:center;font-weight:700;font-size:1.05rem;margin:0 0 10px}
 .sc-recipe .rc-dish{margin-right:10px}
 .sc-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -796,15 +733,8 @@ main{max-width:1440px;margin:0 auto;padding:18px 18px 48px}
 .sd-top .sd-label{margin:0}
 .sd-day.past{opacity:.5}
 @media (max-width:700px){
-  .pg-row{flex-wrap:wrap}
-  .pg-head{display:none}
-  .pg-day{width:100%;flex-direction:row;align-items:baseline;justify-content:flex-start}
-  .pg-day small{margin-left:8px}
-  .plan-cell{flex:1 1 100%;margin:6px 0 0}
-  .plan-grid{padding:6px 12px}
   .sc-day{width:calc(25% - 6px)}
   .wk-label{white-space:normal}
-  .wp-head h2{width:100%}
 }
 
 /* ---------- Weihnachtszeit (automatisch 1. Advent – 6. Januar) ---------- */
@@ -973,7 +903,6 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
   .dp-day{font-size:2.2rem}
   .dp-nav{width:270px;margin-top:0}
   .today-top > .meal-hero.lunch{margin-left:0}
-  .wd{min-width:150px}
 }
 @media (max-width:620px){
   .day-panel{flex-direction:column;align-items:stretch}
@@ -1040,23 +969,8 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
   .wk-label b{display:block;margin:0;font-size:.98rem}
   .wk-range{display:none}
   .wk-range-s{display:inline}
-  .wp-head{margin-bottom:6px}
-  .wp-head h2{width:auto;flex:none;margin:0 10px 0 0}
-  .wp-head .wk-rel{display:none}
-  .wp-head .wk-nav{width:auto;flex:1 1 0%;min-width:0}
   .section-head{flex-wrap:nowrap;align-items:center}
 
-  /* Wochenplan: Tage untereinander, Mittag | Abend nebeneinander */
-  .week-grid,.wk-page .week-grid{display:block;overflow:visible;padding:0}
-  .wd,.wk-page .wd{display:flex;flex-direction:row;flex-wrap:wrap;min-width:0;padding:6px;border-radius:16px}
-  .wd + .wd{margin:8px 0 0}
-  .wd-head{width:100%;min-height:0;padding:3px 6px 5px}
-  .wd-name{font-size:1.02rem}
-  .wd-meal,.wk-page .wd-meal{flex:1 1 0%;min-width:0;min-height:0;margin-top:0;padding:7px 8px;border-radius:11px}
-  .wd-meal + .wd-meal{margin-left:6px}
-  .wd-title,.wk-page .wd-title{height:auto;font-size:.88rem;line-height:1.22;-webkit-line-clamp:3;-webkit-hyphens:manual;hyphens:manual;overflow-wrap:break-word;word-wrap:break-word}
-  .wd-time,.wk-page .wd-time{font-size:.72rem;margin-top:3px;padding-top:3px}
-  .wd-slot{font-size:.62rem}
 
   /* Rezepte: Filter in einer wischbaren Zeile */
   .search{min-height:46px;border-radius:14px;flex-basis:100%}
@@ -1095,17 +1009,6 @@ body.xmas .meal-hero.dinner{border-top-color:#2C5836}
   .cd-list{flex:1 1 auto;min-width:0;padding-top:2px}
   .cd-none{padding:8px 4px}
   .cd-add{width:40px;min-height:40px;margin:0 0 0 6px;flex-shrink:0;padding:0}
-
-  /* Planen */
-  .ph-title{margin:0 0 6px}
-  .ph-title h2{font-size:1.25rem}
-  .plan-head .wk-nav{margin-bottom:4px}
-  .plan-tools{margin:4px -3px 0;flex-wrap:wrap}
-  .plan-tools .btn{margin:0 3px 6px;min-height:38px;padding:0 10px;font-size:.86rem}
-  .plan-cell{min-height:52px;padding:6px 8px}
-  .pc-dish{width:32px;height:32px;line-height:32px}
-  .pc-text b{font-size:.92rem}
-  .pg-day b{font-size:.98rem}
 
   /* Startseite */
   .meal-title{font-size:1.3rem}
@@ -1163,19 +1066,10 @@ html.modal-open,html.modal-open body{overflow:hidden}
    Handy: Schriftgröße wächst stufenlos mit der Breite (kleines iPhone ↔ großes iPhone). */
 @media (max-width:700px){html{font-size:clamp(15px, calc(13.2px + .6vw), 16.2px)}}
 
-/* Wochenplan & Kalender richten sich nach ihrem eigenen Platz (Container Queries), nicht nach dem Bildschirm.
+/* Kalender richtet sich nach ihrem eigenen Platz (Container Queries), nicht nach dem Bildschirm.
    Mittlere Breiten (iPad hoch, schmales Tablet, geteilter Bildschirm): Tage als Zeilen statt enger Spalten. */
-#view-week,#view-cal{container:wochenbereich / inline-size}
+#view-cal{container:wochenbereich / inline-size}
 @container wochenbereich (min-width:561px) and (max-width:980px){
-  .week-grid,.wk-page .week-grid{display:block;overflow:visible;padding:0}
-  .wd,.wk-page .wd{display:grid;grid-template-columns:96px 1fr 1fr;gap:8px;align-items:stretch;min-width:0;padding:8px;border-radius:16px}
-  .wd + .wd{margin:8px 0 0}
-  .wd-head{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:auto;min-height:0;padding:4px 6px}
-  .wd-head .wd-today{margin:4px 0 0}
-  .wd-name{font-size:1.1rem}
-  .wd-meal,.wk-page .wd-meal{min-height:0;margin:0;padding:8px 10px;border-radius:12px}
-  .wd-title,.wk-page .wd-title{height:auto;font-size:.95rem;line-height:1.25;-webkit-line-clamp:3;-webkit-hyphens:manual;hyphens:manual;overflow-wrap:break-word}
-  .wd-time,.wk-page .wd-time{margin-top:4px;padding-top:2px}
   .cal-week{display:block;overflow:visible}
   .cal-day{flex-direction:row;align-items:flex-start;min-width:0;min-height:0;padding:8px;border-radius:14px}
   .cal-day + .cal-day{margin:8px 0 0}
@@ -1229,13 +1123,9 @@ html.theme-dark .rl-row.other .rc-dish{background:#3A3226}
 html.theme-dark .std-tile.del{background:#3A2620;border-color:#5A372B}
 html.theme-dark .std-tile.del .st-ic{background:#5A372B;color:#F0A47F}
 html.theme-dark .std-chip.del{border-color:#5A372B;background:#3A2620}
-html.theme-dark .mh-edit,html.theme-dark .pc-dish{background:rgba(255,255,255,.08);border-color:var(--c-line)}
+html.theme-dark .mh-edit{background:rgba(255,255,255,.08);border-color:var(--c-line)}
 html.theme-dark .xg-h,html.theme-dark .io-arch li,html.theme-dark .hs-list li,html.theme-dark .set-h2,html.theme-dark .io-backup,html.theme-dark .io-arch{border-color:var(--c-line)}
 html.theme-dark .io-cols > .card{border-color:var(--c-line)}
-/* „geändert“ statt eines unerklärten Punkts: Mahlzeit weicht vom Grundplan ab */
-.wd-meal .chg{position:static;float:right;align-self:flex-end;margin:-2px -3px 2px 4px;width:auto;height:auto;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.75);color:var(--c-orange-dark);font-size:.6rem;font-weight:800;letter-spacing:.02em;line-height:1.5}
-.wd-meal.dinner .chg{color:var(--c-green-dark)}
-html.theme-dark .wd-meal .chg{background:rgba(255,255,255,.1)}
 /* Handy: Kochmodus-Kopf zweizeilig, damit der Rezepttitel lesbar bleibt */
 @media (max-width:700px){
   .cook-head{height:112px;flex-wrap:wrap;align-content:center;padding:8px 12px}
@@ -1318,7 +1208,7 @@ html:has(#ambient:not([hidden])),html:has(#ambient:not([hidden])) body{backgroun
 @media (max-width:700px){
   .tabs{left:12px;right:12px;bottom:max(10px, calc(env(safe-area-inset-bottom) - 12px));padding:6px;border-radius:34px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.84);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);box-shadow:0 10px 30px rgba(60,40,20,.16),0 1px 3px rgba(60,40,20,.08)}
   .tab{border-radius:28px;min-height:56px}
-  main,body.v-today main,body.v-week main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+  main,body.v-today main,body.v-week main,body.v-edit main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
   html.theme-dark .tabs{background:rgba(37,32,28,.86);border-color:rgba(255,255,255,.08);box-shadow:0 10px 30px rgba(0,0,0,.45)}
 }
 /* iPhone: Start-Knopf (Haus) mittig als hervorgehobener Kreis, der leicht aus der Leiste herausragt.
@@ -1340,10 +1230,8 @@ html:has(#ambient:not([hidden])),html:has(#ambient:not([hidden])) body{backgroun
 /* Wischen flüssig: senkrecht scrollt der Browser selbst, waagerecht übernimmt die App.
    Seitlich scrollbare Bereiche dürfen weiter seitlich scrollen. */
 main{touch-action:pan-y pinch-zoom}
-main .week-grid,main .cal-week,main .chips{touch-action:pan-x pan-y pinch-zoom}
+main .cal-week,main .chips{touch-action:pan-x pan-y pinch-zoom}
 body{overflow-x:hidden;overflow-x:clip}
-/* „Planen“ ist kein Tab: man öffnet es über den Knopf „Planen“ im Wochenplan (iPhone und iPad), „‹ Wochenplan“ führt zurück */
-.ph-back{margin:0 0 10px}
 /* ---------- iPhone: schlanker Kopf ----------
    Uhrzeit, Wetter, Plan-neu-laden und Einstellungen sind aus der Leiste raus:
    Wetter als Karte unten auf der Startseite, Timer im Tages-Feld, „Plan neu laden“ in den
@@ -1450,9 +1338,146 @@ body{overflow-x:hidden;overflow-x:clip}
   .wk-nav .wk-now .bi > * + *{margin-left:0}
   .wk-label{min-width:58px}
 }
+
+/* Wochenplan und Bearbeitung: sieben Tageszeilen mit gemeinsamer Zeitachse. */
+.wk-page{
+  --day-width:clamp(110px,11vw,154px);
+  --week-gap:clamp(7px,1.1vh,14px);
+  display:flex;flex-direction:column
+}
+.week-top,.week-actions,.plan-tools,.week-empty,.pick-actions{display:flex;align-items:center;gap:8px}
+.week-top{justify-content:space-between;margin-bottom:12px}
+.ph-title h2{font-size:1.45rem;letter-spacing:-.03em}
+.ph-title p{font-size:.8rem;margin-top:3px;color:var(--c-muted);font-weight:550}
+.week-top .wk-nav{flex-wrap:nowrap}
+.week-top .wk-rel{display:none}
+.week-top .wk-label{white-space:nowrap;font-variant-numeric:tabular-nums}
+.week-top .wk-now{width:44px;padding:0}
+.week-top .wk-now .ic{display:inline}
+.week-top .wk-now .bi>span{display:none}
+.week-top .week-actions .btn.soft{background:var(--c-card);border:1px solid var(--c-line);color:var(--c-green-dark)}
+.week-actions .btn[data-action=plan-undo]{padding:0 12px}
+.meal-change{margin-left:7px;letter-spacing:normal;text-transform:none;font-weight:600;font-size:.73rem}
+@media (max-width:1139px){
+  .week-actions [data-action=plan-undo] .bi>span{display:none}
+}
+@media (min-width:1140px){
+  .week-actions .btn[data-action=plan-undo]{font-size:.82rem}
+}
+.plan-tools,.week-empty,.pick-actions{flex-wrap:wrap;margin-bottom:10px}
+.plan-tools .btn{min-height:42px;font-size:.84rem}
+.plan-tools [data-action=plan-clear]{margin-left:auto;color:var(--c-orange-dark)}
+.confirm-week,.leftover-warning{padding:10px 14px;border:1px solid var(--c-orange);background:var(--c-orange-soft);border-radius:14px;font-size:.9rem}
+.confirm-week b{margin-right:auto}
+.leftover-warning{margin:6px 0 12px}
+.wd,.week-columns{display:grid;grid-template-columns:var(--day-width) repeat(2,minmax(0,1fr));gap:var(--week-gap)}
+.week-columns{margin:0 0 9px;color:var(--c-muted);font-size:.84rem;font-weight:700}
+.week-columns span{display:flex;align-items:center;gap:8px;padding-left:16px}
+.week-columns span:nth-child(2){color:var(--c-orange-dark)}
+.week-columns span:last-child{color:var(--c-green-dark)}
+.week-grid{flex:auto;display:grid;grid-template-rows:repeat(7,1fr);gap:var(--week-gap)}
+.wd-head,.wd-meal{display:flex;align-items:center;gap:10px;text-align:left;border-radius:16px;padding:9px 16px;min-height:58px;min-width:0}
+.wd-head{background:var(--c-card);border:1px solid var(--c-line);flex-wrap:wrap;justify-content:center;align-content:center;gap:0 8px;padding:6px}
+.wd-name{font-size:1.06rem;font-weight:800}
+.wd-date{color:var(--c-muted);font-size:.85rem;font-weight:550}
+.wd.is-today .wd-head{background:var(--c-strip);color:white;border-color:transparent}
+.is-today .wd-date{color:inherit}
+.wd-today{display:block;width:100%;text-align:center;font-size:.72rem;font-weight:650}
+.wd-meal{background:var(--c-orange-soft);--accent:var(--c-orange-dark);-webkit-touch-callout:none}
+.wd-meal.dinner{background:var(--c-green-soft);--accent:var(--c-green-dark)}
+.wd-meal.none{background:transparent;box-shadow:inset 0 0 0 1px var(--c-dash);color:var(--c-muted)}
+.wd-symbol,.wd-pencil,.wd-slot{color:var(--accent);flex:none}
+.wd-symbol,.wd-pencil{display:grid;place-items:center}
+.wd-symbol{width:40px;height:40px;background:var(--c-card);border-radius:50%}
+.wd-symbol .ic{width:23px;height:23px;stroke-width:1.8}
+.wd-title{flex:auto;min-width:0;font-size:1rem;font-weight:630;line-height:1.22;letter-spacing:-.01em;overflow-wrap:anywhere;hyphens:auto}
+.wd-meal.none .wd-title{font-weight:500}
+.wd-time{display:inline-flex;align-items:center;gap:5px;color:var(--c-muted);white-space:nowrap;font-size:.78rem;font-weight:600;flex:none}
+.wd-time .ic{width:16px;height:16px}
+.wd-slot{display:none}
+.wd-pencil{font-size:.8rem}
+.wd-pencil.changed{background:var(--c-card);border-radius:50%;width:26px;height:26px}
+.wd-meal:focus-visible,.wd-head:focus-visible{outline:3px solid var(--c-green);outline-offset:1px}
+@media (hover:hover){
+  .wd-meal:hover{box-shadow:inset 0 0 0 1.5px var(--accent)}
+  .wd-head:hover{border-color:var(--c-green)}
+}
+.move-row{display:grid;grid-template-columns:32px repeat(2,minmax(0,1fr));align-items:stretch;gap:6px;margin:6px 0}
+.move-row b{align-self:center;font-size:.85rem}
+.move-row button{padding:8px;border-radius:10px;text-align:left;background:var(--c-orange-soft);font-size:.88rem;font-weight:600;overflow-wrap:anywhere}
+.move-row button:last-child{background:var(--c-green-soft)}
+.move-row button[disabled]{opacity:1;background:transparent;box-shadow:inset 0 0 0 1px var(--c-dash);color:var(--c-muted)}
+@media (min-width:701px) and (min-height:760px){
+  .pick-card:has(.move-row){width:min(900px,96vw);max-width:96vw}
+  .pk-list:has(.move-row){max-height:68vh}
+}
+.move-row small{display:block;color:var(--c-muted);margin-bottom:3px}
+@media (min-width:701px) and (max-width:1070px){
+  .week-top .wk-range{display:none}
+  .week-top .wk-range-s{display:inline}
+  .week-actions [data-action=shop-for-week] .bi>span{display:none}
+  .week-actions [data-action=shop-for-week]{padding:0;width:44px}
+  .wd-meal{padding:8px 11px;gap:8px}
+  .wd-title{font-size:.92rem}
+}
+@media (min-width:701px) and (max-width:940px){
+  .week-grid{grid-template-rows:repeat(7,auto)}
+  .wd-meal{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:5px;align-content:center}
+  .wd-time{grid-column:1}
+  .wd-pencil{grid-area:1 / 2}
+  .wd-symbol{display:none}
+  .week-top .wk-label b{display:block;margin:0}
+  .week-top .wk-label{text-align:center;font-size:.8rem}
+  .ph-title h2{font-size:1.2rem}
+  .week-top .week-actions .btn{padding:0 9px}
+}
+@media (min-width:701px) and (max-height:740px){
+  body.v-week main,body.v-edit main{padding-block:9px}
+  .week-top{margin-bottom:6px}
+  .wk-page{--week-gap:5px}
+  /* Längere Titel brauchen nur in ihrer eigenen Tageszeile mehr Platz. */
+  .week-grid{grid-template-rows:repeat(7,auto)}
+  .wd-meal,.wd-head{padding:5px 10px;min-height:48px;gap:0 8px;border-radius:12px}
+  .wd-head{padding:3px 4px;column-gap:5px}
+  .wd-name{font-size:.96rem}
+  .wd-date{font-size:.8rem}
+  .wd-title{font-size:.88rem;line-height:1.18}
+  .wd-symbol{width:31px;height:31px}
+  .wd-symbol .ic{width:19px;height:19px}
+  .week-columns{margin-bottom:5px;font-size:.78rem}
+  .wd-time{font-size:.72rem}
+}
 @media (max-width:700px){
-  /* andere Woche gewählt: „Planen“ nur als Stift, damit KW und Datum ganz sichtbar bleiben */
-  .wk-nav:has(.wk-now) .wp-plan{width:36px;min-width:36px;height:36px;min-height:36px;padding:0;border-radius:10px;justify-content:center}
-  .wk-nav:has(.wk-now) .wp-plan-txt{display:none}
-  .wk-nav:has(.wk-now) .wp-plan .bi > * + *{margin-left:0}
+  .toast{bottom:calc(105px + env(safe-area-inset-bottom));width:max-content;padding:10px 14px;font-size:.88rem}
+  .week-top{display:grid;grid-template-columns:1fr auto;gap:10px 4px;margin-bottom:9px}
+  .ph-title h2{font-size:1.16rem}
+  .ph-title p{font-size:.73rem}
+  .week-top .wk-nav{grid-column:1/-1;grid-row:2;margin:0}
+  .week-top .wk-nav .icon-btn,.week-top .wk-nav .wk-now{width:43px;min-height:42px}
+  .week-top .wk-label b{display:inline;margin-right:6px}
+  .week-top .wk-range-s{font-size:.9rem}
+  .week-actions{gap:5px}
+  .week-actions .btn.small{min-height:42px;padding:0 9px}
+  .week-actions .btn.soft.small,.week-actions .btn[data-action=plan-undo]{width:40px;padding:0}
+  .week-actions .btn.soft .bi>span{display:none}
+  .plan-tools{gap:5px}
+  .plan-tools .btn.small{padding:0 8px;font-size:.78rem}
+  .plan-tools [data-action=plan-clear]{margin-left:0}
+  .week-columns,.wd-symbol{display:none}
+  .week-grid{display:flex;flex-direction:column;gap:10px}
+  .wd{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .wd-head,.wd.is-today .wd-head{grid-column:1/-1;justify-content:flex-start;background:none;padding:0 4px;border:none;min-height:32px;color:var(--c-text)}
+  .wd-today{width:auto;border-radius:20px;background:var(--c-strip);color:white;padding:2px 9px}
+  .wd-meal{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;align-items:start;gap:6px 0;padding:10px;border-radius:13px}
+  .wd-title{grid-column:1/-1;font-size:.91rem;line-height:1.26}
+  .wd-slot{display:flex;align-items:center;gap:4px;font-size:.74rem;font-weight:750}
+  .wd-pencil,.wd-pencil.changed{grid-area:1/2;width:20px;height:20px}
+  .wd-time{font-size:.74rem}
+  .wd-time .ic{width:14px;height:14px}
+  .pick-actions .btn{padding:0 8px;font-size:.82rem}
+}
+@media (max-width:360px){
+  .week-actions [data-action=plan-week] .bi>span{display:none}
+  .week-actions [data-action=plan-week]{width:42px}
+  .ph-title h2{font-size:1.06rem}
 }

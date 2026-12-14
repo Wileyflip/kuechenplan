@@ -963,7 +963,7 @@ body.xmas .day-panel{background:var(--c-strip);background:radial-gradient(circle
   .meal-title,.meal-hero:not(.empty) .meal-title{font-size:1.32rem;margin:0 0 7px}
   .meal-hero:not(.empty){grid-template-columns:1fr auto;column-gap:0;--thumb:clamp(70px,22vh - 75px,96px)}
   .meal-hero:not(.empty) .meal-top{grid-row:1;padding-left:calc(var(--thumb) + 10px)}
-  .meal-hero .meal-photo{grid-area:1/1/2/-1;justify-self:start;margin:2px 0;width:var(--thumb);height:calc(var(--thumb) * .57);border-radius:10px}
+  .meal-hero .meal-photo{grid-area:1/1/2/-1;justify-self:start;margin:0;width:var(--thumb);height:max(44px,var(--thumb) * .57);border-radius:10px}
   .meal-hero .meal-title{grid-column:1/-1}
   .meal-photo .rc-sample{inset:auto 0 0;text-align:center;padding:1px}
   .today-top > .meal-hero.dinner{margin-top:8px}

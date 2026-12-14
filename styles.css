@@ -406,6 +406,8 @@ html:not(.theme-dark) .step:not(.done) .time-link,html:not(.theme-dark) .step.cu
 .rc-photo::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;aspect-ratio:1;background-size:306% 306%;background-position:var(--tile)}
 .sheet-1::before{background-image:url("img/rezepte-1.webp")}
 .sheet-2::before{background-image:url("img/rezepte-2.webp")}
+.sheet-3::before{background-image:url("img/rezepte-3.webp")}
+.rc-sample{position:absolute;bottom:8px;right:8px;padding:3px 8px;border-radius:8px;background:rgba(38,32,27,.8);color:#fff;font-size:.73rem;font-weight:600}
 @media (max-width:860px){.book-view .hide-sm{display:none}}
 .book-new{flex:none}
 .book-view{margin-right:10px;flex:none}

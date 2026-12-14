@@ -1,5 +1,5 @@
 /* Küchen-App · views.js – Ansichten Heute, Wochenplan, Rezeptbuch, Wochenzitat */
-import { $, $$, DAYS, LS, addDaysISO, dishIcon, esc, fmtLong, fmtShort, fmtTime, getFamSet, ico, isoDate, isoWeek, norm, parseISO, setClass, store, todayISO } from './util.js';
+import { $, $$, DAYS, LS, addDaysISO, dishIcon, esc, fmtLong, fmtShort, fmtTime, getFamSet, ico, isoDate, isoWeek, norm, parseISO, setClass, slug, store, todayISO } from './util.js';
 import { archivedCount, catClass, catLabel, cookedOn, currentWeekKey, dateOf, effectiveWeek, getFavs, lastCooked, mondayOfKey, planPositions, recipeCount, recipeList, shiftWeekKey, state, weekCount, weekNum, weekRelText } from './state.js';
 import { servingsText } from './cook.js';
 import { byTitle, canUndoPlan, planUi } from './planner.js';
@@ -214,24 +214,49 @@ function bookView() {
   return ['list', 'photos'].includes(view) ? view : 'grid';
 }
 
-// Je neun Motive in einer lokalen Bilddatei, zeilenweise. Fremde IDs behalten das Gerichtssymbol.
-const photoTiles = new Map([
-  'bananen-hafer-pancakes', 'ofen-lachs-suesskartoffel-stampf', 'suesskartoffel-roesti-taler',
-  'karotten-fenchel-ofenrisotto', 'kartoffel-karotten-cremesuppe', 'kartoffel-karotten-gratin',
-  'karotten-linsen-bolognese', 'apfel-bananen-pfanne', 'kritharaki-kuerbis-karotten',
-  'pfannen-quesadillas', 'pasta-paprika-karotten-feta', 'milchreis-zimt-apfelmark',
-  'kartoffel-karotten-quiche', 'rote-linsen-bolognese', 'ofen-lachs-kartoffelbett',
-  'veggie-bauerneintopf', 'ruehrei-kartoffelstampf', 'warmer-griessbrei'
-].map((id, i) => [id, i]));
-photoTiles.set('kartoffel-karotten-suppe-vortag', photoTiles.get('kartoffel-karotten-cremesuppe'));
-photoTiles.set('kartoffel-karotten-gratin-mealprep', photoTiles.get('kartoffel-karotten-gratin'));
-photoTiles.set('karotten-fenchel-ofenrisotto-mealprep', photoTiles.get('karotten-fenchel-ofenrisotto'));
+// Pro Bilddatei neun Motive, zeilenweise ab Null. Die Zuordnung gilt auch
+// für eigene Fassungen. Importe mit neuer ID erkennen wir am vollständigen Titel.
+const photoTiles = new Map();
+const photoTitles = new Map();
+function photoKey(text) {
+  return slug(text).replace(/-/g, '').replace(/([aou])e/g, '$1');
+}
+[
+  [0, 'bananen-hafer-pancakes', 'Goldene Bananen-Hafer-Pancakes'],
+  [1, 'ofen-lachs-suesskartoffel-stampf', 'Ofen-Lachs mit Zitronen-Kräuter-Kruste & Süßkartoffel-Stampf'],
+  [2, 'suesskartoffel-roesti-taler', 'Süßkartoffel-Rösti-Taler mit geriebenem Apfel'],
+  [3, 'karotten-fenchel-ofenrisotto', 'Karotten-Fenchel-Ofen-Risotto mit Parmesan'],
+  [4, 'kartoffel-karotten-cremesuppe', 'Milde Kartoffel-Karotten-Cremesuppe mit Weißbrotwürfeln'],
+  [5, 'kartoffel-karotten-gratin', 'Butterweiches Kartoffel-Karotten-Gratin'],
+  [6, 'karotten-linsen-bolognese', 'Cremige Karotten-Linsen-Bolognese mit Nudeln'],
+  [7, 'apfel-bananen-pfanne', 'Gedünstete Apfel-Bananen-Pfanne mit Zwieback-Bröseln'],
+  [8, 'kritharaki-kuerbis-karotten', 'Milde Kritharaki mit Kürbis-Karotten-Soße'],
+  [10, 'pasta-paprika-karotten-feta', 'Pasta mit gerösteter Paprika-Karotten-Soße & Feta'],
+  [11, 'milchreis-zimt-apfelmark', 'Milchreis mit Zimt-Apfelmark'],
+  [13, 'rote-linsen-bolognese', 'Rote-Linsen-Bolognese mit Pasta'],
+  [14, 'ofen-lachs-kartoffelbett', 'Ofen-Lachs auf Kartoffelbett'],
+  [16, 'ruehrei-kartoffelstampf', 'Cremiges Rührei mit Kartoffelstampf'],
+  [17, 'warmer-griessbrei', 'Warmer Grießbrei mit Apfelmark'],
+  [18, 'kartoffel-karotten-suppe-vortag', 'Aufgewärmte Kartoffel-Karotten-Suppe vom Mittwoch'],
+  [19, 'kartoffel-karotten-gratin-mealprep', 'Kartoffel-Karotten-Gratin (Meal-Prep)'],
+  [20, 'karotten-fenchel-ofenrisotto-mealprep', 'Karotten-Fenchel-Ofen-Risotto (Meal-Prep)'],
+  [21, 'kartoffel-karotten-quiche', 'Bunte Kartoffel-Karotten-Quiche ohne Boden'],
+  [22, 'pfannen-quesadillas', 'Schnelle Pfannen-Quesadillas'],
+  [23, 'veggie-bauerneintopf', 'Veggie-Bauerneintopf'],
+].forEach(([tile, id, title]) => {
+  photoTiles.set(id, tile);
+  photoTitles.set(photoKey(title), tile);
+  photoTitles.set(photoKey(id), tile);
+});
 
 function recipePhoto({ id, title }) {
-  const i = photoTiles.get(id);
-  if (i === undefined || state.myIds[id]) { return ''; }
+  const tile = photoTiles.get(id) ?? photoTitles.get(photoKey(title));
+  const icon = dishIcon(title);
+  // Bei noch unbekannten Gerichten keine fremde Mahlzeit als Rezeptfoto ausgeben.
+  const i = tile ?? (icon === 'pasta' ? 26 : /apfel|birne|beere|obst|frucht/.test(norm(title)) ? 25 : 24);
   const pos = ['0.5%', '50%', '99.5%'];
-  return `<div class="rc-photo sheet-${1 + Math.floor(i / 9)}" style="--tile:${pos[i % 3]} ${pos[Math.floor(i / 3) % 3]}" aria-hidden="true">${ico(dishIcon(title))}</div>`;
+  const label = tile === undefined ? '<span class="rc-sample">Symbolbild</span>' : '';
+  return `<div class="rc-photo sheet-${1 + Math.floor(i / 9)}" style="--tile:${pos[i % 3]} ${pos[Math.floor(i / 3) % 3]}">${ico(icon)}${label}</div>`;
 }
 export function renderBook() {
   const grid = $('#bookGrid');

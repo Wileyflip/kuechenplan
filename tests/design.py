@@ -10,7 +10,7 @@ from playwright.async_api import async_playwright
 APP = Path(os.environ.get("APP_DIR", Path(__file__).resolve().parents[1]))
 LUNCH = "kartoffel-karotten-cremesuppe"
 DINNER = "kartoffel-karotten-gratin"
-SIZES = [(320, 568), (375, 667), (393, 852), (640, 760), (701, 915),
+SIZES = [(320, 568), (375, 667), (360, 740), (414, 736), (393, 852), (640, 760), (701, 915),
          (834, 1194), (901, 800), (1024, 768), (1194, 834)]
 
 

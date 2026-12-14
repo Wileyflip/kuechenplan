@@ -64,6 +64,7 @@ function mealHero(slot, id, changed, iso) {
       <button class="mh-edit" data-action="pick"${pick} aria-label="${label} ändern" title="Gericht ändern">${ico('edit')}</button>
     </div>
     <div class="meal-title">${esc(r.title)}</div>
+    ${recipePhoto(r, 'meal-photo')}
     <div class="meta-row">
       ${r.prepTime ? `<span>${ico('clock')}${r.prepTime} Min.</span>` : ''}
       ${r.servings ? `<span>${ico('users')}${servingsText(r)}</span>` : ''}
@@ -145,7 +146,8 @@ export function fitDashboard(view = state.view, previewTop) {
   if (!d) { return; }
   if (window.innerWidth <= 700) { d.style.minHeight = ''; return; }
   const top = previewTop ?? (d.getBoundingClientRect().top + window.scrollY);
-  d.style.minHeight = `${Math.max(420, window.innerHeight - top - 18)}px`;
+  // Beim Drehen passt der Browser die Höhe schon vor dem nächsten resize-Callback an.
+  d.style.minHeight = `max(420px, 100dvh - ${top + 18}px)`;
 }
 
 function editControls(key, cnt) {
@@ -265,7 +267,7 @@ function photoKey(text) {
 function knownId({ id, title }) {
   return photoTiles.has(id) ? id : idsByTitle.get(photoKey(title)) || id;
 }
-function recipePhoto(recipe) {
+function recipePhoto(recipe, className = 'rc-photo') {
   const { title } = recipe;
   const tile = photoTiles.get(knownId(recipe));
   const icon = dishIcon(title);
@@ -273,7 +275,7 @@ function recipePhoto(recipe) {
   const i = tile ?? (icon === 'pasta' ? 26 : /apfel|birne|beere|obst|frucht/.test(norm(title)) ? 25 : 24);
   const pos = ['0.5%', '50%', '99.5%'];
   const label = tile === undefined ? '<span class="rc-sample">Symbolbild</span>' : '';
-  return `<div class="rc-photo sheet-${1 + Math.floor(i / 9)}" style="--tile:${pos[i % 3]} ${pos[Math.floor(i / 3) % 3]}">${ico(icon)}${label}</div>`;
+  return `<div class="${className} sheet-${1 + Math.floor(i / 9)}" style="--tile:${pos[i % 3]} ${pos[Math.floor(i / 3) % 3]}">${ico(icon)}${label}</div>`;
 }
 // Nur die Darstellung bündeln. Wochenplan, Favoriten, Mengen und Einkaufslogik
 // verwenden immer die ID der tatsächlich ausgewählten Fassung.

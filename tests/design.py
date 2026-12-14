@@ -1,0 +1,135 @@
+"""Tagesansicht, Touchziele, Fotowahl und Ersatzsymbol bei neuen Rezepten."""
+import asyncio
+import datetime
+import os
+from pathlib import Path
+from urllib.parse import urlparse
+
+from playwright.async_api import async_playwright
+
+APP = Path(os.environ.get("APP_DIR", Path(__file__).resolve().parents[1]))
+LUNCH = "kartoffel-karotten-cremesuppe"
+DINNER = "kartoffel-karotten-gratin"
+SIZES = [(320, 568), (375, 667), (393, 852), (640, 760), (701, 915),
+         (834, 1194), (901, 800), (1024, 768), (1194, 834)]
+
+
+async def local(route):
+    url = urlparse(route.request.url)
+    if url.hostname != "localhost":
+        return await route.abort()
+    if url.path == "/plan.json":
+        return await route.fulfill(json={
+            "updated": "2026-12-14",
+            "recipes": [
+                {"id": LUNCH, "category": "mittag", "prepTime": 30, "servings": 3,
+                 "title": "Milde Kartoffel-Karotten-Cremesuppe mit Weißbrotwürfeln"},
+                {"id": DINNER, "category": "abend", "prepTime": 50, "servings": 3,
+                 "title": "Butterweiches Kartoffel-Karotten-Gratin"},
+                {"id": "milchreis-zimt-apfelmark", "title": "Milchreis"},
+                {"id": "neu", "title": "Ein neues Gericht ohne eigenes Bild"},
+            ],
+            "weekPlan": {"thursday": {"lunch": LUNCH, "dinner": DINNER}},
+        })
+    return await route.fulfill(path=APP / url.path.lstrip("/"))
+
+
+async def check(browser, hour):
+    page = await browser.new_page(viewport={"width": 393, "height": 852}, service_workers="block")
+    page.set_default_timeout(5000)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    await page.route("**/*", local)
+    await page.clock.install(time=datetime.datetime(2026, 12, 17, hour))
+    await page.goto("http://localhost/index.html")
+    await page.locator("[data-action=sync-hint-later]").click()
+    await page.locator(".tab[data-view=today]").click()
+    await page.locator(".meal-hero.lunch[data-action=cook]").wait_for()
+    assert await page.locator("html.theme-dark").count() == int(hour == 22)
+    assert await page.locator(".dp-day").evaluate("el => getComputedStyle(el).color") == "rgb(255, 255, 255)"
+    await page.locator(".dp-settings").click()
+    await page.locator("#syncModal").wait_for()
+    await page.keyboard.press("Escape")
+    await page.locator("#syncModal").wait_for(state="hidden")
+    await page.locator(".dp-timer").click()
+    await page.locator("#timerPanel").wait_for()
+    await page.keyboard.press("Escape")
+    await page.locator("#timerPanel").wait_for(state="hidden")
+    await page.locator(".dp-arrow[data-action=day-next]").click()
+    await page.locator(".dp-today").click()
+    assert await page.locator(".dp-day").inner_text() == "Donnerstag"
+
+    for width, height in SIZES:
+        await page.set_viewport_size({"width": width, "height": height})
+        issues = await page.evaluate("""() => {
+            const issues = [];
+            const rect = s => document.querySelector(s).getBoundingClientRect();
+            const bottom = innerWidth <= 700 ? rect('.tab-home .bi').top : innerHeight;
+            for (const e of document.querySelectorAll('.meal-title,.day-panel,.dp-info,.meal-hero')) {
+                const s = getComputedStyle(e);
+                if (e.matches('.meal-title')) {
+                    const range = document.createRange();
+                    range.selectNodeContents(e);
+                    const next = e.nextElementSibling.getBoundingClientRect();
+                    if (range.getBoundingClientRect().bottom > next.top) issues.push('Titel überdeckt Details');
+                }
+                if (e.scrollWidth > e.clientWidth+1 || (s.overflowY !== 'visible' && e.scrollHeight > e.clientHeight+1) ||
+                    (e.matches('.meal-title') && s.webkitLineClamp !== 'none')) issues.push(e.className);
+            }
+            if (rect('.dinner .btn').bottom > bottom) issues.push('Abendessen verdeckt');
+            for (const b of document.querySelectorAll('.day-panel button,.meal-hero button')) {
+                const r = b.getBoundingClientRect();
+                if (r.width && (r.width < 44 || r.height < 44)) issues.push(b.className);
+            }
+            return issues;
+        }""")
+        assert not issues, (width, height, issues)
+    await page.locator(".lunch .btn").click()
+    await page.locator("#cook [data-action=cook-close]").click()
+    await page.locator(".tab[data-view=book]").click()
+    assert not await page.locator(".rc-photo").count()
+    await page.locator("[data-v=photos]").click()
+    assert await page.locator(".rc-photo").count() == 3
+    assert await page.locator(".rc[data-id=neu] .rc-dish").count() == 1
+    assert await page.evaluate("""async () => {
+        const urls = [...document.querySelectorAll('.rc-photo')].map(e =>
+            getComputedStyle(e, '::before').backgroundImage.slice(5, -2));
+        for (const url of new Set(urls)) {
+            const image = new Image();
+            image.src = url;
+            await image.decode();
+            if (image.naturalWidth < 900) return false;
+        }
+        return new Set(urls).size === 2;
+    }""")
+    for width, height in SIZES:
+        await page.set_viewport_size({"width": width, "height": height})
+        await page.wait_for_function("""() =>
+            document.querySelector('.book-toolbar').getBoundingClientRect().top + 1 >=
+            document.querySelector('.topbar').getBoundingClientRect().bottom""")
+        assert await page.locator(".book-count").evaluate(
+            "el => el.scrollWidth <= el.clientWidth + 1 && el.getBoundingClientRect().right <= innerWidth"
+        ), width
+    await page.reload()
+    await page.locator(".tab[data-view=book]").click()
+    await page.locator('[data-v=photos][aria-pressed=true]').wait_for()
+    await page.locator(".rc-photo").first.wait_for()
+    await page.locator("[data-v=list]").click()
+    assert await page.locator(".rl-row").count() == 4
+    await page.locator("[data-v=grid]").click()
+    assert not await page.locator(".rc-photo").count()
+    assert not errors, errors
+    await page.close()
+
+
+async def main():
+    async with async_playwright() as pw:
+        browser = await pw.chromium.launch()
+        for hour in (10, 22):
+            await check(browser, hour)
+        await browser.close()
+    print("FEHLER: keine")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

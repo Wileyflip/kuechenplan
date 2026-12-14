@@ -19,4 +19,7 @@ run "Wochenplan und Einkauf" "FEHLER: keine" python3 tests/week.py
 run "Wischen und Scrollen" "FEHLER: keine" python3 tests/swipe.py
 run "Import und eigene Änderungen" "FEHLER: keine" python3 tests/imports.py
 run "Restegerichte und Wocheneinkauf" "FEHLER: keine" python3 tests/leftovers.py
+run "Tageskarten und Rezeptbilder" "FEHLER: keine" python3 tests/design.py
+run "Kochmodus auf Handy und Tablet" "FEHLER: keine" python3 tests/cook_layout.py
+run "Tagesauswahl und Kalender" "FEHLER: keine" python3 tests/shop_calendar.py
 exit $fail

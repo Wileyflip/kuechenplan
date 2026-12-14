@@ -218,6 +218,7 @@ const actions = {
   'ambient-exit': function () { exitAmbient(); },
   'ambient-start': function () { startAmbientNow(); },
   'amb-auto': function (el) { setAmbientAuto(+el.getAttribute('data-min')); },
+  'settings': function () { openSyncSettings(); },
   'sync-open': function () {
     openSyncSettings();
     // Noch nicht verbunden: direkt zum Verbinden-Feld springen
@@ -526,6 +527,14 @@ function bindEvents() {
   document.addEventListener('mousedown', onUserGesture, false);
   // Kochmodus: Zurück schließt ihn – aber nicht, wenn nur ein Fenster darüber geschlossen wurde
   window.addEventListener('popstate', () => { if (state.cookId && !(history.state && history.state.cook)) { hideCook(); } }, false);
+  // Die Navigation kann im Hochformat umbrechen. Auch ein laufender Timer ändert ihre Höhe.
+  const topbar = $('.topbar');
+  function measureTopbar() {
+    document.documentElement.style.setProperty('--topbar-height', `${Math.ceil(topbar.getBoundingClientRect().height)}px`);
+    fitDashboard();
+  }
+  measureTopbar();
+  new ResizeObserver(measureTopbar).observe(topbar);
   let fitT = null;
   function refit() { clearTimeout(fitT); fitT = setTimeout(fitDashboard, 120); }
   window.addEventListener('resize', refit, false);
@@ -546,15 +555,6 @@ function bindEvents() {
 /* =========================================================
    Start
    ========================================================= */
-// Einmaliger Hinweis am iPhone, wo die Einstellungen jetzt sind
-function pullHint() {
-  if (window.innerWidth > 700) { return; }
-  try {
-    if (localStorage.getItem('kueche.pullhint.v1')) { return; }
-    localStorage.setItem('kueche.pullhint.v1', '1');
-  } catch (e) { return; }
-  setTimeout(() => { toast('Tipp: Einstellungen – ganz oben nach unten ziehen.', 6000); }, 2500);
-}
 function init() {
   $$('[data-icon]').forEach(i => { i.outerHTML = ico(i.getAttribute('data-icon')); });
   if (!fsRequest) { $('#fsBtn').hidden = true; } else { updateFsUI(); }
@@ -573,7 +573,7 @@ function init() {
   }
   if (!shown) { rebuildRecipes(); state.loading = true; renderAll(); state.loading = false; }
 
-  bindEvents(); pullHint();
+  bindEvents();
   tickClock();setInterval(tickClock, 1000);
   renderTimerList();tickTimers();setInterval(tickTimers, 250);
   updateWakeUI();if (wakeWanted) { acquireWake(); }

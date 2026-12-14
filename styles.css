@@ -403,7 +403,7 @@ html:not(.theme-dark) .step:not(.done) .time-link,html:not(.theme-dark) .step.cu
 .recipe-title{font:inherit;text-align:left;overflow-wrap:anywhere}
 .rc-photo,.meal-photo{display:grid;place-items:center;color:var(--c-muted);position:relative;overflow:hidden;border-radius:13px;background:var(--c-soft)}
 .rc-photo{aspect-ratio:2/1}
-.meal-hero .meal-photo{margin:0 0 14px;flex:1 0 clamp(104px,14vh,165px);max-height:min(36vh,29vw,350px)}
+.meal-hero .meal-photo{margin:0 0 14px;--photo-min:clamp(104px,14vh,165px);flex:1 0 var(--photo-min);max-height:min(36vh,29vw,350px)}
 /* Zentrierter quadratischer Ausschnitt mit etwas Beschnitt gegen sichtbare Bildränder. */
 .rc-photo::before,.meal-photo::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;aspect-ratio:1;background-size:306% 306%;background-position:var(--tile)}
 .sheet-1::before{background-image:url("img/rezepte-1.webp")}
@@ -938,10 +938,25 @@ body.xmas .day-panel{background:var(--c-strip);background:radial-gradient(circle
   .dp-today{order:-1;flex:none;font-size:.83rem}
   .dp-today:disabled{display:none}
 }
+/* Beide Tageskarten teilen die Zeilen für Kopf, Titel, Foto, Angaben und Kochtaste. */
+@supports (grid-template-rows:subgrid){
+  @media (min-width:621px){
+    .today-top{display:grid;grid-template-columns:max(220px,26%) repeat(2,minmax(0,1fr));column-gap:16px;--meal-rows:auto auto 1fr auto auto;grid-template-rows:var(--meal-rows)}
+    .day-panel{width:auto;grid-row:span 5}
+    .today-top > .meal-hero{margin-left:0;grid-row:span 5}
+    .meal-hero:not(.empty){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid}
+    .meal-hero:not(.empty) .meal-title{align-self:center}
+    .meal-hero .meal-photo{min-height:var(--photo-min)}
+  }
+  @media (min-width:621px) and (max-width:900px){
+    .today-top{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto var(--meal-rows)}
+    .day-panel{grid-row:auto;grid-column:1/-1}
+  }
+}
 @media (min-width:621px) and (max-width:1070px) and (max-height:850px){
   .meal-hero{padding:9px 13px 12px}
   .meal-title{font-size:1.32rem;margin:5px 0 9px}
-  .meal-hero .meal-photo{flex-basis:clamp(86px,11vh,106px);margin-bottom:9px}
+  .meal-hero .meal-photo{--photo-min:clamp(86px,11vh,106px);margin-bottom:9px}
   .meal-hero .meta-row{font-size:.77rem;gap:4px 8px}
   .meal-hero .btn.xl{min-height:52px;margin-top:8px}
 }

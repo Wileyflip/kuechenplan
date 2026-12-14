@@ -169,6 +169,28 @@ async def check(browser, hour):
     assert await page.locator(".rl-row").count() == 5
     await page.locator("[data-v=grid]").click()
     assert not await page.locator(".rc-photo").count()
+
+    # Ein kurzer Mittagstitel neben einem langen Abendtitel darf die Fotos nicht versetzen.
+    await page.evaluate("""async () => {
+        const {importData} = await import('./js/planner.js');
+        const recipes = [
+            {id: 'milchreis-zimt-apfelmark', title: 'Milchreis mit Zimt-Apfelmark'},
+            {id: 'blumenkohl-kartoffel-suppe', title: 'Cremige Blumenkohl-Kartoffel-Suppe mit Backerbsen (doppelte Menge)'}
+        ];
+        const thursday = {lunch: recipes[0].id, dinner: recipes[1].id};
+        if (!importData(JSON.stringify({recipes, weeks: {'2026-W51': {thursday}}}))) throw Error('Import fehlgeschlagen');
+    }""")
+    await page.locator(".tab[data-view=today]").click()
+    await page.locator(".dinner[data-id=blumenkohl-kartoffel-suppe] .meal-photo").wait_for()
+    for width, height in [*SIZES, (2008, 1140)]:
+        if width < 621:
+            continue
+        await page.set_viewport_size({"width": width, "height": height})
+        edges = await page.locator(".meal-hero .meal-photo").evaluate_all("""els => els.map(el => {
+            const {top, bottom} = el.getBoundingClientRect();
+            return [top, bottom];
+        })""")
+        assert len(edges) == 2 and all(abs(a - b) <= 1 for a, b in zip(*edges)), (width, height, edges)
     assert not errors, errors
     await page.close()
 

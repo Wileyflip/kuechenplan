@@ -217,7 +217,7 @@ function bookView() {
 // Pro Bilddatei neun Motive, zeilenweise ab Null. Die Zuordnung gilt auch
 // für eigene Fassungen. Importe mit neuer ID erkennen wir am vollständigen Titel.
 const photoTiles = new Map();
-const photoTitles = new Map();
+const idsByTitle = new Map();
 function photoKey(text) {
   return slug(text).replace(/-doppelte-menge$/, '').replace(/-und-/g, '-')
     .replace(/-vom-(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\b/, '-vom-vortag')
@@ -257,12 +257,17 @@ function photoKey(text) {
   [35, 'unterwegs-box-pizzaschnecken', 'Unterwegs-Box: Blätterteig-Pizzaschnecken mit Gurkensticks & Obst'],
 ].forEach(([tile, id, title]) => {
   photoTiles.set(id, tile);
-  photoTitles.set(photoKey(title), tile);
-  photoTitles.set(photoKey(id), tile);
+  idsByTitle.set(photoKey(title), id);
+  idsByTitle.set(photoKey(id), id);
 });
 
-function recipePhoto({ id, title }) {
-  const tile = photoTiles.get(id) ?? photoTitles.get(photoKey(title));
+// Beim Import können dieselben Gerichte andere IDs erhalten.
+function knownId({ id, title }) {
+  return photoTiles.has(id) ? id : idsByTitle.get(photoKey(title)) || id;
+}
+function recipePhoto(recipe) {
+  const { title } = recipe;
+  const tile = photoTiles.get(knownId(recipe));
   const icon = dishIcon(title);
   // Bei noch unbekannten Gerichten keine fremde Mahlzeit als Rezeptfoto ausgeben.
   const i = tile ?? (icon === 'pasta' ? 26 : /apfel|birne|beere|obst|frucht/.test(norm(title)) ? 25 : 24);
@@ -273,12 +278,47 @@ function recipePhoto({ id, title }) {
 // Nur die Darstellung bündeln. Wochenplan, Favoriten, Mengen und Einkaufslogik
 // verwenden immer die ID der tatsächlich ausgewählten Fassung.
 const variantChoice = new Map();
-function variantBase(id) { return id.replace(/[-_]meal[-_]?prep$/i, ''); }
-function groupRecipes(recipes) {
+const reheatedFrom = new Map([
+  ['kartoffel-karotten-suppe-vortag', 'kartoffel-karotten-cremesuppe'],
+  ['blumenkohl-kartoffel-suppe-vortag', 'blumenkohl-kartoffel-suppe'],
+  ['mais-zucchini-taler-vortag', 'mais-zucchini-taler']
+]);
+
+function recipeVariants(recipes) {
+  // Nur eindeutig vorhandene Grundrezepte verbinden. Aus Resten kann auch ein
+  // anderes Gericht werden (z. B. Rösti aus Stampf), daher genügt leftoverFrom allein nicht.
+  const byId = new Map();
+  const byTitle = new Map();
+  const remember = (map, key, r) => map.set(key, map.has(key) ? null : r);
+  recipes.forEach(r => {
+    remember(byId, knownId(r), r);
+    remember(byTitle, slug(r.title).replace(/-doppelte-menge$/, ''), r);
+  });
+  const variants = new Map();
+  for (const r of recipes) {
+    const id = knownId(r);
+    const standard = id.replace(/[-_]meal[-_]?prep$/i, '');
+    const prep = standard !== id;
+    let base = byId.get(prep ? standard : reheatedFrom.get(id));
+    if (!base && !prep) {
+      // Weitere Importe nur bei passendem Gericht und ausdrücklichem Aufwärmhinweis.
+      const title = slug(r.title);
+      const fresh = title.replace(/^aufgewae?rmt(?:e|er|es)?-/, '')
+        .replace(/-vom-(?:vortag|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\b/, '')
+        .replace(/-aufwae?rmen$/, '');
+      if (fresh && fresh !== title) { base = byTitle.get(fresh); }
+    }
+    if (base && base !== r) {
+      variants.set(r.id, { base: base.id, label: prep ? 'Meal-Prep' : 'Aufwärmen' });
+    }
+  }
+  return variants;
+}
+
+function groupRecipes(recipes, variants) {
   const groups = new Map();
   recipes.forEach(r => {
-    const base = variantBase(r.id);
-    const key = state.recipes[base] ? base : r.id;
+    const key = variants.get(r.id)?.base || r.id;
     if (!groups.has(key)) { groups.set(key, []); }
     groups.get(key).push(r);
   });
@@ -289,14 +329,20 @@ export function chooseVariant(select) {
   variantChoice.set(base, select.value);
   renderBook();
   const next = $$('.recipe-variant').find(el => el.dataset.base === base);
-  if (next) { next.focus({ preventScroll: true }); }
+  if (next) {
+    next.focus({ preventScroll: true });
+    // Listenzeilen können beim Wechsel von Abend auf Mittag die Rubrik wechseln.
+    const box = next.getBoundingClientRect();
+    if (box.top < $('.book-toolbar').getBoundingClientRect().bottom || box.bottom > window.innerHeight - 90) {
+      next.scrollIntoView({ block: 'center' });
+    }
+  }
 }
-function variantPicker(r, groups, compact = false) {
-  const base = variantBase(r.id);
-  const options = groups.get(base);
-  if (!options || options.length < 2) { return ''; }
+function variantPicker(r, base, options, variants, compact) {
+  if (options.length < 2) { return ''; }
+  const reheat = options.some(item => variants.get(item.id)?.label === 'Aufwärmen');
   const labels = options.map(item => {
-    const name = item.id === base ? 'Standard' : 'Meal-Prep';
+    const name = variants.get(item.id)?.label || (reheat ? 'Frisch kochen' : 'Standard');
     const label = compact ? name : [name, servingsText(item)].filter(Boolean).join(' · ');
     return `<option value="${esc(item.id)}"${item.id === r.id ? ' selected' : ''}>${esc(label)}</option>`;
   });
@@ -323,12 +369,13 @@ export function renderBook() {
   const q = norm(state.query.trim()).replace(/meal[ -]?prep/g, 'mealprep');
   const words = q ? q.split(/\s+/) : [];
   const all = recipeList();
+  const variants = recipeVariants(all);
   const matches = all.filter(r => {
     if (state.filter === 'quick' && !(r.category === 'mittag' || (r.prepTime && r.prepTime <= 20))) { return false; }
     if (state.filter === 'dinner' && r.category !== 'abend') { return false; }
     if (state.filter === 'fav' && favs.indexOf(r.id) < 0) { return false; }
     if (words.length) {
-      const hay = norm([r.title, catLabel(r.category)].concat(r.ingredients.map(x => x.name)).join(' ')).replace(/meal[ -]?prep/g, 'mealprep');
+      const hay = norm([r.title, catLabel(r.category), variants.get(r.id)?.label].concat(r.ingredients.map(x => x.name)).join(' ')).replace(/meal[ -]?prep/g, 'mealprep');
       for (let w = 0; w < words.length; w++) { if (hay.indexOf(words[w]) < 0) { return false; } }
     }
     return true;
@@ -345,13 +392,16 @@ export function renderBook() {
     return a.title < b.title ? -1 : a.title > b.title ? 1 : 0;
   });
 
-  const groups = groupRecipes(matches);
+  const groups = groupRecipes(matches, variants);
+  const pickers = new Map();
   const list = Array.from(groups, ([base, options]) => {
     const scheduled = options.find(r => pos[r.id]);
     options.sort((a, b) => Number(b.id === base) - Number(a.id === base));
-    return options.find(r => r.id === variantChoice.get(base)) || scheduled || options[0];
+    const selected = options.find(r => r.id === variantChoice.get(base)) || scheduled || options[0];
+    pickers.set(selected.id, variantPicker(selected, base, options, variants, view === 'list'));
+    return selected;
   });
-  const total = groupRecipes(all).size;
+  const total = groupRecipes(all, variants).size;
   const extra = matches.length - list.length;
   const count = list.length === total ? `${total} ${total === 1 ? 'Gericht' : 'Gerichte'}` :
     `${list.length} von ${total} ${total === 1 ? 'Gericht' : 'Gerichten'}`;
@@ -361,19 +411,19 @@ export function renderBook() {
     grid.innerHTML = `<div class="empty-state">${state.filter === 'fav' && !q ? 'Noch keine Favoriten – tippe auf den Stern bei einem Rezept.' : 'Keine passenden Rezepte gefunden.'}</div>`;
     return;
   }
-  if (view === 'list') { grid.innerHTML = bookListHTML(list, pos, favs, groups); return; }
+  if (view === 'list') { grid.innerHTML = bookListHTML(list, pos, favs, pickers); return; }
   grid.innerHTML = list.map(r => {
     const p = pos[r.id];
     const lc = lastCooked(r.id);
     const fav = favs.includes(r.id);
     const photo = view === 'photos' ? recipePhoto(r) : '';
-    const picker = variantPicker(r, groups);
+    const picker = pickers.get(r.id);
     return `<div class="rc ${catClass(r.category)}" data-action="cook" data-id="${esc(r.id)}" data-long="sched">${photo}<div class="rc-top">${photo ? '' : `<span class="rc-dish">${ico(dishIcon(r.title))}</span>`}<span class="badge ${catClass(r.category)}">${esc(catLabel(r.category))}</span>${state.myIds[r.id] ? '<span class="badge archive">eigenes</span>' : !state.currentIds[r.id] ? '<span class="badge archive">Archiv</span>' : ''}<button class="rc-plan" data-action="sched" data-id="${esc(r.id)}" aria-label="Einplanen" title="Einplanen">${bi('calendarPlus')}</button><button class="fav${fav ? ' on' : ''}" data-action="fav" data-id="${esc(r.id)}" aria-pressed="${fav}" aria-label="Favorit">${bi('star')}</button></div><h3><button class="recipe-title">${esc(r.title)}</button></h3>${picker}<div class="rc-meta">${r.prepTime ? `<span>${ico('clock')}${r.prepTime} Min.</span>` : ''}${r.servings && !picker ? `<span>${ico('users')}${servingsText(r)}</span>` : ''}<span>${ico('list')}${r.ingredients.length} ${r.ingredients.length === 1 ? 'Zutat' : 'Zutaten'}</span></div><div class="rc-foot">${p ? `<span class="where">${ico('calendar')}${p.map(x => x.text).join(', ')}</span>` : ''}${lc ? `<span class="cooked">${ico('check')}zuletzt gekocht ${fmtShort(lc)}</span>` : ''}</div></div>`;
   }).join('');
 }
 
 // Liste: nach Mahlzeit gruppiert, innerhalb alphabetisch – kompakt zum Durchsehen
-function bookListHTML(list, pos, favs, groups) {
+function bookListHTML(list, pos, favs, pickers) {
   const categories = [['mittag', 'Mittag'], ['abend', 'Abend'], ['', 'Sonstiges']];
   let html = '';
   categories.forEach(g => {
@@ -388,7 +438,7 @@ if (r.prepTime) { meta.push(`${r.prepTime} Min.`); }
 if (r.servings) { meta.push(servingsText(r)); }
 meta.push(`${r.ingredients.length} ${r.ingredients.length === 1 ? 'Zutat' : 'Zutaten'}`);
 if (lc) { meta.push(`zuletzt ${fmtShort(lc)}`); }
-return `<div class="rl-row ${catClass(r.category)}" data-action="cook" data-id="${esc(r.id)}" data-long="sched"><span class="rc-dish">${ico(dishIcon(r.title))}</span><div class="rl-main"><b><button class="recipe-title">${esc(r.title)}</button></b><small>${esc(meta.join(' · '))}${p ? ` · <span class="where">${esc(p.map(x => x.text).join(', '))}</span>` : ''}${state.myIds[r.id] ? ' · <span class="badge archive">eigenes</span>' : !state.currentIds[r.id] ? ' · <span class="badge archive">Archiv</span>' : ''}</small>${variantPicker(r, groups, true)}</div><button class="rc-plan" data-action="sched" data-id="${esc(r.id)}" aria-label="Einplanen" title="Einplanen">${bi('calendarPlus')}</button><button class="fav${fav ? ' on' : ''}" data-action="fav" data-id="${esc(r.id)}" aria-pressed="${fav}" aria-label="Favorit">${bi('star')}</button></div>`;
+return `<div class="rl-row ${catClass(r.category)}" data-action="cook" data-id="${esc(r.id)}" data-long="sched"><span class="rc-dish">${ico(dishIcon(r.title))}</span><div class="rl-main"><b><button class="recipe-title">${esc(r.title)}</button></b><small>${esc(meta.join(' · '))}${p ? ` · <span class="where">${esc(p.map(x => x.text).join(', '))}</span>` : ''}${state.myIds[r.id] ? ' · <span class="badge archive">eigenes</span>' : !state.currentIds[r.id] ? ' · <span class="badge archive">Archiv</span>' : ''}</small>${pickers.get(r.id)}</div><button class="rc-plan" data-action="sched" data-id="${esc(r.id)}" aria-label="Einplanen" title="Einplanen">${bi('calendarPlus')}</button><button class="fav${fav ? ' on' : ''}" data-action="fav" data-id="${esc(r.id)}" aria-pressed="${fav}" aria-label="Favorit">${bi('star')}</button></div>`;
 }).join('')}</div></section>`;
   });
   return html;

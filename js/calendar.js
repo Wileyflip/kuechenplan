@@ -80,10 +80,11 @@ export function weekRangeShort(mon) {
   return `${mon.getDate()}.${mon.getMonth() === sun.getMonth() ? '' : `${mon.getMonth() + 1}.`}–${sun.getDate()}.${sun.getMonth() + 1}.`;
 }
 
-export function weekRangeText(mon) {
+export function weekRangeText(mon, withYear = true) {
   const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
-  if (mon.getMonth() === sun.getMonth()) { return `${mon.getDate()}.–${sun.getDate()}. ${MONTHS[sun.getMonth()]} ${sun.getFullYear()}`; }
-  if (mon.getFullYear() === sun.getFullYear()) { return `${mon.getDate()}. ${MONTHS_SHORT[mon.getMonth()]} – ${sun.getDate()}. ${MONTHS_SHORT[sun.getMonth()]} ${sun.getFullYear()}`; }
+  const year = withYear ? ` ${sun.getFullYear()}` : '';
+  if (mon.getMonth() === sun.getMonth()) { return `${mon.getDate()}.–${sun.getDate()}. ${MONTHS[sun.getMonth()]}${year}`; }
+  if (mon.getFullYear() === sun.getFullYear()) { return `${mon.getDate()}. ${MONTHS_SHORT[mon.getMonth()]} – ${sun.getDate()}. ${MONTHS_SHORT[sun.getMonth()]}${year}`; }
   return `${mon.getDate()}. ${MONTHS_SHORT[mon.getMonth()]} ${mon.getFullYear()} – ${sun.getDate()}. ${MONTHS_SHORT[sun.getMonth()]} ${sun.getFullYear()}`;
 }
 
@@ -108,7 +109,10 @@ export function renderCal() {
     for (let i = 0; i < 7; i++) {
       const iso = addDaysISO(monIso, i);
       const evs = eventsOn(iso);
-      body += `<div class="cal-day${iso === today ? ' is-today' : ''}${iso < today ? ' is-past' : ''}"><div class="cd-head"><span class="cd-name">${MONTH_WD[i]}</span><span class="cd-date">${fmtShort(iso)}</span>${iso === today ? '<span class="wd-today">Heute</span>' : ''}</div><div class="cd-list">${evs.length ? evs.map(chipEvHTML).join('') : '<div class="cd-none">–</div>'}</div><button class="cd-add" data-action="ev-new" data-date="${iso}" aria-label="Termin am ${fmtShort(iso)} hinzufügen">${bi('plus')}</button></div>`;
+      body += `<div class="cal-day${iso === today ? ' is-today' : ''}${iso < today ? ' is-past' : ''}">
+        <div class="cd-head"><span class="cd-name">${MONTH_WD[i]}</span><span class="cd-date">${fmtShort(iso)}</span>${iso === today ? '<span class="cd-today">Heute</span>' : ''}</div>
+        <div class="cd-list">${evs.map(chipEvHTML).join('')}</div>
+        <button class="cd-add" data-action="ev-new" data-date="${iso}" aria-label="Termin am ${fmtShort(iso)} hinzufügen">${bi('plus')}</button></div>`;
     }
     body += '</div>';
     const upcoming = getEvents().filter(e => e.date >= today).sort(evCompare).slice(0, 40);
@@ -131,7 +135,8 @@ export function renderCal() {
       const ciso = isoDate(cursor);
       const cevs = eventsOn(ciso);
       const out = cursor.getMonth() !== m;
-      body += `<button class="cm-cell${out ? ' out' : ''}${ciso === today ? ' today' : ''}${ciso === c.selected ? ' sel' : ''}" data-action="cal-select" data-date="${ciso}"><span class="cm-num">${cursor.getDate()}</span>${cevs.slice(0, 3).map(e => `<span class="cm-ev${e.done ? ' done' : ''}"><span class="dot${colorCls(e.color)}"></span>${e.time ? `${esc(evTimeText(e))} ` : ''}${esc(e.title)}</span>`).join('')}${cevs.length > 3 ? `<span class="cm-more">+${cevs.length - 3} weitere</span>` : ''}</button>`;
+      const count = `${cevs.length} Termin${cevs.length === 1 ? '' : 'e'}`;
+      body += `<button class="cm-cell${out ? ' out' : ''}${ciso === today ? ' today' : ''}${ciso === c.selected ? ' sel' : ''}" data-action="cal-select" data-date="${ciso}" aria-label="${esc(dayLabel(ciso))}, ${count}" aria-pressed="${ciso === c.selected}"><span class="cm-num">${cursor.getDate()}</span>${cevs.slice(0, 3).map(e => `<span class="cm-ev${e.done ? ' done' : ''}"><span class="dot${colorCls(e.color)}"></span>${e.time ? `${esc(evTimeText(e))} ` : ''}${esc(e.title)}</span>`).join('')}${cevs.length > 3 ? `<span class="cm-more">+${cevs.length - 3} weitere</span>` : ''}</button>`;
       cursor.setDate(cursor.getDate() + 1);
       if (cursor.getDay() === 1) { body += '</div>'; }
     }

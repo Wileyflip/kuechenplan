@@ -46,7 +46,7 @@ function linkTimes(text, r, i) {
     let v = parseFloat(a.replace(',', '.'));
     if (/^(std|stunde)/i.test(u)) { v = v * 60; }
     const label = `${shortTitle(r.title)} · Schritt ${i + 1}`;
-    return `<button class="time-link" data-action="step-timer" data-min="${v}" data-label="${esc(label)}">${ico('timer')}${m}</button>`;
+    return `<button class="time-link" data-action="step-timer" aria-label="Timer für ${m} starten" data-min="${v}" data-label="${esc(label)}">${ico('timer')}${m}</button>`;
   });
 }
 
@@ -73,7 +73,17 @@ export function openCook(id) {
   const fav = isFav(id);
   const el = $('#cook');
   el.innerHTML =
-    `<div class="cook-head"><button class="btn back" data-action="cook-close">${bi('chevL', 'Zurück')}</button><div class="cook-title"><div class="eyebrow">${esc(catLabel(r.category))}${r.prepTime ? ` · ${ico('clock')} ${r.prepTime} Min.` : ''}${r.servings ? ` · ${ico('users')} ${servingsText(r)}` : ''}${!state.currentIds[id] ? ' · Archiv' : ''}</div><h2 title="${esc(r.title)}">${esc(r.title)}</h2></div><div class="cook-actions"><button class="fav${fav ? ' on' : ''}" data-action="fav" data-id="${esc(id)}" aria-pressed="${fav}" aria-label="Favorit">${bi('star')}</button><button class="btn soft" data-action="rec-edit" data-id="${esc(id)}"><span class="bi">${ico('edit')}<span class="hide-sm">Bearbeiten</span></span></button><button class="btn soft" data-action="cook-reset"><span class="bi">${ico('undo')}<span class="hide-sm">Zurücksetzen</span></span></button><button class="btn primary" id="cookDoneBtn" data-action="cook-done"></button></div></div><div class="cook-body"><div class="cook-col cook-ing"><div class="col-head"><h3>Zutaten</h3><div class="seg" role="group" aria-label="Portionen">${[1, 1.5, 2].map(f => `<button data-action="factor" data-f="${f}">${fmtFactor(f)}</button>`).join('')}</div></div><div class="factor-note" id="factorNote"></div><ul class="ing-list" id="ingList"></ul><div class="col-foot" id="ingCount"></div></div><div class="cook-col cook-steps"><div class="col-head"><h3>Zubereitung</h3><span class="muted" id="stepCount"></span></div><ol class="step-list" id="stepList"></ol><div id="stepFinish"></div></div></div>`;
+    `<div class="cook-head">
+      <button class="btn back" data-action="cook-close">${bi('chevL', 'Zurück')}</button>
+      <div class="cook-title"><div class="eyebrow">${esc(catLabel(r.category))}${r.prepTime ? ` · ${ico('clock')} ${r.prepTime} Min.` : ''}${r.servings ? ` · ${ico('users')} ${servingsText(r)}` : ''}${!state.currentIds[id] ? ' · Archiv' : ''}</div><h2 title="${esc(r.title)}">${esc(r.title)}</h2></div>
+      <div class="cook-actions">
+        <button class="fav${fav ? ' on' : ''}" data-action="fav" data-id="${esc(id)}" aria-pressed="${fav}" aria-label="Favorit">${bi('star')}</button>
+        <button class="btn soft" data-action="rec-edit" aria-label="Rezept bearbeiten" title="Rezept bearbeiten" data-id="${esc(id)}"><span class="bi">${ico('edit')}<span class="hide-sm">Bearbeiten</span></span></button>
+        <button class="btn soft" data-action="cook-reset" aria-label="Häkchen zurücksetzen" title="Häkchen zurücksetzen"><span class="bi">${ico('undo')}<span class="hide-sm">Zurücksetzen</span></span></button>
+        <button class="btn primary" id="cookDoneBtn" data-action="cook-done" aria-label="Heute gekocht" title="Heute gekocht"></button>
+      </div>
+    </div>
+    <div class="cook-body"><div class="cook-col cook-ing"><div class="col-head"><h3>Zutaten</h3><div class="seg" role="group" aria-label="Portionen">${[1, 1.5, 2].map(f => `<button data-action="factor" data-f="${f}">${fmtFactor(f)}</button>`).join('')}</div></div><div class="factor-note" id="factorNote"></div><ul class="ing-list" id="ingList"></ul><div class="col-foot" id="ingCount"></div></div><div class="cook-col cook-steps"><div class="col-head"><h3>Zubereitung</h3><span class="muted" id="stepCount"></span></div><ol class="step-list" id="stepList"></ol><div id="stepFinish"></div></div></div>`;
   el.hidden = false;
   document.body.classList.add('cook-open');
   renderCookIngredients(); renderCookSteps(); updateCookDone();
@@ -98,7 +108,11 @@ function renderCookIngredients() {
     const on = p.ing.includes(i);
     return `<li><button class="ing${on ? ' done' : ''}" data-action="ing" data-i="${i}" aria-pressed="${on}"><span class="bi start"><span class="box">${ico('check')}</span><span class="ing-text">${q ? `<span class="qty">${esc(q)}</span>` : ''}${esc(ing.name)}${ing.note ? ` <span class="note">(${esc(ing.note)})</span>` : ''}</span></span></button></li>`;
   }).join('') || '<li class="muted">Keine Zutaten hinterlegt.</li>';
-  $$('#cook .seg button').forEach(b => { setClass(b, 'active', +b.getAttribute('data-f') === p.factor); });
+  $$('#cook .seg button').forEach(b => {
+    const active = +b.dataset.f === p.factor;
+    setClass(b, 'active', active);
+    b.setAttribute('aria-pressed', String(active));
+  });
   const sv = servingsText(r, p.factor);
   const hhl = r.scaledFrom && household() && household().label;
   $('#factorNote').textContent = sv
@@ -128,7 +142,7 @@ function updateCookDone() {
   if (!b || !state.cookId) { return; }
   const on = cookedOn(state.cookId, todayISO());
   b.className = `btn ${on ? 'cooked' : 'primary'}`;
-  b.innerHTML = `<span class="bi">${ico('check')}<span class="hide-sm">${on ? 'Heute gekocht' : 'Gekocht'}</span></span>`;
+  b.innerHTML = bi('check', on ? '<span class="hide-sm">Heute </span>gekocht' : 'Gekocht');
   b.setAttribute('aria-pressed', on ? 'true' : 'false');
 }
 

@@ -51,15 +51,27 @@ function mealHero(slot, id, changed, iso) {
   const chg = changed ? '<span class="meal-change">Angepasst</span>' : '';
   const pick = ` data-date="${iso}" data-slot="${slot}"`;
   if (!id) {
-    return `<div class="meal-hero ${slot} empty" data-action="pick"${pick}><div class="meal-label">${icon}${label}${chg}</div><div class="meal-title">Nichts geplant</div><span class="btn soft xl">${bi('plus', 'Gericht auswählen')}</span></div>`;
+    return `<div class="meal-hero ${slot} empty" data-action="pick"${pick}><div class="meal-label">${icon}${label}${chg}</div><div class="meal-title">Nichts geplant</div><button class="btn soft xl">${bi('plus', 'Gericht auswählen')}</button></div>`;
   }
   const r = state.recipes[id];
   if (!r) {
-    return `<div class="meal-hero ${slot} empty" data-action="pick"${pick}><div class="meal-label">${icon}${label}</div><div class="meal-title">Rezept nicht gefunden</div><p class="muted">ID „${esc(id)}“ fehlt.</p><span class="btn soft xl">${bi('edit', 'Anderes Gericht wählen')}</span></div>`;
+    return `<div class="meal-hero ${slot} empty" data-action="pick"${pick}><div class="meal-label">${icon}${label}</div><div class="meal-title">Rezept nicht gefunden</div><p class="muted">ID „${esc(id)}“ fehlt.</p><button class="btn soft xl">${bi('edit', 'Anderes Gericht wählen')}</button></div>`;
   }
   const done = cookedOn(id, iso);
-  const dish = dishIcon(r.title);
-  return `<div class="meal-hero ${slot}" data-action="cook" data-id="${esc(id)}" data-long="pick"${pick}><div class="meal-top"><div class="meal-label">${icon}${label}${chg}</div><span class="mh-top-right"><button class="mh-edit" data-action="pick"${pick} aria-label="Gericht ändern" title="Gericht ändern">${ico('edit')}</button><span class="mh-dish">${ico(dish)}</span></span></div><div class="meal-title">${esc(r.title)}</div><div class="meta-row">${r.prepTime ? `<span>${ico('clock')}${r.prepTime} Min.</span>` : ''}${r.servings ? `<span>${ico('users')}${servingsText(r)}</span>` : ''}<span>${ico('list')}${r.ingredients.length} Zutaten</span>${done ? `<span class="ok">${ico('check')}gekocht</span>` : ''}</div><span class="btn ${btnClass} xl">${bi('pot', 'Jetzt kochen')}</span><span class="mh-water">${ico(dish)}</span></div>`;
+  return `<div class="meal-hero ${slot}" data-action="cook" data-id="${esc(id)}" data-long="pick"${pick}>
+    <div class="meal-top">
+      <div class="meal-label">${icon}${label}${chg}</div>
+      <button class="mh-edit" data-action="pick"${pick} aria-label="${label} ändern" title="Gericht ändern">${ico('edit')}</button>
+    </div>
+    <div class="meal-title">${esc(r.title)}</div>
+    <div class="meta-row">
+      ${r.prepTime ? `<span>${ico('clock')}${r.prepTime} Min.</span>` : ''}
+      ${r.servings ? `<span>${ico('users')}${servingsText(r)}</span>` : ''}
+      <span class="ingredient-count">${ico('list')}${r.ingredients.length} Zutaten</span>
+      ${done ? `<span class="ok">${ico('check')}gekocht</span>` : ''}
+    </div>
+    <button class="btn ${btnClass} xl" aria-label="Jetzt kochen – ${esc(r.title)}">${bi('pot', 'Jetzt kochen')}</button>
+  </div>`;
 }
 
 function weekMeal(day, slot, edit) {
@@ -104,7 +116,26 @@ export function renderToday() {
   const date = dateOf(key, i);
   const iso = isoDate(date);
   const rel = iso === today ? 'Heute' : iso === addDaysISO(today, 1) ? 'Morgen' : iso === addDaysISO(today, -1) ? 'Gestern' : '';
-  const html = `<div class="today-top"><div class="day-panel"><div><div class="dp-eyebrow">${rel ? `<span class="dp-rel">${rel}</span>` : ''}KW ${isoWeek(date)}<button class="dp-timer" data-action="timer-open" aria-label="Küchen-Timer">${bi('timer')}</button></div><h1 class="dp-day">${d.long}</h1><div class="dp-date">${fmtLong(date)}</div></div><div class="dp-nav"><button class="dp-arrow" data-action="day-prev" aria-label="Vorheriger Tag">${bi('chevL')}</button><button class="dp-today" data-action="day-today"${iso === today ? ' disabled' : ''}>${bi('', 'Heute')}</button><button class="dp-arrow" data-action="day-next" aria-label="Nächster Tag">${bi('chevR')}</button></div></div>${mealHero('lunch', week[i].lunch, week[i].changed.lunch, iso)}${mealHero('dinner', week[i].dinner, week[i].changed.dinner, iso)}</div><div class="today-row2">${todayEventsHTML()}${quoteCardHTML()}</div>${wxCardHTML()}`;
+  const html = `<div class="today-top">
+    <div class="day-panel">
+      <div class="dp-info">
+        <div class="dp-eyebrow">${rel ? `<span class="dp-rel">${rel}</span>` : ''}KW ${isoWeek(date)}</div>
+        <h1 class="dp-day">${d.long}</h1>
+        <div class="dp-date">${fmtLong(date)}</div>
+      </div>
+      <div class="dp-tools">
+        <button class="dp-timer" data-action="timer-open" aria-label="Küchen-Timer">${bi('timer')}</button>
+        <button class="dp-settings" data-action="settings" aria-label="Einstellungen">${bi('gear')}</button>
+      </div>
+      <div class="dp-nav">
+        <button class="dp-arrow" data-action="day-prev" aria-label="Vorheriger Tag">${bi('chevL')}</button>
+        <button class="dp-today" data-action="day-today" aria-label="Zurück zu heute"${iso === today ? ' disabled' : ''}>${bi('', 'Heute')}</button>
+        <button class="dp-arrow" data-action="day-next" aria-label="Nächster Tag">${bi('chevR')}</button>
+      </div>
+    </div>
+    ${mealHero('lunch', week[i].lunch, week[i].changed.lunch, iso)}
+    ${mealHero('dinner', week[i].dinner, week[i].changed.dinner, iso)}
+  </div><div class="today-row2">${todayEventsHTML()}${quoteCardHTML()}</div>${wxCardHTML()}`;
   el.innerHTML = `<div class="dash" id="dash">${html}</div>`;
   fitDashboard();
 }
@@ -178,12 +209,39 @@ export function renderWeekPage(edit) {
 /* =========================================================
    Ansicht: Rezeptbuch
    ========================================================= */
-function bookView() { return store.get(LS.bookView, 'grid') === 'list' ? 'list' : 'grid'; }
+function bookView() {
+  const view = store.get(LS.bookView, 'grid');
+  return ['list', 'photos'].includes(view) ? view : 'grid';
+}
+
+// Je neun Motive in einer lokalen Bilddatei, zeilenweise. Fremde IDs behalten das Gerichtssymbol.
+const photoTiles = new Map([
+  'bananen-hafer-pancakes', 'ofen-lachs-suesskartoffel-stampf', 'suesskartoffel-roesti-taler',
+  'karotten-fenchel-ofenrisotto', 'kartoffel-karotten-cremesuppe', 'kartoffel-karotten-gratin',
+  'karotten-linsen-bolognese', 'apfel-bananen-pfanne', 'kritharaki-kuerbis-karotten',
+  'pfannen-quesadillas', 'pasta-paprika-karotten-feta', 'milchreis-zimt-apfelmark',
+  'kartoffel-karotten-quiche', 'rote-linsen-bolognese', 'ofen-lachs-kartoffelbett',
+  'veggie-bauerneintopf', 'ruehrei-kartoffelstampf', 'warmer-griessbrei'
+].map((id, i) => [id, i]));
+photoTiles.set('kartoffel-karotten-suppe-vortag', photoTiles.get('kartoffel-karotten-cremesuppe'));
+photoTiles.set('kartoffel-karotten-gratin-mealprep', photoTiles.get('kartoffel-karotten-gratin'));
+photoTiles.set('karotten-fenchel-ofenrisotto-mealprep', photoTiles.get('karotten-fenchel-ofenrisotto'));
+
+function recipePhoto({ id, title }) {
+  const i = photoTiles.get(id);
+  if (i === undefined || state.myIds[id]) { return ''; }
+  const pos = ['0.5%', '50%', '99.5%'];
+  return `<div class="rc-photo sheet-${1 + Math.floor(i / 9)}" style="--tile:${pos[i % 3]} ${pos[Math.floor(i / 3) % 3]}" aria-hidden="true">${ico(dishIcon(title))}</div>`;
+}
 export function renderBook() {
   const grid = $('#bookGrid');
   const view = bookView();
   $$('#view-book .chip').forEach(c => { setClass(c, 'active', c.getAttribute('data-filter') === state.filter); });
-  $$('#view-book .book-view button').forEach(b => { setClass(b, 'active', b.getAttribute('data-v') === view); });
+  $$('#view-book .book-view button').forEach(b => {
+    const active = b.dataset.v === view;
+    setClass(b, 'active', active);
+    b.setAttribute('aria-pressed', String(active));
+  });
   setClass(grid, 'as-list', view === 'list');
   $('#searchClear').hidden = !state.query;
   if (!recipeCount()) {
@@ -229,7 +287,8 @@ export function renderBook() {
     const p = pos[r.id];
     const lc = lastCooked(r.id);
     const fav = favs.includes(r.id);
-    return `<div class="rc ${catClass(r.category)}" data-action="cook" data-id="${esc(r.id)}" data-long="sched"><div class="rc-top"><span class="rc-dish">${ico(dishIcon(r.title))}</span><span class="badge ${catClass(r.category)}">${esc(catLabel(r.category))}</span>${state.myIds[r.id] ? '<span class="badge archive">eigenes</span>' : !state.currentIds[r.id] ? '<span class="badge archive">Archiv</span>' : ''}<button class="rc-plan" data-action="sched" data-id="${esc(r.id)}" aria-label="Einplanen" title="Einplanen">${bi('calendarPlus')}</button><button class="fav${fav ? ' on' : ''}" data-action="fav" data-id="${esc(r.id)}" aria-pressed="${fav}" aria-label="Favorit">${bi('star')}</button></div><h3>${esc(r.title)}</h3><div class="rc-meta">${r.prepTime ? `<span>${ico('clock')}${r.prepTime} Min.</span>` : ''}${r.servings ? `<span>${ico('users')}${servingsText(r)}</span>` : ''}<span>${ico('list')}${r.ingredients.length} Zutaten</span></div><div class="rc-foot">${p ? `<span class="where">${ico('calendar')}${p.map(x => x.text).join(', ')}</span>` : ''}${lc ? `<span class="cooked">${ico('check')}zuletzt gekocht ${fmtShort(lc)}</span>` : ''}</div></div>`;
+    const photo = view === 'photos' ? recipePhoto(r) : '';
+    return `<div class="rc ${catClass(r.category)}" data-action="cook" data-id="${esc(r.id)}" data-long="sched">${photo}<div class="rc-top">${photo ? '' : `<span class="rc-dish">${ico(dishIcon(r.title))}</span>`}<span class="badge ${catClass(r.category)}">${esc(catLabel(r.category))}</span>${state.myIds[r.id] ? '<span class="badge archive">eigenes</span>' : !state.currentIds[r.id] ? '<span class="badge archive">Archiv</span>' : ''}<button class="rc-plan" data-action="sched" data-id="${esc(r.id)}" aria-label="Einplanen" title="Einplanen">${bi('calendarPlus')}</button><button class="fav${fav ? ' on' : ''}" data-action="fav" data-id="${esc(r.id)}" aria-pressed="${fav}" aria-label="Favorit">${bi('star')}</button></div><h3><button class="recipe-title">${esc(r.title)}</button></h3><div class="rc-meta">${r.prepTime ? `<span>${ico('clock')}${r.prepTime} Min.</span>` : ''}${r.servings ? `<span>${ico('users')}${servingsText(r)}</span>` : ''}<span>${ico('list')}${r.ingredients.length} Zutaten</span></div><div class="rc-foot">${p ? `<span class="where">${ico('calendar')}${p.map(x => x.text).join(', ')}</span>` : ''}${lc ? `<span class="cooked">${ico('check')}zuletzt gekocht ${fmtShort(lc)}</span>` : ''}</div></div>`;
   }).join('');
 }
 
@@ -249,7 +308,7 @@ if (r.prepTime) { meta.push(`${r.prepTime} Min.`); }
 if (r.servings) { meta.push(servingsText(r)); }
 meta.push(`${r.ingredients.length} Zutaten`);
 if (lc) { meta.push(`zuletzt ${fmtShort(lc)}`); }
-return `<div class="rl-row ${catClass(r.category)}" data-action="cook" data-id="${esc(r.id)}" data-long="sched"><span class="rc-dish">${ico(dishIcon(r.title))}</span><div class="rl-main"><b>${esc(r.title)}</b><small>${esc(meta.join(' · '))}${p ? ` · <span class="where">${esc(p.map(x => x.text).join(', '))}</span>` : ''}${state.myIds[r.id] ? ' · <span class="badge archive">eigenes</span>' : !state.currentIds[r.id] ? ' · <span class="badge archive">Archiv</span>' : ''}</small></div><button class="rc-plan" data-action="sched" data-id="${esc(r.id)}" aria-label="Einplanen" title="Einplanen">${bi('calendarPlus')}</button><button class="fav${fav ? ' on' : ''}" data-action="fav" data-id="${esc(r.id)}" aria-pressed="${fav}" aria-label="Favorit">${bi('star')}</button></div>`;
+return `<div class="rl-row ${catClass(r.category)}" data-action="cook" data-id="${esc(r.id)}" data-long="sched"><span class="rc-dish">${ico(dishIcon(r.title))}</span><div class="rl-main"><b><button class="recipe-title">${esc(r.title)}</button></b><small>${esc(meta.join(' · '))}${p ? ` · <span class="where">${esc(p.map(x => x.text).join(', '))}</span>` : ''}${state.myIds[r.id] ? ' · <span class="badge archive">eigenes</span>' : !state.currentIds[r.id] ? ' · <span class="badge archive">Archiv</span>' : ''}</small></div><button class="rc-plan" data-action="sched" data-id="${esc(r.id)}" aria-label="Einplanen" title="Einplanen">${bi('calendarPlus')}</button><button class="fav${fav ? ' on' : ''}" data-action="fav" data-id="${esc(r.id)}" aria-pressed="${fav}" aria-label="Favorit">${bi('star')}</button></div>`;
 }).join('')}</div></section>`;
   });
   return html;

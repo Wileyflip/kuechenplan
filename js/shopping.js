@@ -2,6 +2,7 @@
 import { $, DAYS, LS, SLOTS, addDaysISO, esc, fmtShort, hasOwn, ico, isArray, isoDate, norm, parseISO, slug, store, toast, todayISO, todayIndex, uid } from './util.js';
 import { currentWeekKey, dateOf, dayIdxOf, effectiveWeek, recipeCount, shiftWeekKey, state, weekKeyOf, weekNum } from './state.js';
 import { bi, emptyPlanHTML, weekNavHTML } from './views.js';
+import { weekRangeText } from './calendar.js';
 import { fmtDec, fmtNum } from './cook.js';
 import { syncRpc } from './sync.js';
 
@@ -162,6 +163,11 @@ const SHOP_QUICK = [
   { key: 'rest',  label: 'Ab heute',    days: null }
 ];
 export const shopUi = { editKey: null, resetArmed: false, resetTimer: null, hiddenOpen: false, week: null, pane: 'meals', stdEdit: false };
+const compactShop = window.matchMedia('(max-width:700px)');
+compactShop.addEventListener('change', () => {
+  const picker = $('#view-shop .shop-days');
+  if (picker) { picker.open = !compactShop.matches; }
+});
 
 function weekDates(key, idxs) { return idxs.map(i => isoDate(dateOf(key, i))); }
 function restOfWeekDates() {
@@ -204,6 +210,19 @@ function daysDesc(shop) {
   }
   flush();
   return parts.join(', ');
+}
+
+// Die im Kalender angezeigte Woche kann von den ausgewählten Tagen abweichen.
+function selectionSummary(sel, description) {
+  if (!sel.length) { return 'Keine Tage gewählt'; }
+  const first = parseISO(sel[0]);
+  const key = weekKeyOf(first);
+  if (sameDays(sel, weekDates(key, ALL_DAYS))) {
+    return `KW ${weekNum(key)} · ${weekRangeText(first, first.getFullYear() !== new Date().getFullYear())}`;
+  }
+  if (description.length <= 25) { return description; }
+  const weeks = new Set(sel.map(iso => weekKeyOf(parseISO(iso))));
+  return weeks.size === 1 ? `${sel.length} Tage · KW ${weekNum(key)}` : `${sel.length} Tage in ${weeks.size} Wochen`;
 }
 
 export function getShop() {
@@ -336,33 +355,39 @@ export function renderShop() {
   const xOpen = openOf(extra);
   const done = visible.length - mOpen - xOpen;
   const sel = selectedDates(shop);
+  const description = daysDesc(shop);
 
   let html = `<div class="card shop-head"><div class="shop-title"><h2>Einkaufsliste</h2><p class="muted"><b>${mOpen + xOpen} offen</b><span class="sh-detail"> (${mOpen} für Gerichte, ${xOpen} zusätzlich)</span>${done ? ` · ${done} erledigt` : ''}${hiddenItems.length ? ` · ${hiddenItems.length} ausgeblendet` : ''}</p></div><div class="shop-actions"><button class="btn primary" data-action="shop-copy" aria-label="Für WhatsApp kopieren" title="Für WhatsApp kopieren">${bi('share', 'Für WhatsApp kopieren')}</button><button class="btn ${shopUi.resetArmed ? 'danger confirm' : 'soft'}" data-action="shop-reset" aria-label="Liste zurücksetzen" title="Liste zurücksetzen">${bi('undo', shopUi.resetArmed ? 'Wirklich zurücksetzen?' : 'Liste zurücksetzen')}</button></div></div>`;
 
   // Handy & Hochformat: zwei Reiter statt zwei Spalten
-  html += `<div class="seg shop-tabs" role="tablist"><button class="${shopUi.pane === 'meals' ? 'active' : ''}" data-action="shop-pane" data-p="meals">Für die Gerichte <span class="st-n">${mOpen}</span></button><button class="${shopUi.pane === 'extra' ? 'active' : ''}" data-action="shop-pane" data-p="extra">Zusätzlich <span class="st-n">${xOpen}</span></button></div>`;
+  html += `<div class="seg shop-tabs" role="group" aria-label="Einkaufsliste"><button class="${shopUi.pane === 'meals' ? 'active' : ''}" aria-pressed="${shopUi.pane === 'meals'}" data-action="shop-pane" data-p="meals">Für die Gerichte <span class="st-n">${mOpen}</span></button><button class="${shopUi.pane === 'extra' ? 'active' : ''}" aria-pressed="${shopUi.pane === 'extra'}" data-action="shop-pane" data-p="extra">Zusätzlich <span class="st-n">${xOpen}</span></button></div>`;
 
   html += `<div class="shop-split pane-${shopUi.pane}"><div class="shop-col shop-meals">`;
-  html += `<h2 class="col-h">${ico('cart')}Für die Gerichte <small>${esc(daysDesc(shop))}</small></h2>`;
+  html += `<h2 class="col-h">${ico('cart')}Für die Gerichte <small>${esc(description)}</small></h2>`;
 
   // Tage- & Mahlzeiten-Auswahl (auch über Wochengrenzen)
   const vk = shopViewWeek();
 
   const vweek = effectiveWeek(vk);
   const tIso = todayISO();
-  html += `<div class="card shop-days"><div class="sd-top"><div class="sd-label">Einkaufen für</div>${weekNavHTML('shop-week', vk, '')}</div><div class="sd-wrap"><div class="sd-row">`;
+  const open = el.querySelector('.shop-days')?.open ?? !compactShop.matches;
+  html += `<details class="card shop-days"${open ? ' open' : ''}><summary><span>${esc(selectionSummary(sel, description))}</span><b>Tage ändern${ico('chevD')}</b></summary>`;
+  if (description.length > 25) { html += `<p class="sd-selection">${esc(description)}</p>`; }
+  html += `<div class="sd-top"><div class="sd-label">Einkaufen für</div>${weekNavHTML('shop-week', vk, '')}</div><div class="sd-wrap"><div class="sd-row">`;
   vweek.forEach((w, i) => {
     const iso = isoDate(w.date);
     const on = sel.includes(iso);
     const n = (w.lunch ? 1 : 0) + (w.dinner ? 1 : 0);
-    html += `<button class="sd-day${on ? ' on' : ''}${iso === tIso ? ' today' : ''}${iso < tIso ? ' past' : ''}" data-action="shop-day" data-date="${iso}" aria-pressed="${on}"><b>${DAYS[i].short}</b><span>${fmtShort(w.date)}</span><span>${n ? n + (n > 1 ? ' Gerichte' : ' Gericht') : '–'}</span></button>`;
+    const count = `${n} Gericht${n === 1 ? '' : 'e'}`;
+    html += `<button class="sd-day${on ? ' on' : ''}${iso === tIso ? ' today' : ''}${iso < tIso ? ' past' : ''}" data-action="shop-day" data-date="${iso}" aria-pressed="${on}" aria-label="${DAYS[i].long} ${fmtShort(w.date)}, ${count}"><b>${DAYS[i].short}</b><span>${fmtShort(w.date)}</span><span>${n ? count : '–'}</span></button>`;
   });
   html += '</div><div class="sd-quick">';
   SHOP_QUICK.forEach(q => {
     if (q.key === 'rest' && vk !== currentWeekKey()) { return; }
-    html += `<button class="chip${sameDays(sel, quickDates(q, vk)) ? ' active' : ''}" data-action="shop-quick" data-q="${q.key}">${bi('', q.label)}</button>`;
+    const active = sameDays(sel, quickDates(q, vk));
+    html += `<button class="chip${active ? ' active' : ''}" data-action="shop-quick" data-q="${q.key}" aria-pressed="${active}">${bi('', q.label)}</button>`;
   });
-  html += '</div></div></div>';
+  html += '</div></div></details>';
 
   shoppingWarnings(sel).forEach(w => {
     html += `<p class="leftover-warning" role="status">${esc(w.message)} Bitte prüfe die Zutaten vor dem Einkauf.</p>`;
@@ -734,19 +759,24 @@ export function shopRestore(key) {
   saveShop(s);renderShop();
   toast(`„${it ? it.name : 'Artikel'}“ ist wieder auf der Liste`);
 }
+// Eine rein vergangene Auswahl würde getShop() sofort als abgeschlossene Liste archivieren.
+function applyShopSelection(shop, dates) {
+  const today = todayISO();
+  if (dates.length && dates.every(date => date < today)) {
+    toast('Bitte auch heute oder einen künftigen Tag auswählen.');
+    return;
+  }
+  shop.dates = dates;
+  saveShop(shop);
+  renderShop();
+}
 export function shopDay(iso) {
   const s = getShop();
-  const i = s.dates.indexOf(iso);
-  if (i >= 0) { s.dates.splice(i, 1); } else { s.dates.push(iso); }
-  saveShop(s);renderShop();
+  applyShopSelection(s, s.dates.includes(iso) ? s.dates.filter(date => date !== iso) : s.dates.concat(iso));
 }
 export function shopQuick(qkey) {
-  const s = getShop();
-  let q = null;
-  SHOP_QUICK.forEach(x => { if (x.key === qkey) { q = x; } });
-  if (!q) { return; }
-  s.dates = quickDates(q, shopViewWeek());
-  saveShop(s);renderShop();
+  const q = SHOP_QUICK.find(x => x.key === qkey);
+  if (q) { applyShopSelection(getShop(), quickDates(q, shopViewWeek())); }
 }
 export function shopForWeek(key) {
   const dates = weekDates(key, ALL_DAYS);

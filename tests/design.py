@@ -10,7 +10,7 @@ from playwright.async_api import async_playwright
 APP = Path(os.environ.get("APP_DIR", Path(__file__).resolve().parents[1]))
 LUNCH = "kartoffel-karotten-cremesuppe"
 DINNER = "kartoffel-karotten-gratin"
-SIZES = [(320, 568), (375, 667), (393, 852), (640, 760), (701, 915),
+SIZES = [(320, 568), (375, 667), (360, 740), (414, 736), (393, 852), (640, 760), (701, 915),
          (834, 1194), (901, 800), (1024, 768), (1194, 834)]
 
 
@@ -34,6 +34,13 @@ async def local(route):
     return await route.fulfill(path=APP / url.path.lstrip("/"))
 
 
+async def photo_tiles(page, selector):
+    return await page.locator(selector).evaluate_all("""els => Object.fromEntries(els.map(el => {
+        const style = getComputedStyle(el, '::before');
+        return [el.closest('[data-id]').dataset.id, [style.backgroundImage, style.backgroundPosition]];
+    }))""")
+
+
 async def check(browser, hour):
     page = await browser.new_page(viewport={"width": 393, "height": 852}, service_workers="block")
     page.set_default_timeout(5000)
@@ -55,9 +62,15 @@ async def check(browser, hour):
     await page.locator("#timerPanel").wait_for()
     await page.keyboard.press("Escape")
     await page.locator("#timerPanel").wait_for(state="hidden")
+    today_photos = await photo_tiles(page, ".meal-hero .meal-photo")
+    assert set(today_photos) == {LUNCH, DINNER}
+    assert today_photos[LUNCH] != today_photos[DINNER]
     await page.locator(".dp-arrow[data-action=day-next]").click()
+    assert await page.locator(".meal-hero.empty").count() == 2
+    assert not await page.locator(".meal-hero .meal-photo").count()
     await page.locator(".dp-today").click()
     assert await page.locator(".dp-day").inner_text() == "Donnerstag"
+    assert await photo_tiles(page, ".meal-hero .meal-photo") == today_photos
 
     for width, height in SIZES:
         await page.set_viewport_size({"width": width, "height": height})
@@ -70,11 +83,25 @@ async def check(browser, hour):
                 if (e.matches('.meal-title')) {
                     const range = document.createRange();
                     range.selectNodeContents(e);
-                    const next = e.nextElementSibling.getBoundingClientRect();
+                    const next = e.closest('.meal-hero').querySelector('.meta-row').getBoundingClientRect();
                     if (range.getBoundingClientRect().bottom > next.top) issues.push('Titel überdeckt Details');
                 }
                 if (e.scrollWidth > e.clientWidth+1 || (s.overflowY !== 'visible' && e.scrollHeight > e.clientHeight+1) ||
                     (e.matches('.meal-title') && s.webkitLineClamp !== 'none')) issues.push(e.className);
+            }
+            for (const card of document.querySelectorAll('.meal-hero')) {
+                const photo = card.querySelector('.meal-photo');
+                const r = photo.getBoundingClientRect(), box = card.getBoundingClientRect();
+                if (!r.width || !r.height || getComputedStyle(photo, '::before').backgroundImage === 'none')
+                    issues.push('Foto fehlt');
+                if (r.left < box.left-1 || r.right > box.right+1 || r.top < box.top-1 || r.bottom > box.bottom+1)
+                    issues.push('Foto außerhalb der Karte');
+                for (const el of card.querySelectorAll('.meal-title,.meal-label,.meta-row,button')) {
+                    const b = el.getBoundingClientRect();
+                    if (Math.min(b.right, r.right) - Math.max(b.left, r.left) > 1 &&
+                        Math.min(b.bottom, r.bottom) - Math.max(b.top, r.top) > 1)
+                        issues.push('Foto überdeckt ' + el.className);
+                }
             }
             if (rect('.dinner .btn').bottom > bottom) issues.push('Abendessen verdeckt');
             for (const b of document.querySelectorAll('.day-panel button,.meal-hero button')) {
@@ -86,10 +113,15 @@ async def check(browser, hour):
         assert not issues, (width, height, issues)
     await page.locator(".lunch .btn").click()
     await page.locator("#cook [data-action=cook-close]").click()
+    await page.locator(".dinner .meal-photo").click()
+    assert await page.locator("#cook .cook-title h2").inner_text() == "Butterweiches Kartoffel-Karotten-Gratin"
+    await page.locator("#cook [data-action=cook-close]").click()
     await page.locator(".tab[data-view=book]").click()
     assert not await page.locator(".rc-photo").count()
     await page.locator("[data-v=photos]").click()
     assert await page.locator(".rc-photo").count() == 4
+    book_photos = await photo_tiles(page, ".rc .rc-photo")
+    assert all(book_photos[key] == tile for key, tile in today_photos.items())
     assert await page.locator(".rc[data-id=neu] .rc-sample").count() == 1
     assert await page.locator(".rc-sample").count() == 1
     await page.set_viewport_size({"width": 393, "height": 852})

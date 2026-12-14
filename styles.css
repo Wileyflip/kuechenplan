@@ -401,9 +401,11 @@ html:not(.theme-dark) .step:not(.done) .time-link,html:not(.theme-dark) .step.cu
 .re-row > .field + .field{margin-left:10px}
 .re-row input{width:100%}
 .recipe-title{font:inherit;text-align:left;overflow-wrap:anywhere}
-.rc-photo{display:grid;place-items:center;color:var(--c-muted);position:relative;overflow:hidden;aspect-ratio:2/1;border-radius:13px;background:var(--c-soft)}
+.rc-photo,.meal-photo{display:grid;place-items:center;color:var(--c-muted);position:relative;overflow:hidden;border-radius:13px;background:var(--c-soft)}
+.rc-photo{aspect-ratio:2/1}
+.meal-hero .meal-photo{margin:0 0 14px;flex:1 0 clamp(104px,14vh,165px);max-height:min(36vh,29vw,350px)}
 /* Zentrierter quadratischer Ausschnitt mit etwas Beschnitt gegen sichtbare Bildränder. */
-.rc-photo::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;aspect-ratio:1;background-size:306% 306%;background-position:var(--tile)}
+.rc-photo::before,.meal-photo::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;aspect-ratio:1;background-size:306% 306%;background-position:var(--tile)}
 .sheet-1::before{background-image:url("img/rezepte-1.webp")}
 .sheet-2::before{background-image:url("img/rezepte-2.webp")}
 .sheet-3::before{background-image:url("img/rezepte-3.webp")}
@@ -936,27 +938,44 @@ body.xmas .day-panel{background:var(--c-strip);background:radial-gradient(circle
   .dp-today{order:-1;flex:none;font-size:.83rem}
   .dp-today:disabled{display:none}
 }
+@media (min-width:621px) and (max-width:1070px) and (max-height:850px){
+  .meal-hero{padding:9px 13px 12px}
+  .meal-title{font-size:1.32rem;margin:5px 0 9px}
+  .meal-hero .meal-photo{flex-basis:clamp(86px,11vh,106px);margin-bottom:9px}
+  .meal-hero .meta-row{font-size:.77rem;gap:4px 8px}
+  .meal-hero .btn.xl{min-height:52px;margin-top:8px}
+}
 @media (max-width:620px){
   .meal-hero{flex:1 1 100%;padding:8px 14px 14px;border-top-width:4px}
   .meal-title{font-size:1.52rem;margin:4px 0 12px}
+  .meal-hero:not(.empty){display:grid;grid-template-columns:minmax(0,1fr) clamp(92px,27vw,140px);column-gap:12px;align-items:center}
+  .meal-top,.meal-hero .meta-row,.meal-hero .btn{grid-column:1/-1}
+  .meal-hero:not(.empty) .meal-title{font-size:1.36rem}
+  .meal-hero .meal-photo{width:100%;max-height:none;aspect-ratio:1;margin:4px 0 12px}
+  .meal-photo .rc-sample{font-size:.68rem;bottom:4px;right:4px;padding:2px 6px}
   .meal-hero .meta-row{font-size:.81rem;gap:4px 11px}
   .today-top > .meal-hero.dinner{margin:12px 0 0}
 }
 
-@media (max-width:620px) and (max-height:700px){
+@media (max-width:620px) and (max-height:790px){
   .day-panel{padding-block:6px;gap:4px 8px;margin-bottom:8px}
   .meal-hero{padding:4px 12px 9px}
-  .meal-title{font-size:1.32rem;margin:0 0 7px}
+  .meal-title,.meal-hero:not(.empty) .meal-title{font-size:1.32rem;margin:0 0 7px}
+  .meal-hero:not(.empty){grid-template-columns:1fr auto;column-gap:0;--thumb:clamp(70px,22vh - 75px,96px)}
+  .meal-hero:not(.empty) .meal-top{grid-row:1;padding-left:calc(var(--thumb) + 10px)}
+  .meal-hero .meal-photo{grid-area:1/1/2/-1;justify-self:start;margin:2px 0;width:var(--thumb);height:calc(var(--thumb) * .57);border-radius:10px}
+  .meal-hero .meal-title{grid-column:1/-1}
+  .meal-photo .rc-sample{inset:auto 0 0;text-align:center;padding:1px}
   .today-top > .meal-hero.dinner{margin-top:8px}
   .meal-hero .btn.xl{min-height:44px;margin-top:8px}
 }
 @media (max-width:620px) and (max-height:610px){
-  .meal-hero:not(.empty){display:grid;grid-template-columns:1fr auto;align-items:center}
-  .meal-top,.meal-title{grid-column:1/-1}
+  .meal-hero .meta-row,.meal-hero .btn{grid-column:auto}
   .meal-hero .meta-row{margin:0;gap:2px 6px}
   .meal-hero .ingredient-count:not(:only-child){display:none}
   .meal-hero .btn.xl{padding-inline:12px;margin:0;font-size:.95rem}
-  .meal-title{font-size:1.24rem}
+  .meal-title,.meal-hero:not(.empty) .meal-title{font-size:1.2rem;margin-bottom:5px}
+  .meal-hero{padding-block:3px 6px}
 }
 @media (max-width:350px){
   .day-panel{padding-inline:10px}

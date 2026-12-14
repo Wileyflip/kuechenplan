@@ -15,4 +15,8 @@ run "Rauchtest (alle Ansichten, Geräte, Tag/Nacht)" "FEHLER: keine" python3 tes
 run "Datenformat unverändert" "FORMAT gleich"       python3 tests/format.py x .
 run "Geräte-Sync (3 Geräte)"  "FEHLER: keine"       python3 tests/sync_test.py
 run "Sicherer Start & Offline" "Safe-Start OK: True" python3 tests/safe2.py .
+run "Wochenplan und Einkauf" "FEHLER: keine" python3 tests/week.py
+run "Wischen und Scrollen" "FEHLER: keine" python3 tests/swipe.py
+run "Import und eigene Änderungen" "FEHLER: keine" python3 tests/imports.py
+run "Restegerichte und Wocheneinkauf" "FEHLER: keine" python3 tests/leftovers.py
 exit $fail

@@ -159,7 +159,16 @@ function mergeSync(base, ours, theirs, oursWins) {
     if (o === t) { v = o; }
     else if (o === b) { v = t; }        // nur das andere Gerät hat geändert
     else if (t === b) { v = o; }        // nur dieses Gerät hat geändert
-    else { v = oursWins ? o : t; }      // beide geändert: neuere lokale Eingabe gewinnt (beim ersten Abgleich der Familien-Stand)
+    else {
+      // Bei zwei Änderungen gewinnt die lokale Eingabe, beim ersten Abgleich der Familien-Stand.
+      v = oursWins ? o : t;
+      if (k.startsWith('rc:') && o && t) {
+        // Eine gleichzeitige manuelle Rezeptbearbeitung hat Vorrang vor einem Import.
+        const oursEdited = !!JSON.parse(o).edited;
+        const theirsEdited = !!JSON.parse(t).edited;
+        if (oursEdited !== theirsEdited) { v = oursEdited ? o : t; }
+      }
+    }
     if (v !== undefined) { out[k] = v; }
   });
   return out;

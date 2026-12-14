@@ -57,8 +57,13 @@ async def main():
         await B.click('.tab[data-view=shop]')
         sh = await B.inner_text('#view-shop')
         print('B Einkauf: Mo–Mi aktiv:', await B.locator('.sd-day.on').count()==3, '| 1 kg Karotten:', '1 kg Karotten' in sh, '| Butter ausgeblendet:', 'Butter' not in ' '.join(await B.locator('.shop-item').all_inner_texts()))
-        await B.click('.tab[data-view=week]'); await B.click('#view-week [data-action=plan-week]'); print('B Plan-Änderung Mo Abend:', (await B.inner_text('.plan-cell[data-slot="dinner"] >> nth=0')).split('\n')[0])
-        await B.click('[data-action=plan-w-next]'); print('B sieht nächste Woche von A:', await B.inner_text('.ph-title p'))
+        await B.click('.tab[data-view=week]'); await B.click('#view-week [data-action=plan-week]'); meal = await B.inner_text('#view-edit .plan-cell[data-slot="dinner"] .wd-title >> nth=0')
+        assert 'Quesadillas' in meal, meal
+        print('B Plan-Änderung Mo Abend:', meal)
+        await B.click('[data-action=plan-w-next]')
+        count = await B.inner_text('#view-edit .ph-title p')
+        assert '14 von 14' in count, count
+        print('B sieht nächste Woche von A:', count)
         await B.click('.tab[data-view=book]'); print('B sieht importiertes Rezept:', await B.locator('.rc:has-text("Käsespätzle")').count()==1)
         await B.screenshot(path=_os.path.join(OUT, 'sync_iphone_edit.png'), full_page=True)
         # gleichzeitige Änderungen

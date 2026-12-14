@@ -35,9 +35,25 @@ Untergrenze ist **Safari 16.4 / aktuelles Chrome**. Ältere Browser sehen einen 
 - Keine Zugangsdaten im Repository: Supabase-Adresse, Schlüssel und Familien-Schlüssel
   liegen nur im `localStorage` des jeweiligen Geräts.
 
+## Wochenplan und Familienänderungen
+
+Für die Übersicht und die Bearbeitung gilt `state.weekOffset`. `renderWeekPage` rendert beide Ansichten. Ein Wisch wechselt den Tab in der sichtbaren Reihenfolge, die Pfeile wechseln die Woche. Tauschen und Verschieben erfolgen über die Rezeptauswahl innerhalb der angezeigten Woche.
+
+`effectiveWeek` ermittelt für jede Mahlzeit einzeln den ersten vorhandenen Wert aus dieser Liste.
+
+1. Eigene Wahl in `LS.plans` als `lunch` oder `dinner`. Ein explizites `null` hält die Mahlzeit frei.
+2. Grundwert aus dem App-Import in `LS.plans` als `baseLunch` oder `baseDinner`.
+3. Grundwert aus `plan.json`.
+
+Bei alten Daten lässt sich die Herkunft der ersten beiden Felder nicht erkennen. Sie gelten als manuelle Auswahl. „Originalplan“ entfernt die manuelle Auswahl für die ganze Woche, „Original wiederherstellen“ für eine einzelne Mahlzeit. Die zusätzliche Rückgängig-Funktion merkt sich den letzten lokalen Planungsschritt bis zum Neuladen und prüft vor der Rücknahme den Stand der betroffenen Woche. Ein normaler Export enthält den aktiven Plan. Für die getrennten Fassungen die Komplett-Sicherung verwenden.
+
+Der Geräteabgleich überträgt die optionalen Grundwerte mit den bestehenden Planfeldern. Damit alle Geräte diese Werte anzeigen, die neue App-Version auf jedem Gerät laden.
+
 ## Tests
 
 `bash tests/run_all.sh` prüft Browser-Untergrenze, Dateiliste des Service Workers, alle Ansichten
 auf sechs Bildschirmgrößen (Tag und Nacht), das gespeicherte Datenformat, den Geräte-Sync mit einem
 nachgebauten Supabase (`tests/mock_supabase.py`) sowie sicheren Start und Offline-Start.
 Auf GitHub laufen sie automatisch bei jedem Pull Request (`.github/workflows/tests.yml`).
+
+Die zusätzlichen Tests prüfen Wochenwechsel, Tauschen, Rücknahme, erneute und unvollständige Importe, Restegerichte über den Wochenwechsel und Touch-Eingaben im Browser. Auf dem iPad ergänzend Hoch- und Querformat, schnelle Wischfolgen, Abbruch, Scrollen und langes Drücken ausprobieren.

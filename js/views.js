@@ -1,9 +1,10 @@
 /* Küchen-App · views.js – Ansichten Heute, Wochenplan, Rezeptbuch, Wochenzitat */
 import { $, $$, DAYS, LS, addDaysISO, dishIcon, esc, fmtLong, fmtShort, fmtTime, getFamSet, ico, isoDate, isoWeek, norm, parseISO, setClass, store, todayISO } from './util.js';
 import { archivedCount, catClass, catLabel, cookedOn, currentWeekKey, dateOf, effectiveWeek, getFavs, lastCooked, mondayOfKey, planPositions, recipeCount, recipeList, shiftWeekKey, state, weekCount, weekNum, weekRelText } from './state.js';
-import { fmtNum, servingsText } from './cook.js';
-import { byTitle } from './planner.js';
+import { servingsText } from './cook.js';
+import { byTitle, canUndoPlan, planUi } from './planner.js';
 import { quoteCardHTML, todayEventsHTML, weekRangeShort, weekRangeText } from './calendar.js';
+import { leftoverWarnings } from './shopping.js';
 import { weatherCardInner } from './weather.js';
 
 /* ---------- Gedanke des Tages: „Du bist genug“ & Selbstmitgefühl ---------- */
@@ -40,14 +41,14 @@ function todayWeekKey() { return shiftWeekKey(currentWeekKey(), state.weekOffset
 export function weekNavHTML(prefix, key, extra) {
   const isNow = key === currentWeekKey();
   const rel = weekRelText(key);
-  return `<div class="wk-nav"><button class="icon-btn" data-action="${prefix}-prev" aria-label="Vorherige Woche">${bi('chevL')}</button><span class="wk-label"><b>KW ${weekNum(key)}</b> <span class="wk-range">${weekRangeText(mondayOfKey(key))}</span><span class="wk-range-s">${weekRangeShort(mondayOfKey(key))}</span>${rel ? `<span class="wk-rel"> · ${rel}</span>` : ''}</span><button class="icon-btn" data-action="${prefix}-next" aria-label="Nächste Woche">${bi('chevR')}</button>${!isNow ? `<button class="btn soft small wk-now" data-action="${prefix}-now" aria-label="Zurück zu dieser Woche" title="Zurück zu dieser Woche">${bi('undo', '<span class="wk-now-txt">Diese Woche</span>')}</button>` : ''}${extra || ''}</div>`;
+  return `<div class="wk-nav"><button class="icon-btn" data-action="${prefix}-prev" aria-label="Vorherige Woche">${bi('chevL')}</button><span class="wk-label"><b>KW ${weekNum(key)}</b> <span class="wk-range">${weekRangeText(mondayOfKey(key))}</span><span class="wk-range-s">${weekRangeShort(mondayOfKey(key))}</span>${rel ? `<span class="wk-rel"> · ${rel}</span>` : ''}</span><button class="icon-btn" data-action="${prefix}-next" aria-label="Nächste Woche">${bi('chevR')}</button>${!isNow ? `<button class="btn soft small wk-now" data-action="${prefix}-now" aria-label="Zurück zu dieser Woche" title="Zurück zu dieser Woche">${bi('calendarDays', '<span class="wk-now-txt">Diese Woche</span>')}</button>` : ''}${extra || ''}</div>`;
 }
 
 function mealHero(slot, id, changed, iso) {
   const label = slot === 'lunch' ? 'Mittagessen' : 'Abendessen';
   const icon = slot === 'lunch' ? ico('sun') : ico('moon');
   const btnClass = slot === 'lunch' ? 'terra' : 'primary';
-  const chg = '';   // keine „geändert“-Markierung – war im Alltag nur verwirrend
+  const chg = changed ? '<span class="meal-change">Angepasst</span>' : '';
   const pick = ` data-date="${iso}" data-slot="${slot}"`;
   if (!id) {
     return `<div class="meal-hero ${slot} empty" data-action="pick"${pick}><div class="meal-label">${icon}${label}${chg}</div><div class="meal-title">Nichts geplant</div><span class="btn soft xl">${bi('plus', 'Gericht auswählen')}</span></div>`;
@@ -61,20 +62,29 @@ function mealHero(slot, id, changed, iso) {
   return `<div class="meal-hero ${slot}" data-action="cook" data-id="${esc(id)}" data-long="pick"${pick}><div class="meal-top"><div class="meal-label">${icon}${label}${chg}</div><span class="mh-top-right"><button class="mh-edit" data-action="pick"${pick} aria-label="Gericht ändern" title="Gericht ändern">${ico('edit')}</button><span class="mh-dish">${ico(dish)}</span></span></div><div class="meal-title">${esc(r.title)}</div><div class="meta-row">${r.prepTime ? `<span>${ico('clock')}${r.prepTime} Min.</span>` : ''}${r.servings ? `<span>${ico('users')}${servingsText(r)}</span>` : ''}<span>${ico('list')}${r.ingredients.length} Zutaten</span>${done ? `<span class="ok">${ico('check')}gekocht</span>` : ''}</div><span class="btn ${btnClass} xl">${bi('pot', 'Jetzt kochen')}</span><span class="mh-water">${ico(dish)}</span></div>`;
 }
 
-function wdMeal(slot, id, changed, iso) {
+function weekMeal(day, slot, edit) {
+  const iso = isoDate(day.date);
+  const id = day[slot];
+  const r = id && state.recipes[id];
   const label = slot === 'lunch' ? 'Mittag' : 'Abend';
-  const pick = ` data-date="${iso}" data-slot="${slot}"`;
-  if (!id) {
-    return `<button class="wd-meal none" data-action="pick"${pick}><span class="wd-slot">${label}</span><span class="wd-title">${ico('plus')} Gericht wählen</span></button>`;
-  }
-  const r = state.recipes[id];
-  return `<button class="wd-meal ${slot}" data-action="${r ? 'cook' : 'pick'}" data-id="${esc(id)}" data-long="1"${pick}><span class="wd-slot">${r ? ico(dishIcon(r.title)) : ''}${label}</span><span class="wd-title">${r ? esc(r.title) : 'Rezept fehlt'}</span>${r && r.prepTime ? `<span class="wd-time">${ico('clock')}${r.prepTime} Min.${r.servings ? ` · ${fmtNum(r.servings, '')} Port.` : ''}</span>` : ''}</button>`;
+  const action = r && !edit ? 'cook' : 'pick';
+  const title = r ? esc(r.title) : id ? 'Rezept fehlt' : 'Gericht wählen';
+  const changed = day.changed[slot];
+  const time = r?.prepTime ? `<span class="wd-time">${ico('clock')}${r.prepTime} Min.</span>` : '';
+  return `<button class="wd-meal ${slot}${edit ? ' plan-cell' : ''}${r ? '' : ' none'}"
+    data-action="${action}" data-date="${iso}" data-slot="${slot}" data-id="${esc(id)}"${action === 'cook' ? ' data-long="pick"' : ''}
+    aria-label="${fmtShort(day.date)} ${label} · ${title}${changed ? ', angepasst' : ''}${edit ? ', bearbeiten' : ''}">
+    <span class="wd-symbol">${ico(r ? dishIcon(r.title) : 'plus')}</span>
+    <span class="wd-slot">${ico(slot === 'lunch' ? 'sun' : 'moon')}${label}</span>
+    <span class="wd-title">${title}</span>${time}
+    ${edit || changed ? `<span class="wd-pencil${changed ? ' changed' : ''}" title="${changed ? 'Angepasst' : 'Bearbeiten'}">${ico('edit')}</span>` : ''}
+  </button>`;
 }
 
 export function planStatusText() {
   if (state.source === 'network') {
     const upd = state.plan && state.plan.updated;
-    return `Plan aktuell · geladen um ${fmtTime(state.fetchedAt)} Uhr${upd ? ` · Stand ${fmtShort(upd)}${parseISO(upd).getFullYear()}` : ''}`;
+    return `Daten geladen um ${fmtTime(state.fetchedAt)} Uhr${upd ? ` · Stand ${fmtShort(upd)}${parseISO(upd).getFullYear()}` : ''}`;
   }
   if (state.source === 'cache') {
     return `Offline – gespeicherter Plan vom ${state.fetchedAt ? `${fmtShort(new Date(state.fetchedAt))} um ${fmtTime(state.fetchedAt)} Uhr` : 'letzten Abruf'}`;
@@ -99,33 +109,69 @@ export function renderToday() {
   fitDashboard();
 }
 // Startseite füllt immer genau den Bildschirm (Tablet quer/hoch); auf dem Handy normal scrollen
-export function fitDashboard() {
-  const d = state.view === 'today' ? $('#dash') : state.view === 'week' ? $('#wkPage') : null;
+export function fitDashboard(view = state.view, previewTop) {
+  const d = view === 'today' ? $('#dash') : view === 'week' || view === 'edit' ? $('#view-' + view + ' .wk-page') : null;
   if (!d) { return; }
   if (window.innerWidth <= 700) { d.style.minHeight = ''; return; }
-  const top = d.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0);
+  const top = previewTop ?? (d.getBoundingClientRect().top + window.scrollY);
   d.style.minHeight = `${Math.max(420, window.innerHeight - top - 18)}px`;
 }
 
-export function renderWeek() {
-  const el = $('#view-week');
+function editControls(key, cnt) {
+  const a = planUi.armed;
+  if (a && a.key === key) {
+    const prompt = { copy: 'durch die Vorwoche ersetzen', clear: 'vollständig leeren', revert: 'auf den Originalplan zurücksetzen' };
+    return `<div class="plan-tools confirm-week" role="alert">
+      <b>KW ${weekNum(key)} ${prompt[a.action]}?</b>
+      <button class="btn small soft" data-action="plan-cancel">Abbrechen</button>
+      <button class="btn small danger" data-action="plan-confirm" data-week="${key}" data-operation="${a.action}">Ja, ${a.action === 'clear' ? 'leeren' : 'ersetzen'}</button>
+    </div>`;
+  }
+  const action = (name, icon, label) => `<button class="btn soft small" data-action="plan-${name}" data-week="${key}">${bi(icon, label)}</button>`;
+  return `<div class="plan-tools">
+    ${action('copy', 'copy', 'Vorwoche übernehmen')}
+    ${cnt.planned < 14 ? action('suggest', 'star', 'Lücken füllen') : ''}
+    ${cnt.changed ? action('revert', 'undo', 'Originalplan') : ''}
+    ${cnt.planned ? action('clear', 'trash', 'Woche leeren') : ''}
+  </div>`;
+}
+
+// Übersicht und Bearbeitung verwenden dieselben Tage, Spalten und dieselbe Woche.
+export function renderWeek() { renderWeekPage(false); }
+export function renderWeekPage(edit) {
+  const el = $(edit ? '#view-edit' : '#view-week');
   if (!state.plan && !recipeCount()) { el.innerHTML = emptyPlanHTML(); return; }
   const key = todayWeekKey();
   const week = effectiveWeek(key);
   const today = todayISO();
-  const i = state.dayIndex;
-  let html = `<div class="section-head wp-head"><h2>Wochenplan</h2>${weekNavHTML('week', key, `<button class="btn soft small wp-plan" data-action="plan-week" aria-label="Woche planen" data-week="${key}">${bi('edit', '<span class="wp-plan-txt">Planen</span>')}</button>`)}</div>`;
-  if (!weekCount(key).planned) {
-    html += `<div class="card wk-empty"><p><b>Für KW ${weekNum(key)} ist noch nichts geplant.</b> Tippe auf eine Kachel, um ein Gericht auszuwählen – oder:</p><div class="btn-row"><button class="btn primary" data-action="plan-copy-direct" data-week="${key}">${bi('copy', 'Vorwoche übernehmen')}</button><button class="btn soft" data-action="plan-suggest" data-week="${key}">${bi('star', 'Vorschlag füllen')}</button></div></div>`;
-  }
-  html += '<div class="week-grid">';
-  week.forEach((w, idx) => {
-    const dIso = isoDate(w.date);
-    const cls = `wd${dIso === today ? ' is-today' : ''}${idx === i && key === todayWeekKey() && dIso === isoDate(dateOf(key, i)) && dIso !== today ? ' is-sel' : ''}`;
-    html += `<div class="${cls}"><button class="wd-head" data-action="select-day" data-day="${idx}" title="Auf der Startseite anzeigen"><span class="wd-name">${DAYS[idx].short}</span><span class="wd-date">${fmtShort(w.date)}</span>${dIso === today ? '<span class="wd-today">Heute</span>' : ''}</button>${wdMeal('lunch', w.lunch, w.changed.lunch, dIso)}${wdMeal('dinner', w.dinner, w.changed.dinner, dIso)}</div>`;
-  });
-  html += `</div><p class="plan-status">Tippen = Kochmodus · gedrückt halten oder ✎ = Gericht ändern · Tag antippen = auf der Startseite zeigen${planStatusText() ? ` · ${esc(planStatusText())}` : ''}</p>`;
-  el.innerHTML = `<div class="wk-page" id="wkPage">${html}</div>`;
+  const cnt = weekCount(key);
+  const controls = `<div class="week-actions">
+    ${canUndoPlan(key) ? `<button class="btn small soft" data-action="plan-undo" aria-label="Rückgängig" title="Rückgängig" data-week="${key}">${bi('undo', 'Rückgängig')}</button>` : ''}
+    ${!edit && cnt.planned && isoDate(week[6].date) >= today ? `<button class="btn small soft" data-action="shop-for-week" aria-label="Für diese Woche einkaufen" title="Für diese Woche einkaufen" data-week="${key}">${bi('cart','Einkauf')}</button>` : ''}
+    ${edit ? `<button class="btn small primary ph-back" data-action="view" data-view="week">${bi('check','Fertig')}</button>` :
+      `<button class="btn small primary" data-action="plan-week" aria-label="Wochenplan bearbeiten" data-week="${key}">${bi('edit', 'Bearbeiten')}</button>`}
+  </div>`;
+  const rows = week.map((w, i) => {
+    const current = isoDate(w.date) === today;
+    return `<div class="wd${current ? ' is-today' : ''}">
+      <button class="wd-head" data-action="select-day" data-day="${i}" aria-label="${DAYS[i].long} ${fmtShort(w.date)} auf der Startseite anzeigen"${current ? ' aria-current="date"' : ''}>
+        <span class="wd-name">${DAYS[i].short}</span><span class="wd-date">${fmtShort(w.date)}</span>${current ? '<span class="wd-today">Heute</span>' : ''}
+      </button>${weekMeal(w, 'lunch', edit)}${weekMeal(w, 'dinner', edit)}
+    </div>`;
+  }).join('');
+  const warnings = leftoverWarnings(key).map(w => `<p class="leftover-warning" role="status">${esc(w.message)}</p>`).join('');
+  const copy = !cnt.planned && !edit && weekCount(shiftWeekKey(key, -1)).planned ?
+    `<button class="btn soft small" data-action="plan-copy-direct" data-week="${key}">${bi('copy', 'Vorwoche übernehmen')}</button>` : '';
+  const count = cnt.planned ? `${cnt.planned} von 14 geplant` : 'Noch nichts geplant';
+  el.innerHTML = `<div class="wk-page" id="${edit ? 'editPage' : 'wkPage'}">
+    <div class="week-top">
+      <div class="ph-title"><h2>Wochenplan</h2><p>${count}${cnt.changed ? ` · ${cnt.changed} angepasst` : ''}</p></div>
+      ${weekNavHTML(edit ? 'plan-w' : 'week', key, '')}${controls}
+    </div>
+    ${edit ? editControls(key, cnt) : copy ? `<div class="week-empty">${copy}</div>` : ''}${warnings}
+    <div class="week-columns"><span>Tag</span><span>${ico('sun')}Mittagessen</span><span>${ico('moon')}Abendessen</span></div>
+    <div class="week-grid">${rows}</div>
+  </div>`;
   fitDashboard();
 }
 

@@ -42,7 +42,7 @@ async def photo_tiles(page, selector):
 
 
 async def check(browser, hour):
-    page = await browser.new_page(viewport={"width": 393, "height": 852}, service_workers="block")
+    page = await browser.new_page(viewport={"width": 393, "height": 852}, has_touch=True, service_workers="block")
     page.set_default_timeout(5000)
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
@@ -96,7 +96,7 @@ async def check(browser, hour):
                     issues.push('Foto fehlt');
                 if (r.left < box.left-1 || r.right > box.right+1 || r.top < box.top-1 || r.bottom > box.bottom+1)
                     issues.push('Foto außerhalb der Karte');
-                for (const el of card.querySelectorAll('.meal-title,.meal-label,.meta-row,button')) {
+                for (const el of card.querySelectorAll('.meal-title,.meal-label,.meta-row,button:not(.meal-photo)')) {
                     const b = el.getBoundingClientRect();
                     if (Math.min(b.right, r.right) - Math.max(b.left, r.left) > 1 &&
                         Math.min(b.bottom, r.bottom) - Math.max(b.top, r.top) > 1)
@@ -113,7 +113,8 @@ async def check(browser, hour):
         assert not issues, (width, height, issues)
     await page.locator(".lunch .btn").click()
     await page.locator("#cook [data-action=cook-close]").click()
-    await page.locator(".dinner .meal-photo").click()
+    await page.set_viewport_size({"width": 393, "height": 852})
+    await page.locator(".dinner button.meal-photo").tap()
     assert await page.locator("#cook .cook-title h2").inner_text() == "Butterweiches Kartoffel-Karotten-Gratin"
     await page.locator("#cook [data-action=cook-close]").click()
     await page.locator(".tab[data-view=book]").click()
